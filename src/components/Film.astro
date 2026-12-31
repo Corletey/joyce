@@ -1,0 +1,151 @@
+---
+/**
+ * A picture that stays put while panels of words scroll over it. Each panel belongs to one stop of the
+ * film, and when it comes up the camera travels there. src/scripts/film-player.ts explains how.
+ * Give each panel data-panel, and sceneStyle() for visitors without JavaScript.
+ */
+import Scene from './Scene.astro';
+import { film, filmStops } from '@/lib/scenes';
+
+interface Props {
+  /** The film, made in studio/. A second one with "-back" in its name runs backwards. */
+  name: 'walk-in' | 'counter';
+  /** The sharp picture for each stop, in order. */
+  stills: string[];
+  /** The part of the picture that must stay in view, such as "60% 30%". */
+  keep?: string;
+  labelledby: string;
+  priority?: boolean;
+}
+const { name, stills, keep = '50% 50%', labelledby, priority } = Astro.props;
+const films = [film(name), film(`${name}-back`)];
+---
+
+<section class="film" data-film aria-labelledby={labelledby} style={`--keep: ${keep}`}>
+  <div class="stage" data-stage data-stops={JSON.stringify(filmStops(name))} aria-hidden="true">
+    {stills.map((still, index) => (
+      <div class:list={['still', index === 0 && 'is-near is-on']} data-still>
+        <Scene name={still} priority={priority && index === 0} />
+      </div>
+    ))}
+    {films.map(({ wide, tall }) => (
+      <video data-wide={wide} data-tall={tall} muted playsinline preload="none"></video>
+    ))}
+  </div>
+  <div class="panels">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .film {
+    display: grid;
+    background: var(--wall-deep);
+  }
+
+  .stage,
+  .panels {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .stage {
+    position: sticky;
+    top: var(--header);
+    align-self: start;
+    height: var(--stage);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  @media (max-height: 30rem) {
+    .stage {
+      top: 0;
+    }
+  }
+
+  .still,
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+
+  /* Not shown means not downloaded. The pictures next to the one on screen are near. */
+  .still {
+    display: none;
+    /* The old picture leaves only after the new one has covered it. */
+    transition: opacity 0s var(--slow);
+  }
+
+  .is-near {
+    display: block;
+  }
+
+  .still.is-on {
+    z-index: 1;
+    opacity: 1;
+    transition: opacity var(--slow);
+  }
+
+  .is-filming .still {
+    transition: none;
+  }
+
+  /* The film appears at once, because it starts with the same picture. It melts into the next one. */
+  video {
+    z-index: 2;
+    object-fit: cover;
+    object-position: var(--keep);
+    transition: opacity var(--quick);
+  }
+
+  video.is-on {
+    opacity: 1;
+    transition: none;
+  }
+
+  .panels {
+    position: relative;
+    z-index: 3;
+  }
+
+  .panels > :global([data-panel]) {
+    display: grid;
+    align-items: center;
+    min-height: var(--panel, var(--stage));
+    padding: var(--space-xl) var(--side);
+  }
+
+  /* Phones: the picture keeps the upper part of the screen and the words stand below it. */
+  @media (max-aspect-ratio: 1/1) {
+    .panels > :global([data-panel]) {
+      align-items: end;
+      justify-items: center;
+      padding-block: var(--space-xl) var(--space-l);
+    }
+  }
+
+  /* Without JavaScript nothing stays put, and every panel brings its own picture. */
+  @media (scripting: none) {
+    .stage {
+      display: none;
+    }
+
+    .panels > :global([data-panel]) {
+      background: var(--picture) var(--keep) / cover;
+    }
+  }
+
+  @media (scripting: none) and (max-aspect-ratio: 1/1) {
+    .panels > :global([data-panel]) {
+      background-image: var(--picture-tall);
+    }
+  }
+</style>
+
+<script>
+  import '@/scripts/scroll-film';
+</script>
