@@ -1,0 +1,17 @@
+{
+  "name": "Hi-Spid Alcoholic Drink",
+  "brand": "Joy",
+  "category": "bitters",
+  "options": [
+    {
+      "id": "bottle",
+      "price": 20
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/hi-spid.webp",
+    "kind": "cutout"
+  }
+}

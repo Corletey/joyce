@@ -1,0 +1,17 @@
+{
+  "name": "Joy One Tym Alcoholic Drink",
+  "brand": "Joy",
+  "category": "bitters",
+  "options": [
+    {
+      "id": "bottle",
+      "price": 20
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/joy-one-tym.webp",
+    "kind": "cutout"
+  }
+}
