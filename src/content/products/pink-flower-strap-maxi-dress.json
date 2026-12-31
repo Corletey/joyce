@@ -1,0 +1,31 @@
+{
+  "name": "Pink Flower-Strap Maxi Dress",
+  "brand": "Fang Fang Fashion",
+  "category": "clothes",
+  "options": [
+    {
+      "id": "size-3xl",
+      "price": 150
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/pink-flower-strap-maxi-dress.webp",
+    "kind": "hanging"
+  },
+  "gallery": [
+    {
+      "id": "front",
+      "src": "../../assets/clothes/pink-flower-strap-maxi-dress-front.webp"
+    },
+    {
+      "id": "strap",
+      "src": "../../assets/clothes/pink-flower-strap-maxi-dress-strap.webp"
+    },
+    {
+      "id": "hem",
+      "src": "../../assets/clothes/pink-flower-strap-maxi-dress-hem.webp"
+    }
+  ]
+}

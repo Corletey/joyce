@@ -1,0 +1,31 @@
+{
+  "name": "Delacruz Slim-Fit Chinos",
+  "brand": "Delacruz",
+  "category": "clothes",
+  "options": [
+    {
+      "id": "size-34",
+      "price": 170
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/delacruz-slim-fit-chinos.webp",
+    "kind": "hanging"
+  },
+  "gallery": [
+    {
+      "id": "front",
+      "src": "../../assets/clothes/delacruz-slim-fit-chinos-front.webp"
+    },
+    {
+      "id": "pocket",
+      "src": "../../assets/clothes/delacruz-slim-fit-chinos-pocket.webp"
+    },
+    {
+      "id": "back",
+      "src": "../../assets/clothes/delacruz-slim-fit-chinos-back.webp"
+    }
+  ]
+}

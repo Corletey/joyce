@@ -1,0 +1,31 @@
+{
+  "name": "Green Embroidered Kaftan with Scarf",
+  "brand": "Sophia",
+  "category": "clothes",
+  "options": [
+    {
+      "id": "piece",
+      "price": 170
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/green-embroidered-kaftan.webp",
+    "kind": "hanging"
+  },
+  "gallery": [
+    {
+      "id": "front",
+      "src": "../../assets/clothes/green-embroidered-kaftan-front.webp"
+    },
+    {
+      "id": "embroidery",
+      "src": "../../assets/clothes/green-embroidered-kaftan-embroidery.webp"
+    },
+    {
+      "id": "scarf",
+      "src": "../../assets/clothes/green-embroidered-kaftan-scarf.webp"
+    }
+  ]
+}

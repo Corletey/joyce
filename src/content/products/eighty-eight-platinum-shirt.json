@@ -1,0 +1,31 @@
+{
+  "name": "Eighty Eight Platinum Shirt",
+  "brand": "Eighty Eight Platinum",
+  "category": "clothes",
+  "options": [
+    {
+      "id": "piece",
+      "price": 120
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/eighty-eight-platinum-shirt.webp",
+    "kind": "hanging"
+  },
+  "gallery": [
+    {
+      "id": "front",
+      "src": "../../assets/clothes/eighty-eight-platinum-shirt-front.webp"
+    },
+    {
+      "id": "collar",
+      "src": "../../assets/clothes/eighty-eight-platinum-shirt-collar.webp"
+    },
+    {
+      "id": "label",
+      "src": "../../assets/clothes/eighty-eight-platinum-shirt-label.webp"
+    }
+  ]
+}

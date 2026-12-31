@@ -1,0 +1,31 @@
+{
+  "name": "Denim Button-Front Midi Dress",
+  "brand": "Tide Queen",
+  "category": "clothes",
+  "options": [
+    {
+      "id": "piece",
+      "price": 150
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/denim-button-front-midi-dress.webp",
+    "kind": "hanging"
+  },
+  "gallery": [
+    {
+      "id": "front",
+      "src": "../../assets/clothes/denim-button-front-midi-dress-front.webp"
+    },
+    {
+      "id": "pockets",
+      "src": "../../assets/clothes/denim-button-front-midi-dress-pockets.webp"
+    },
+    {
+      "id": "hips",
+      "src": "../../assets/clothes/denim-button-front-midi-dress-hips.webp"
+    }
+  ]
+}

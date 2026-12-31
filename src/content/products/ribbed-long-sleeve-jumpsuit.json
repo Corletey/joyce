@@ -1,0 +1,30 @@
+{
+  "name": "Ribbed Long-Sleeve Jumpsuit",
+  "category": "clothes",
+  "options": [
+    {
+      "id": "size-l",
+      "price": 150
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/ribbed-long-sleeve-jumpsuit.webp",
+    "kind": "hanging"
+  },
+  "gallery": [
+    {
+      "id": "front",
+      "src": "../../assets/clothes/ribbed-long-sleeve-jumpsuit-front.webp"
+    },
+    {
+      "id": "sleeve",
+      "src": "../../assets/clothes/ribbed-long-sleeve-jumpsuit-sleeve.webp"
+    },
+    {
+      "id": "label",
+      "src": "../../assets/clothes/ribbed-long-sleeve-jumpsuit-label.webp"
+    }
+  ]
+}

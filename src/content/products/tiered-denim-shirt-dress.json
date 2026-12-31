@@ -1,0 +1,31 @@
+{
+  "name": "Tiered Denim Shirt Dress",
+  "brand": "Jia Lai Fashion",
+  "category": "clothes",
+  "options": [
+    {
+      "id": "size-xl",
+      "price": 150
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/tiered-denim-shirt-dress.webp",
+    "kind": "hanging"
+  },
+  "gallery": [
+    {
+      "id": "front",
+      "src": "../../assets/clothes/tiered-denim-shirt-dress-front.webp"
+    },
+    {
+      "id": "zip",
+      "src": "../../assets/clothes/tiered-denim-shirt-dress-zip.webp"
+    },
+    {
+      "id": "tiers",
+      "src": "../../assets/clothes/tiered-denim-shirt-dress-tiers.webp"
+    }
+  ]
+}

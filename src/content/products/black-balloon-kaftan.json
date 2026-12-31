@@ -1,0 +1,30 @@
+{
+  "name": "Black Balloon Kaftan with Scarf",
+  "category": "clothes",
+  "options": [
+    {
+      "id": "piece",
+      "price": 170
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/black-balloon-kaftan.webp",
+    "kind": "hanging"
+  },
+  "gallery": [
+    {
+      "id": "front",
+      "src": "../../assets/clothes/black-balloon-kaftan-front.webp"
+    },
+    {
+      "id": "balloons",
+      "src": "../../assets/clothes/black-balloon-kaftan-balloons.webp"
+    },
+    {
+      "id": "scarf",
+      "src": "../../assets/clothes/black-balloon-kaftan-scarf.webp"
+    }
+  ]
+}

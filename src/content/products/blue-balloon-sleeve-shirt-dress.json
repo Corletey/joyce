@@ -1,0 +1,31 @@
+{
+  "name": "Blue Balloon-Sleeve Shirt Dress",
+  "brand": "Tide Queen",
+  "category": "clothes",
+  "options": [
+    {
+      "id": "size-l",
+      "price": 150
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/blue-balloon-sleeve-shirt-dress.webp",
+    "kind": "hanging"
+  },
+  "gallery": [
+    {
+      "id": "front",
+      "src": "../../assets/clothes/blue-balloon-sleeve-shirt-dress-front.webp"
+    },
+    {
+      "id": "sleeve",
+      "src": "../../assets/clothes/blue-balloon-sleeve-shirt-dress-sleeve.webp"
+    },
+    {
+      "id": "belt",
+      "src": "../../assets/clothes/blue-balloon-sleeve-shirt-dress-belt.webp"
+    }
+  ]
+}

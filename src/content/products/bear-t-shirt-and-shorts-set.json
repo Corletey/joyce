@@ -1,0 +1,31 @@
+{
+  "name": "Bear T-Shirt and Shorts Set",
+  "brand": "Cindy&summer",
+  "category": "clothes",
+  "options": [
+    {
+      "id": "size-l",
+      "price": 150
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/bear-t-shirt-and-shorts-set.webp",
+    "kind": "hanging"
+  },
+  "gallery": [
+    {
+      "id": "front",
+      "src": "../../assets/clothes/bear-t-shirt-and-shorts-set-front.webp"
+    },
+    {
+      "id": "print",
+      "src": "../../assets/clothes/bear-t-shirt-and-shorts-set-print.webp"
+    },
+    {
+      "id": "waist",
+      "src": "../../assets/clothes/bear-t-shirt-and-shorts-set-waist.webp"
+    }
+  ]
+}

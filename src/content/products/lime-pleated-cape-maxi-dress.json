@@ -1,0 +1,31 @@
+{
+  "name": "Lime Pleated Cape Maxi Dress",
+  "category": "clothes",
+  "options": [
+    {
+      "id": "piece",
+      "price": 170
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/lime-pleated-cape-maxi-dress.webp",
+    "kind": "hanging"
+  },
+  "gallery": [
+    {
+      "id": "front",
+      "src": "../../assets/clothes/lime-pleated-cape-maxi-dress-front.webp"
+    },
+    {
+      "id": "pleats",
+      "src": "../../assets/clothes/lime-pleated-cape-maxi-dress-pleats.webp"
+    },
+    {
+      "id": "belt",
+      "src": "../../assets/clothes/lime-pleated-cape-maxi-dress-belt.webp"
+    }
+  ]
+}

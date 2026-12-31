@@ -1,0 +1,32 @@
+{
+  "name": "Pink Balloon Kaftan with Scarf",
+  "brand": "Tide Queen",
+  "category": "clothes",
+  "options": [
+    {
+      "id": "piece",
+      "price": 170
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/pink-balloon-kaftan.webp",
+    "kind": "hanging"
+  },
+  "gallery": [
+    {
+      "id": "front",
+      "src": "../../assets/clothes/pink-balloon-kaftan-front.webp"
+    },
+    {
+      "id": "balloons",
+      "src": "../../assets/clothes/pink-balloon-kaftan-balloons.webp"
+    },
+    {
+      "id": "pocket",
+      "src": "../../assets/clothes/pink-balloon-kaftan-pocket.webp"
+    }
+  ]
+}
