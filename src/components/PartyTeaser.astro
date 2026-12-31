@@ -1,0 +1,210 @@
+---
+/**
+ * Move the slider, and the crates for that many guests stack up on the pavement in front of a yellow
+ * wall. The full version is a page of its own.
+ */
+import { getImage } from 'astro:assets';
+import crates from '@/assets/scenes/crates.webp';
+import { PARTY } from '@/constants';
+import { useLanguage } from '@/i18n';
+import { crateCount, planParty } from '@/lib/party';
+import { SCENE_WIDTHS, sceneStyle } from '@/lib/scenes';
+
+const { t, link } = useLanguage(Astro.url);
+const { min, max, step } = PARTY.teaser;
+const plan = (guests: number) => planParty({ ...PARTY.defaults, guests, withSpirits: false });
+const now = plan(PARTY.defaults.guests);
+const most = plan(max);
+const piles = [
+  { id: 'wine', label: t.party.wineLine },
+  { id: 'soft', label: t.party.softLine },
+  { id: 'water', label: t.party.waterLine },
+] as const;
+const wall = await sceneStyle('wall');
+const drawn = await getImage({ src: crates, width: SCENE_WIDTHS.crates, format: 'webp' });
+---
+
+<section
+  aria-labelledby="hosting-title"
+  data-party-teaser
+  style={`${wall}; --crates: url(${drawn.src})`}
+>
+  <div class="wrap">
+    <div class="words">
+      <h2 id="hosting-title">{t.home.hosting}</h2>
+      <p>{t.home.hostingLead}</p>
+      <label>
+        <span>
+          {t.home.hostingGuests} <output data-guests>{PARTY.defaults.guests}</output>
+        </span>
+        <input
+          type="range"
+          name="guests"
+          min={min}
+          max={max}
+          step={step}
+          value={PARTY.defaults.guests}
+        />
+      </label>
+      <a class="button" href={link('/how-many-bottles/')} data-party-link>
+        {t.home.hostingButton}
+      </a>
+    </div>
+    <ul>
+      {piles.map(({ id, label }) => (
+        <li class={id} data-pile={id}>
+          <p>
+            <b data-count>{now[id]}</b> {label}
+          </p>
+          <div class="crates" aria-hidden="true">
+            {Array.from({ length: crateCount(id, most[id]) }, (_, index) => (
+              <span class="crate" hidden={index >= crateCount(id, now[id])} />
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* From the bottom up: the pavement, a band of darker paint at the foot of the wall, and the wall. */
+  section {
+    --lettering: var(--sun);
+    --words-soft: var(--ink);
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(0deg, var(--ink-soft) var(--band), var(--clear) 0),
+      linear-gradient(0deg, var(--sun-shade) var(--foot), var(--sun-pale) 0);
+  }
+
+  /* The shadow of the same palm, only its light and dark, so that the wall under it stays yellow. */
+  @media (min-width: 62rem) {
+    section::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 var(--foot);
+      z-index: -1;
+      background: var(--picture) 50% 0 / cover;
+      mask-image: linear-gradient(-90deg, var(--clear) 40%, var(--ink));
+      mix-blend-mode: luminosity;
+      opacity: 0.5;
+      scale: -1 1;
+    }
+  }
+
+  .wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-half)), 1fr));
+    column-gap: var(--column-gap);
+    align-items: end;
+  }
+
+  /* Ends above the darker foot of the wall. */
+  .words {
+    padding-block: var(--section) calc(var(--foot) + var(--space-l));
+  }
+
+  .words p {
+    margin-top: var(--space-s);
+    font-size: var(--text-lead);
+  }
+
+  label {
+    display: grid;
+    gap: var(--space-2xs);
+    margin-block: var(--space-m) var(--space-l);
+    font-weight: 600;
+  }
+
+  label span {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+  }
+
+  output,
+  b {
+    font: 400 var(--text-title) / 1 var(--font-display);
+  }
+
+  input {
+    width: 100%;
+    height: var(--tap);
+    accent-color: var(--awning);
+  }
+
+  /* Wide enough for one, three and two crates side by side. */
+  ul {
+    display: grid;
+    grid-template-columns: 1.3fr 3fr 2fr;
+    gap: var(--space-xs);
+    align-items: end;
+    padding-bottom: var(--space-2xs);
+  }
+
+  li p {
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  b {
+    display: block;
+  }
+
+  /* Stacks from the ground up. The sun is on the left, so the shadow falls to the right. */
+  .crates {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    margin-top: calc(var(--crate) * 0.4);
+    filter: drop-shadow(var(--space-2xs) var(--space-3xs) var(--space-3xs) var(--shadow-hard));
+  }
+
+  /* As high as the front of a crate. The bottles stick out above it, behind the next crate. */
+  .crate {
+    position: relative;
+    width: var(--crate);
+    aspect-ratio: 480 / 255;
+    transition:
+      translate var(--slow) var(--glide),
+      opacity var(--quick);
+  }
+
+  /* All five colours are in one picture, side by side. studio/crates.py sets their order. */
+  .crate::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    aspect-ratio: 480 / 364;
+    background: var(--crates) calc(var(--tin, 0) * 25%) 0 / 500% 100%;
+  }
+
+  @starting-style {
+    .crate {
+      translate: 0 calc(-1 * var(--crate));
+      opacity: 0;
+    }
+  }
+
+  .soft {
+    --tin: 1;
+  }
+
+  .water {
+    --tin: 3;
+  }
+
+  /* Not every crate in a pile comes from the same factory. */
+  .soft .crate:nth-child(3n + 2) {
+    --tin: 2;
+  }
+
+  .water .crate:nth-child(4n + 3) {
+    --tin: 4;
+  }
+</style>
+
+<script>
+  import '@/scripts/party-teaser';
+</script>
