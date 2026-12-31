@@ -1,0 +1,23 @@
+{
+  "name": "Festival Alcohol-Free Wine Drink",
+  "brand": "Festival",
+  "category": "alcohol-free-wine",
+  "options": [
+    {
+      "id": "vanilla",
+      "price": 65
+    },
+    {
+      "id": "muscatel",
+      "price": 65
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/festival-alcohol-free-wine.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["sweet", "alcohol-free"]
+}
