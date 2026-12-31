@@ -1,0 +1,161 @@
+---
+/**
+ * The first picture of a visit: our bottle on a shelf fills with wine while the page gets ready. It
+ * also hides the short moment before the question about age appears. src/scripts/first.js decides
+ * whether it is shown.
+ */
+import { site } from '@/constants';
+import { useLanguage } from '@/i18n';
+
+const { t } = useLanguage(Astro.url);
+const bottle = 'M27 15h10v8c0 4 9 6 9 14v17a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V37c0-8 9-10 9-14z';
+---
+
+<div class="arrival" aria-hidden="true">
+  <svg viewBox="12 0 40 58">
+    <clipPath id="arrival-bottle">
+      <path d={bottle}></path>
+    </clipPath>
+    <path class="glass" d={bottle}></path>
+    <g clip-path="url(#arrival-bottle)">
+      <path class="wine" d="M-20 21q8-3 16 0t16 0 16 0 16 0 16 0 16 0v50H-20z"></path>
+      <path class="gleam" d="M22 38v14"></path>
+    </g>
+    <rect class="paper" x="25" y="38" width="17" height="14" rx="1"></rect>
+    <path class="tick" pathLength="1" d="m29 45 3.5 3.5 6-7"></path>
+    <rect class="cork" x="26" y="6" width="12" height="7" rx="2"></rect>
+  </svg>
+  <div class="front">
+    <p class="lettered">{site.name}</p>
+    <p>{t.arriving}</p>
+  </div>
+</div>
+
+<style>
+  .arrival {
+    display: none;
+  }
+
+  :global(.is-arriving) .arrival {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-rows: 3fr 2fr;
+    justify-items: center;
+    background: var(--wall);
+    transition: opacity var(--slow);
+  }
+
+  :global(.has-arrived) .arrival {
+    opacity: 0;
+  }
+
+  /* The bottle stands on the board, so its foot touches the line between the two halves. */
+  svg {
+    align-self: end;
+    height: min(var(--drawing), 42svh);
+    overflow: visible;
+    filter: drop-shadow(var(--space-2xs) 0 var(--space-2xs) var(--shadow-soft));
+  }
+
+  .front {
+    width: 100%;
+    padding: calc(var(--ledge) + var(--board) + var(--space-l)) var(--gutter) 0;
+    background:
+      linear-gradient(var(--line-day), var(--shade)) 0 0 / 100% var(--ledge) no-repeat,
+      linear-gradient(var(--shelf), var(--shade)) 0 var(--ledge) / 100% var(--board) no-repeat,
+      linear-gradient(var(--shadow-soft), var(--clear)) 0 calc(var(--ledge) + var(--board)) / 100%
+        var(--space-m) no-repeat;
+    text-align: center;
+  }
+
+  p {
+    max-width: none;
+  }
+
+  .lettered {
+    --lettering: var(--wall-pale);
+  }
+
+  .lettered + p {
+    margin-top: var(--space-2xs);
+    font-weight: 600;
+  }
+
+  .glass {
+    fill: var(--gloss);
+    stroke: var(--shelf);
+    stroke-width: 1.5;
+  }
+
+  .wine {
+    fill: var(--awning);
+    animation:
+      fill-up 1.1s cubic-bezier(0.35, 0, 0.3, 1),
+      swell 0.9s linear infinite;
+  }
+
+  .gleam {
+    fill: none;
+    stroke: var(--gloss);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .paper {
+    fill: var(--shelf);
+  }
+
+  .tick {
+    fill: none;
+    stroke: var(--awning);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    animation: draw 0.3s 0.85s backwards;
+  }
+
+  .cork {
+    fill: var(--sun);
+    animation: drop-in 0.25s 0.95s var(--glide) backwards;
+  }
+
+  /* The percentages below are parts of the whole drawing, which is 40 wide and 58 high. */
+  .wine,
+  .cork {
+    transform-box: view-box;
+  }
+
+  @keyframes fill-up {
+    from {
+      translate: 0 66%;
+    }
+  }
+
+  /* One wave is 32 wide, so after one round the picture is the same again. */
+  @keyframes swell {
+    to {
+      transform: translateX(80%);
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+  }
+
+  @keyframes drop-in {
+    from {
+      translate: 0 -20%;
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import '@/scripts/arrival';
+</script>
