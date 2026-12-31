@@ -1,0 +1,29 @@
+/** Facts about the business that may change. Words shown on screen live in src/i18n instead. */
+export const site = {
+  name: "Joyce's Choice",
+  currency: 'GHS',
+  currencySymbol: 'GH₵',
+  /**
+   * International format: +233 followed by nine digits.
+   * `npm run build:production` refuses to run if the number is not valid.
+   */
+  phone: '+233264655185',
+  address: {
+    area: 'Sissanso, Bomso',
+    city: 'Kumasi',
+    region: 'Ashanti Region',
+    countryCode: 'GH',
+    plusCode: 'MCP7+RP9 Kumasi',
+    // GhanaPost GPS. The K is correct: the owner confirmed it on 30 December 2026.
+    digital: 'AO-K193-9745',
+  },
+  geo: { latitude: 6.687031, longitude: -1.585639 },
+  /** Days use 0 for Sunday to 6 for Saturday, as JavaScript does. Hours are 24-hour. */
+  hours: { days: [1, 2, 3, 4, 5, 6], opens: 9, closes: 20 },
+  timeZone: 'Africa/Accra',
+  /** Full profile links (Google Business Profile, Facebook, Instagram). Search engines use them. */
+  profiles: [] as string[],
+} as const;
+
+/** Opens turn-by-turn directions in Google Maps. */
+export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.geo.latitude},${site.geo.longitude}`;
