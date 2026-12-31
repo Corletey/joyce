@@ -1,0 +1,17 @@
+{
+  "name": "Ombre Kente Cloth",
+  "category": "kente-cloth",
+  "options": [
+    {
+      "id": "pack",
+      "price": 700
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/kente-cloth-ombre.webp",
+    "kind": "cutout"
+  }
+}

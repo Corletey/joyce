@@ -1,0 +1,17 @@
+{
+  "name": "Plain Kente Cloth",
+  "category": "kente-cloth",
+  "options": [
+    {
+      "id": "pack",
+      "price": 500
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/kente-cloth-plain.webp",
+    "kind": "cutout"
+  }
+}

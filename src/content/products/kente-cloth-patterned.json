@@ -1,0 +1,17 @@
+{
+  "name": "Patterned Kente Cloth",
+  "category": "kente-cloth",
+  "options": [
+    {
+      "id": "pack",
+      "price": 600
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/kente-cloth-patterned.webp",
+    "kind": "cutout"
+  }
+}
