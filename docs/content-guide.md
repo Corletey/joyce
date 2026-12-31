@@ -1,0 +1,104 @@
+# Content guide
+
+You can do this on github.com. Use the pencil icon to change a file, and "Add file", "Upload files" for a
+photo. When you save, choose "Create a new branch for this commit and start a pull request". A pull
+request is a proposed change that is checked before it goes live. Wait for the green tick, then press
+"Merge". A red cross means that something is wrong: open it to see which file. Do not merge until it is
+green.
+
+The commands that start with `npm` are for people with the project on their computer. The pull request
+runs the same checks.
+
+## Change a price
+
+Open the product's file in `src/content/products/` and change `price`:
+
+```json
+{ "id": "bottle", "price": 180 }
+```
+
+- Prices are in cedis, without quotes or a currency sign.
+- Use `null` when you do not know the price. The site then says "Ask price". Never use 0.
+- A pack has a price of its own. We worked most of them out as the price of one times the number in the
+  pack, so change them when the shop charges less for a full pack.
+
+`npm run check:launch` lists every price and photo still missing.
+
+## Add a product
+
+1. Copy a similar file in `src/content/products/`. The file name becomes the web address, so use
+   lowercase words with hyphens: `four-special-red-wine.json`.
+2. Fill it in. `category` must be an `id` from `src/content/categories.json`. Leave out `brand` when the
+   goods carry none, such as cloth.
+3. Give each size, pack or flavour its own entry in `options`, each with a different `id`.
+4. Add the words under the same product id in `src/i18n/products.en.ts` and `src/i18n/products.fr.ts`:
+   a mouth-watering `summary`, how it tastes, how to serve it, and a name for each size.
+5. Is the English name made of ordinary words, such as "Pink Balloon Kaftan"? Then add its French name to
+   `src/i18n/names.fr.ts`. French visitors read that one, and the shop still gets the English one.
+6. Run `npm run check:translations`. It lists anything you missed.
+7. Add a photo (below), or leave `image` out and a neat placeholder is drawn.
+
+Do not rename a file that is already online: links and Google results would break.
+
+Three switches decide where a product appears:
+
+| Setting    | When it is `true`                                                            |
+| ---------- | ---------------------------------------------------------------------------- |
+| `inStock`  | Customers can add it to their list                                           |
+| `featured` | It stands on the first shelf of the home page, "Popular"                     |
+| `isNew`    | It stands on the shelf "New in". Change it back to `false` after a few weeks |
+
+## Sold out, or no longer sold
+
+- Sold out for now: set `"inStock": false`. The page stays, without the button.
+- Gone for good: delete the file, its photo (clothes have three more in `src/assets/clothes/`), its words
+  and names in `src/i18n/`, its entry in `docs/image-sources.json` and any mention in
+  `src/content/posts/`. The checks name whatever you forget.
+
+## Add a photo
+
+Save it in `src/assets/products/` with the same name as the product, then add:
+
+```json
+"image": { "src": "../../assets/products/four-special-red-wine.webp", "kind": "cutout" }
+```
+
+- `cutout` is for a product on a pure white or transparent background. White disappears into the shelf.
+- `photo` is for an ordinary photograph.
+- `hanging` is for clothes, cut out so that nothing is behind them. They hang from a peg on the shelf.
+- About 1,000 pixels tall is plenty. Smaller versions are made for you.
+- Record where it came from in `docs/image-sources.json`. A test fails if you forget.
+- Some free licences, such as CC BY, say that the page must name the photographer. Add a `credit` to the
+  image, as in `black-bruin-energy-drink.json`, and the page shows it.
+
+Your own photos are the best choice: they show the real bottle and belong to the shop. Stand the
+bottle in front of a white sheet of paper near a window, and hold the phone level with the label.
+
+## Clothes and cloth
+
+Clothes need a few things more, because people buy them with their eyes:
+
+- `gallery` in the product's file holds three pictures: the whole piece and two details. They stand
+  upright, four wide to five high, such as 1,080 by 1,350 pixels, and live in `src/assets/clothes/`. Say
+  what each one shows in `pictures`, in both languages, for people who cannot see them.
+- `features` lists what you can check on the piece itself: the buttons, the lining, the words on the
+  label. `wear` says what it goes with. Write only what you know.
+- Nobody may be recognised in a picture unless they agreed to it.
+- Each size gets its own entry in `options`. While a size is not known, the site says "Size: ask us".
+- **Do not list goods that carry a famous name or mark unless they come from its owner.** See
+  [compliance.md](compliance.md).
+
+Our kente is woven by craftsmen in Morso, and each piece says so. Change that line for cloth that comes
+from somewhere else.
+
+## Write a blog post
+
+Copy a file in `src/content/posts/en/`, and write the same post in `src/content/posts/fr/` with the
+same file name. Then:
+
+- Answer the question in the first two sentences. Details come after.
+- List the products to show in `products`. Do not type prices in the text, because they go stale.
+- Give sources for facts.
+- Set `updated` when you change something that matters.
+- Read [compliance.md](compliance.md) first. No health benefits, and nothing that links alcohol to
+  success, sport or driving.
