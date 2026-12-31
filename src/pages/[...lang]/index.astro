@@ -1,0 +1,78 @@
+---
+import AtDusk from '@/components/AtDusk.astro';
+import BottleSlider from '@/components/BottleSlider.astro';
+import Occasions from '@/components/Occasions.astro';
+import Opening from '@/components/Opening.astro';
+import PartyTeaser from '@/components/PartyTeaser.astro';
+import PostList from '@/components/PostList.astro';
+import VisitDetails from '@/components/VisitDetails.astro';
+import WallMenu from '@/components/WallMenu.astro';
+import { SHOWN } from '@/constants';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPosts } from '@/lib/blog';
+import { getProducts } from '@/lib/catalogue';
+import { shopData } from '@/lib/structured-data';
+
+export const getStaticPaths = languagePaths;
+const { lang, t, link } = useLanguage(Astro.url);
+const text = t.home;
+const products = await getProducts(lang);
+const posts = (await getPosts(lang)).slice(0, SHOWN.posts);
+const pictured = products.filter(({ data }) => data.image && data.inStock);
+const from = (...ids: string[]) =>
+  ids.flatMap((id) => pictured.filter(({ data }) => data.category.id === id));
+
+const rows = [
+  { id: 'popular', products: pictured.filter(({ data }) => data.featured) },
+  { id: 'fresh', products: pictured.filter(({ data }) => data.isNew) },
+  { id: 'wine', products: from('wine') },
+  { id: 'whisky', products: from('whisky') },
+  { id: 'beer', products: from('beer-cider') },
+  { id: 'clothes', products: from('kente-cloth', 'clothes') },
+] as const;
+---
+
+<BaseLayout title={text.title} description={t.description} data={[shopData(Astro.site!, t)]}>
+  <Opening />
+
+  <BottleSlider
+    title={text.shelves}
+    rows={rows.map((row) => ({ ...row, label: text.tabs[row.id] }))}
+  />
+
+  <Occasions />
+
+  <PartyTeaser />
+
+  <WallMenu />
+
+  <AtDusk labelledby="visit-title">
+    <VisitDetails>
+      <h2 id="visit-title">{text.come}</h2>
+      <p class="light">{text.comeLead}</p>
+    </VisitDetails>
+  </AtDusk>
+
+  <section class="section wrap" aria-labelledby="questions-title">
+    <h2 id="questions-title">{text.questions}</h2>
+    <PostList posts={posts} />
+    <a class="button" href={link('/blog/')}>
+      {text.readBlog}
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .light {
+    margin-top: var(--space-2xs);
+  }
+
+  .section h2 {
+    margin-bottom: var(--space-l);
+  }
+
+  .section > .button {
+    margin-top: var(--space-xl);
+  }
+</style>
