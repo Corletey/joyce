@@ -1,0 +1,218 @@
+---
+/** The awning over the shop door. It stays at the top of every page and hangs over what is below. */
+import Logo from './Logo.astro';
+import { LANGUAGES, localPath, plainPath, texts, useLanguage } from '@/i18n';
+
+const { lang, t, link } = useLanguage(Astro.url);
+const items = [
+  { href: link('/shop/'), label: t.nav.shop },
+  { href: link('/find-my-drink/'), label: t.nav.finderShort },
+  { href: link('/how-to-order/'), label: t.nav.order },
+  // Phones have no room for a sixth word. They find this page on the home page and in the footer.
+  { href: link('/how-many-bottles/'), label: t.nav.party, wideOnly: true },
+  { href: link('/blog/'), label: t.nav.blog },
+  { href: link('/visit/'), label: t.nav.visit },
+];
+const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : undefined);
+// The "not found" page has no twin, so from there the switch leads to the home page.
+const plain = plainPath(Astro.url.pathname);
+const here = plain.startsWith('/404') ? '/' : plain;
+const others = LANGUAGES.filter((other) => other !== lang);
+---
+
+<aside class="strip band" aria-label={t.nav.stripLabel}>
+  <p>
+    {t.hours.label}. <span class="extra">{t.nav.strip}</span>
+  </p>
+  {others.map((other) => (
+    <a href={localPath(other, here)} lang={other} hreflang={other}>
+      {texts[other].languageName}
+    </a>
+  ))}
+</aside>
+<header class="awning">
+  <div class="bar">
+    <a class="home" href={link('/')}>
+      <Logo />
+    </a>
+    <nav aria-label={t.nav.main}>
+      <ul>
+        {items.map(({ href, label, wideOnly }) => (
+          <li class:list={{ extra: wideOnly }}>
+            <a href={href} aria-current={current(href)}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <button class="button button--sun basket" type="button" data-basket-open>
+      {t.nav.list}{' '}
+      <span class="count" data-basket-count>
+        0
+      </span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-m);
+    min-height: var(--strip);
+    padding-inline: var(--side);
+    font-size: var(--text-small);
+    line-height: 1.3;
+  }
+
+  .strip p {
+    max-width: none;
+  }
+
+  /* Tall enough to press with a finger. */
+  .strip a {
+    padding-block: var(--space-2xs);
+    font-weight: 600;
+  }
+
+  /* Canvas is darker where it meets the wall. */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background-image: linear-gradient(var(--awning-deep), var(--clear) 45%);
+  }
+
+  /* The scalloped edge with its white trim, drawn as one half circle and repeated. */
+  header::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--scallop);
+    background: radial-gradient(
+        circle at 50% 0,
+        var(--awning) calc(var(--scallop) - var(--trim)),
+        var(--shelf) calc(var(--scallop) - var(--trim) + var(--hairline)),
+        var(--shelf) calc(var(--scallop) - var(--hairline)),
+        var(--clear) var(--scallop)
+      )
+      50% 0 / calc(var(--scallop) * 2) 100%;
+    filter: drop-shadow(0 var(--space-3xs) var(--trim) var(--shadow-hard));
+    pointer-events: none;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-l);
+    min-height: var(--header);
+    padding-inline: var(--side);
+  }
+
+  .home {
+    text-decoration: none;
+  }
+
+  nav {
+    margin-left: auto;
+  }
+
+  ul {
+    display: flex;
+    gap: var(--gap-grid);
+  }
+
+  nav a {
+    display: block;
+    padding-block: var(--space-xs);
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a[aria-current] {
+    text-decoration: underline var(--sun) var(--focus);
+    text-underline-offset: 0.4em;
+  }
+
+  .basket {
+    min-height: var(--tap);
+    padding-inline: var(--space-s) var(--space-xs);
+    white-space: nowrap;
+  }
+
+  .count {
+    min-width: 1.6em;
+    margin-left: var(--space-2xs);
+    border-radius: 1em;
+    background: var(--ink);
+    color: var(--shelf);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 62rem) {
+    .extra {
+      display: none;
+    }
+
+    .bar {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-content: center;
+      gap: 0 var(--space-s);
+    }
+
+    nav {
+      order: 3;
+      width: 100%;
+      margin: 0;
+    }
+
+    ul {
+      justify-content: space-between;
+      gap: var(--space-2xs);
+      max-width: var(--drawer);
+      font-size: var(--text-small);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav a {
+      padding-block: var(--space-2xs);
+    }
+  }
+
+  /* Keeps the logo and the list button on one line on the smallest phones. */
+  @media (max-width: 23rem) {
+    .bar {
+      column-gap: var(--space-2xs);
+    }
+
+    .bar :global(.name) {
+      font-size: var(--text-heading);
+    }
+
+    .bar :global(.logo) {
+      gap: var(--space-3xs);
+    }
+
+    .basket {
+      padding-inline: var(--space-2xs);
+    }
+
+    ul {
+      gap: var(--space-3xs);
+      font-size: 0.86em;
+    }
+  }
+
+  /* On a phone held sideways a fixed header would hide a third of the screen. */
+  @media (max-height: 30rem) {
+    header {
+      position: relative;
+    }
+  }
+</style>
