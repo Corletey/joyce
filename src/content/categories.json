@@ -1,0 +1,62 @@
+[
+  {
+    "id": "wine",
+    "order": 1,
+    "alcoholic": true
+  },
+  {
+    "id": "alcohol-free-wine",
+    "order": 2,
+    "alcoholic": false
+  },
+  {
+    "id": "whisky",
+    "order": 3,
+    "alcoholic": true
+  },
+  {
+    "id": "spirits",
+    "order": 4,
+    "alcoholic": true
+  },
+  {
+    "id": "bitters",
+    "order": 5,
+    "alcoholic": true
+  },
+  {
+    "id": "beer-cider",
+    "order": 6,
+    "alcoholic": true
+  },
+  {
+    "id": "soft-drinks",
+    "order": 7,
+    "alcoholic": false
+  },
+  {
+    "id": "water",
+    "order": 8,
+    "alcoholic": false
+  },
+  {
+    "id": "snacks-pantry",
+    "order": 9,
+    "alcoholic": false
+  },
+  {
+    "id": "toiletries",
+    "order": 10,
+    "alcoholic": false
+  },
+  {
+    "id": "kente-cloth",
+    "order": 11,
+    "alcoholic": false
+  },
+  {
+    "id": "clothes",
+    "order": 12,
+    "alcoholic": false
+  }
+]
