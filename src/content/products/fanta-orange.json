@@ -1,0 +1,22 @@
+{
+  "name": "Fanta Orange",
+  "brand": "Fanta",
+  "category": "soft-drinks",
+  "options": [
+    {
+      "id": "bottle-300-ml",
+      "price": 7
+    },
+    {
+      "id": "pack-of-12",
+      "price": 84
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/fanta-orange.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["alcohol-free"]
+}

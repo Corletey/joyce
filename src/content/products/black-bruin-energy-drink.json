@@ -1,0 +1,17 @@
+{
+  "name": "Black Bruin Energy Drink",
+  "brand": "Black Bruin",
+  "category": "soft-drinks",
+  "options": [
+    {
+      "id": "can",
+      "price": 12
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/black-bruin-energy-drink.webp",
+    "kind": "cutout"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Malta Guinness",
+  "brand": "Malta Guinness",
+  "category": "soft-drinks",
+  "options": [
+    {
+      "id": "bottle-330-ml",
+      "price": 12
+    },
+    {
+      "id": "can-330-ml",
+      "price": 13
+    },
+    {
+      "id": "pack-of-12",
+      "price": 144
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/malta-guinness.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["alcohol-free"]
+}

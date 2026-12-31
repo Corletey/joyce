@@ -1,0 +1,26 @@
+{
+  "name": "Coca-Cola Original",
+  "brand": "Coca-Cola",
+  "category": "soft-drinks",
+  "options": [
+    {
+      "id": "1-litre",
+      "price": 35
+    },
+    {
+      "id": "can",
+      "price": 10
+    },
+    {
+      "id": "bottle-300-ml",
+      "price": null
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/coca-cola-original.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["alcohol-free"]
+}

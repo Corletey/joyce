@@ -1,0 +1,18 @@
+{
+  "name": "Sprite",
+  "brand": "Sprite",
+  "category": "soft-drinks",
+  "options": [
+    {
+      "id": "bottle-300-ml",
+      "price": 7
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/sprite.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["alcohol-free"]
+}

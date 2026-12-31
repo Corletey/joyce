@@ -1,0 +1,17 @@
+{
+  "name": "Fanta Lemon",
+  "brand": "Fanta",
+  "category": "soft-drinks",
+  "options": [
+    {
+      "id": "bottle-300-ml",
+      "price": 7
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/fanta-lemon.webp",
+    "kind": "cutout"
+  }
+}
