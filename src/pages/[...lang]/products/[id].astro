@@ -1,0 +1,307 @@
+---
+import { getImage } from 'astro:assets';
+import Gallery from '@/components/Gallery.astro';
+import HealthWarnings from '@/components/HealthWarnings.astro';
+import PriceSticker from '@/components/PriceSticker.astro';
+import ProductGrid from '@/components/ProductGrid.astro';
+import ProductPicture from '@/components/ProductPicture.astro';
+import { SHARED_PICTURE, SHOWN, site } from '@/constants';
+import { languagePaths, shopMessages, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  categoryPath,
+  getCategories,
+  getProducts,
+  productPath,
+  type Product,
+} from '@/lib/catalogue';
+import { formatPrice, lowestPrice, priceLabel } from '@/lib/price';
+import { breadcrumbData, productData } from '@/lib/structured-data';
+import { whatsappUrl } from '@/lib/whatsapp';
+
+export async function getStaticPaths() {
+  const pages = languagePaths().map(async ({ params, props }) =>
+    (await getProducts(props.lang)).map((product) => ({
+      params: { ...params, id: product.id },
+      props: { product },
+    })),
+  );
+  return (await Promise.all(pages)).flat();
+}
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const { data } = product;
+const { lang, t, link } = useLanguage(Astro.url);
+const category = (await getCategories(lang)).find(({ id }) => id === data.category.id)!;
+const path = link(productPath(product.id));
+const shelf = link(categoryPath(category.id));
+const related = (await getProducts(lang, category.id))
+  .filter(({ id }) => id !== product.id)
+  .slice(0, SHOWN.relatedProducts);
+// For search engines and for links that people share. Clothes on a shelf have no background, which
+// other sites show as black, so for those it is the gallery.
+const pictures = data.gallery.length > 0 ? data.gallery : data.image ? [data.image] : [];
+const images = await Promise.all(
+  pictures.map(async ({ src }) => {
+    const width = Math.min(src.width, SHARED_PICTURE.width);
+    return (await getImage({ src, width, format: 'jpeg' })).src;
+  }),
+);
+const price = lowestPrice(data.options);
+const trail = [
+  { name: t.nav.shop, path: link('/shop/') },
+  { name: category.data.title, path: shelf },
+  { name: data.name, path },
+];
+const priceText = price === null ? t.product.askForPrice : priceLabel(data.options, t);
+const credit = data.image?.credit;
+const notes = [
+  { title: t.product.taste, text: data.taste },
+  { title: t.product.serve, text: data.serve },
+  { title: t.product.details, list: data.features },
+  { title: t.product.wear, text: data.wear },
+].filter(({ text, list }) => text || list);
+---
+
+<BaseLayout
+  title={price === null ? t.product.title(data.name) : t.product.titleWithPrice(data.name)}
+  description={`${data.name}. ${data.summary} ${priceText} ${t.product.metaEnd}`}
+  image={images[0]}
+  data={[productData(Astro.site!, path, data, images), breadcrumbData(Astro.site!, trail)]}
+>
+  <nav class="wrap" aria-label={t.nav.breadcrumb}>
+    <a href={link('/shop/')}>{t.nav.shop}</a>
+    <span aria-hidden="true">/</span>
+    <a href={shelf}>{category.data.title}</a>
+  </nav>
+  <article>
+    {data.gallery.length > 0 ? (
+      <Gallery product={product} />
+    ) : (
+      <div
+        class="shelf"
+        style={data.image && `--shape: ${data.image.src.width / data.image.src.height}`}
+      >
+        <ProductPicture product={product} place="page" priority />
+        <p class="price">
+          <PriceSticker options={data.options} large />
+        </p>
+      </div>
+    )}
+    <div class="words">
+      <h1>{data.name}</h1>
+      <p class="summary">{data.summary}</p>
+      {data.inStock ? (
+        <ul class="options">
+          {data.options.map((option) => (
+            <li>
+              <span>
+                {option.label}{' '}
+                <span class="amount">
+                  {option.price === null ? t.price.ask : formatPrice(option.price, t.formatLocale)}
+                </span>
+              </span>
+              <button
+                class="button"
+                type="button"
+                data-add={product.id}
+                data-option={option.id}
+                aria-label={`${t.product.add}: ${data.name}, ${option.label}`}
+              >
+                {t.product.add}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="options">{t.product.outOfStockLong}</p>
+      )}
+      <a
+        href={whatsappUrl(site.phone, shopMessages.question(data.shopName))}
+        target="_blank"
+        rel="noopener"
+      >
+        {t.product.ask}
+      </a>
+      {credit && (
+        <p class="credit">
+          {t.product.photoBy} <a href={credit.source}>{credit.name}</a>,{' '}
+          <a href={credit.licenceUrl}>{credit.licence}</a>, {t.product.resized}
+        </p>
+      )}
+    </div>
+  </article>
+  {notes.length > 0 && (
+    <div class="band">
+      <div class="wrap notes">
+        {notes.map(({ title, text, list }) => (
+          <section>
+            <h2>{title}</h2>
+            {text && <p>{text}</p>}
+            {list && (
+              <ul>
+                {list.map((fact) => (
+                  <li>{fact}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
+  )}
+  {category.data.alcoholic && (
+    <div class="wrap warnings">
+      <HealthWarnings />
+    </div>
+  )}
+  {related.length > 0 && (
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title" class="wrap">
+        {t.product.more(category.data.title)}
+      </h2>
+      <ProductGrid products={related} row sign={data.tastes.length > 0 ? 'finder' : 'shop'} />
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  nav {
+    display: flex;
+    gap: var(--space-2xs);
+    padding-block: var(--space-xl) var(--space-s);
+  }
+
+  /* The shelf starts at the edge of the screen, and the words stand beside it. */
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-l) var(--column-gap);
+    align-items: center;
+    padding-bottom: var(--space-2xl);
+  }
+
+  .shelf {
+    --room: var(--shelf-product);
+    height: calc(var(--room) + var(--ledge) + var(--board));
+  }
+
+  /* The price hangs from the board. */
+  .price {
+    position: absolute;
+    right: var(--gutter);
+    bottom: calc(-1 * var(--space-l));
+  }
+
+  .words {
+    max-width: calc(var(--width-post) + var(--gutter));
+    padding-right: var(--gutter);
+  }
+
+  h1 {
+    font-size: var(--text-title);
+  }
+
+  .summary {
+    margin-top: var(--space-s);
+    font-size: var(--text-subtitle);
+    line-height: 1.35;
+  }
+
+  .options {
+    margin-block: var(--space-m);
+  }
+
+  /* Long flavour names push the button to its own line on small phones. */
+  .options li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+    padding-block: var(--space-xs);
+    border-bottom: var(--hairline) solid var(--line);
+    font-weight: 600;
+  }
+
+  .options li > span {
+    flex: 1 1 var(--label);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .amount {
+    display: block;
+    font: 400 var(--text-heading) / 1.3 var(--font-display);
+  }
+
+  .options .button {
+    flex: none;
+    min-width: var(--label);
+  }
+
+  .credit {
+    margin-top: var(--space-s);
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-half)), 1fr));
+    gap: var(--space-l) var(--column-gap);
+    padding-block: var(--space-2xl);
+  }
+
+  .notes h2 {
+    margin-bottom: var(--space-xs);
+    color: var(--sun);
+    font-size: var(--text-subtitle);
+  }
+
+  .notes p,
+  .notes ul {
+    font-size: var(--text-lead);
+  }
+
+  .notes ul {
+    padding-left: 1.1em;
+    list-style: disc;
+  }
+
+  .notes li::marker {
+    color: var(--sun);
+  }
+
+  .warnings {
+    padding-block: var(--space-xl);
+  }
+
+  .related {
+    padding-top: var(--space-l);
+  }
+
+  .related h2 {
+    margin-bottom: var(--space-l);
+  }
+
+  @media (max-width: 50rem) {
+    /* Wide, low goods such as folded cloth get a lower shelf, or an empty wall would stand above them.
+       A shape of 2 is twice as wide as it is high. */
+    .shelf {
+      --room: min(var(--shelf-product), calc(100vw / var(--shape, 1) + var(--space-2xl)));
+    }
+
+    article {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+    }
+
+    .words {
+      max-width: none;
+      padding-left: var(--gutter);
+    }
+  }
+</style>
