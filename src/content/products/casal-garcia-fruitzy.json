@@ -1,0 +1,26 @@
+{
+  "name": "Casal Garcia Fruitzy",
+  "brand": "Casal Garcia",
+  "category": "wine",
+  "options": [
+    {
+      "id": "passion-fruit",
+      "price": 80
+    },
+    {
+      "id": "strawberry",
+      "price": 80
+    },
+    {
+      "id": "melon",
+      "price": 80
+    }
+  ],
+  "inStock": true,
+  "featured": true,
+  "image": {
+    "src": "../../assets/products/casal-garcia-fruitzy.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["sweet", "fresh"]
+}

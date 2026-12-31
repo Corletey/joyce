@@ -1,0 +1,18 @@
+{
+  "name": "Serengeti Sweet White Wine",
+  "brand": "Serengeti",
+  "category": "wine",
+  "options": [
+    {
+      "id": "bottle",
+      "price": 90
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/serengeti-sweet-white.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["sweet"]
+}

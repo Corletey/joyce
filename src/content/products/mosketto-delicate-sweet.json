@@ -1,0 +1,23 @@
+{
+  "name": "Mosketto Delicate Sweet Wine",
+  "brand": "Mosketto",
+  "category": "wine",
+  "options": [
+    {
+      "id": "white",
+      "price": 120
+    },
+    {
+      "id": "red",
+      "price": 120
+    }
+  ],
+  "inStock": true,
+  "featured": true,
+  "image": {
+    "src": "../../assets/products/mosketto-delicate-sweet.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["sweet"],
+  "isNew": true
+}
