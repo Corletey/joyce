@@ -1,0 +1,23 @@
+{
+  "name": "Sunlight Antibacterial Germ Protect Soap",
+  "brand": "Sunlight",
+  "category": "toiletries",
+  "options": [
+    {
+      "id": "bar",
+      "price": 12
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/sunlight-antibacterial-soap.webp",
+    "kind": "cutout",
+    "credit": {
+      "name": "Open Food Facts",
+      "source": "https://world.openfoodfacts.org/product/6001087372411",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Holy Insecticide Spray",
+  "brand": "Holy",
+  "category": "toiletries",
+  "options": [
+    {
+      "id": "600-ml",
+      "price": 35
+    },
+    {
+      "id": "750-ml",
+      "price": 50
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/holy-insecticide-spray.webp",
+    "kind": "cutout"
+  }
+}

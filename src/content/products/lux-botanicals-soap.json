@@ -1,0 +1,41 @@
+{
+  "name": "Lux Botanicals Soap",
+  "brand": "Lux",
+  "category": "toiletries",
+  "options": [
+    {
+      "id": "wake-me-up",
+      "price": 12
+    },
+    {
+      "id": "shake-me-up",
+      "price": 12
+    },
+    {
+      "id": "soft-touch",
+      "price": 12
+    },
+    {
+      "id": "soft-caress",
+      "price": 12
+    },
+    {
+      "id": "velvet-touch",
+      "price": 12
+    },
+    {
+      "id": "magical-spell",
+      "price": 12
+    },
+    {
+      "id": "creamy-perfection",
+      "price": 12
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/lux-botanicals-soap.webp",
+    "kind": "cutout"
+  }
+}

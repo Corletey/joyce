@@ -1,0 +1,35 @@
+{
+  "name": "Lifebuoy Soap",
+  "brand": "Lifebuoy",
+  "category": "toiletries",
+  "options": [
+    {
+      "id": "total",
+      "price": 12
+    },
+    {
+      "id": "herbal",
+      "price": 12
+    },
+    {
+      "id": "lemon-fresh",
+      "price": 12
+    },
+    {
+      "id": "pimple-protect",
+      "price": 12
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/lifebuoy-soap.webp",
+    "kind": "cutout",
+    "credit": {
+      "name": "Open Food Facts",
+      "source": "https://world.openfoodfacts.org/product/6001087358613",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  }
+}

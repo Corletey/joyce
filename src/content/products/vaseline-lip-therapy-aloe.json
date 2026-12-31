@@ -1,0 +1,17 @@
+{
+  "name": "Vaseline Lip Therapy Aloe",
+  "brand": "Vaseline",
+  "category": "toiletries",
+  "options": [
+    {
+      "id": "tin",
+      "price": 25
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/vaseline-lip-therapy-aloe.webp",
+    "kind": "cutout"
+  }
+}
