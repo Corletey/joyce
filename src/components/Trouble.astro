@@ -1,0 +1,45 @@
+---
+/** Shown by src/scripts/first.js when one of our own scripts fails, so that nobody is left guessing. */
+import { site } from '@/constants';
+import { useLanguage } from '@/i18n';
+import { formatPhone } from '@/lib/phone';
+
+const {
+  t: { trouble: t },
+} = useLanguage(Astro.url);
+---
+
+<div class="sign" role="alert" data-trouble hidden>
+  <p>
+    <strong>{t.text}</strong> {t.help} <a href={`tel:${site.phone}`}>{formatPhone(site.phone)}</a>.
+  </p>
+  <div class="actions">
+    <button class="button" type="button" data-trouble-reload>
+      {t.reload}
+    </button>
+    <button class="button button--white" type="button" data-trouble-close>
+      {t.close}
+    </button>
+  </div>
+</div>
+
+<style>
+  .sign {
+    --box-padding: var(--space-m);
+    position: fixed;
+    inset: auto var(--gutter) var(--gutter) auto;
+    z-index: 6;
+    width: min(var(--card), 100% - 2 * var(--gutter));
+  }
+
+  strong {
+    display: block;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-2xs);
+    margin-top: var(--space-s);
+  }
+</style>
