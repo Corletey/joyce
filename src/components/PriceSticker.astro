@@ -1,0 +1,56 @@
+---
+/**
+ * A price card, or the lowest price when there are several sizes. Yellow is kept for real prices, so
+ * a product without one gets a white card.
+ */
+import { useLanguage } from '@/i18n';
+import { lowestPrice, priceLabel, type Priced } from '@/lib/price';
+
+interface Props {
+  options: readonly Priced[];
+  large?: boolean;
+}
+const { options, large = false } = Astro.props;
+const { t } = useLanguage(Astro.url);
+const unknown = lowestPrice(options) === null;
+---
+
+<span class:list={['sticker', { large, unknown }]}>{priceLabel(options, t)}</span>
+
+<style>
+  .sticker {
+    display: inline-block;
+    padding: var(--space-3xs) var(--space-xs);
+    border-radius: var(--radius);
+    background: var(--sun);
+    box-shadow: var(--lift-small);
+    color: var(--ink);
+    font: 400 var(--text-heading) / 1.15 var(--font-display);
+    white-space: nowrap;
+    rotate: -2deg;
+  }
+
+  .unknown {
+    background: var(--shelf);
+    font-size: var(--text-small);
+  }
+
+  /* A swing tag with a hole for the string. */
+  .large {
+    padding: var(--space-xs) var(--space-m) var(--space-xs) var(--space-xl);
+    border-radius: 0;
+    background: radial-gradient(
+      circle at calc(var(--space-l) * 0.8) 50%,
+      var(--clear) var(--space-3xs),
+      var(--sun) calc(var(--space-3xs) + var(--hairline))
+    );
+    box-shadow: none;
+    clip-path: polygon(0 50%, var(--space-m) 0, 100% 0, 100% 100%, var(--space-m) 100%);
+    font-size: var(--text-title);
+  }
+
+  .large.unknown {
+    background-color: var(--wall-pale);
+    font-size: var(--text-subtitle);
+  }
+</style>

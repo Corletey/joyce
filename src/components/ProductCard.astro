@@ -1,0 +1,149 @@
+---
+/** One product standing on a shelf, with its price on the edge of the board. */
+import PriceSticker from './PriceSticker.astro';
+import ProductPicture from './ProductPicture.astro';
+import { useLanguage } from '@/i18n';
+import { productPath, type Product } from '@/lib/catalogue';
+import { lowestPrice } from '@/lib/price';
+
+interface Props {
+  product: Product;
+  categoryTitle?: string;
+}
+const { product, categoryTitle = '' } = Astro.props;
+const { t, link } = useLanguage(Astro.url);
+const { name, shopName, brand, options, inStock, tastes } = product.data;
+const onlyOption = options.length === 1 ? options[0] : undefined;
+// The taste tells a buyer most. What has none, such as water or biscuits, shows its size instead.
+const detail = tastes[0] ? t.finder.tastes[tastes[0]].label : onlyOption?.label;
+// Read by src/scripts/shop-filter.ts. People may type the English name that is on the label.
+const labels = options.map((option) => option.label);
+const searchText = [name, shopName, brand ?? '', categoryTitle, ...labels].join(' ');
+---
+
+<li
+  class="card"
+  data-product={product.id}
+  data-tastes={tastes.join(' ')}
+  data-search={searchText}
+  data-category={product.data.category.id}
+  data-price={lowestPrice(options) ?? ''}
+>
+  <div class="shelf">
+    <ProductPicture product={product} />
+  </div>
+  <div class="words">
+    <h3>
+      <a href={link(productPath(product.id))}>{name}</a>
+    </h3>
+    {detail && <p>{detail}</p>}
+  </div>
+  <div class="tag">
+    <PriceSticker options={options} />
+  </div>
+  {!inStock ? (
+    <p class="note">{t.product.outOfStock}</p>
+  ) : onlyOption ? (
+    <button
+      class="button button--white"
+      type="button"
+      data-add={product.id}
+      data-option={onlyOption.id}
+      aria-label={`${t.product.add}: ${name}`}
+    >
+      {t.product.add}
+    </button>
+  ) : (
+    <p class="note">{t.product.choices(options.length)}</p>
+  )}
+</li>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: var(--space-xl);
+    text-align: center;
+  }
+
+  .shelf {
+    width: 100%;
+    margin-bottom: var(--space-l);
+  }
+
+  .shelf :global(img) {
+    transition: transform var(--slow) var(--glide);
+    transform-origin: bottom;
+  }
+
+  .card:hover .shelf :global(img) {
+    transform: scale(1.05);
+  }
+
+  /* What hangs on a peg swings a little. */
+  .shelf :global(.hanging) {
+    transform-origin: top;
+  }
+
+  .card:hover .shelf :global(.hanging) {
+    transform: rotate(2deg);
+  }
+
+  /* Hangs over the edge of the board. */
+  .tag {
+    position: absolute;
+    top: calc(var(--shelf-card) + var(--ledge) + var(--space-3xs));
+  }
+
+  /* Names take one to three lines, so the buttons are pushed down to one height. */
+  .words {
+    margin-bottom: auto;
+    padding: 0 var(--space-2xs) var(--space-s);
+  }
+
+  h3 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  /* The whole card opens the product; the button sits above this layer. */
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .card:hover h3 a {
+    text-decoration: underline;
+  }
+
+  .words p {
+    margin-inline: auto;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  .button {
+    position: relative;
+    z-index: 1;
+    min-height: var(--tap);
+    padding-inline: var(--space-s);
+  }
+
+  .button:hover {
+    --plate: var(--awning);
+    --edge: var(--awning-shade);
+    color: var(--shelf);
+  }
+
+  .note {
+    color: var(--ink-soft);
+    line-height: var(--tap);
+  }
+</style>
