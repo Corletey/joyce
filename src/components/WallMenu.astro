@@ -1,0 +1,70 @@
+---
+/** The sections of the shop, lettered on the wall as shops do it here. */
+import { useLanguage } from '@/i18n';
+import { categoryPath, getCategories } from '@/lib/catalogue';
+import { sceneStyle } from '@/lib/scenes';
+
+const { lang, t, link } = useLanguage(Astro.url);
+const categories = await getCategories(lang);
+---
+
+<section class="wall section" aria-labelledby="wall-title" style={await sceneStyle('wall')}>
+  <div class="wrap">
+    <h2 id="wall-title" class="outlined">
+      {t.home.wall}
+    </h2>
+    <ul>
+      {categories.map(({ id, data }) => (
+        <li>
+          <a class="lettered outlined" href={link(categoryPath(id))}>
+            {data.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* The words go right across the shadow of the palm, so here it is washed out. */
+  section {
+    --shown: var(--picture);
+    border-bottom: var(--band) solid var(--wall-deep);
+    background:
+      linear-gradient(var(--wash), var(--wash)),
+      var(--wall) var(--shown) 50% 0 / cover;
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    section {
+      --shown: var(--picture-tall);
+    }
+  }
+
+  h2 {
+    font-size: var(--text-subtitle);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-l);
+    margin-top: var(--space-s);
+  }
+
+  a {
+    display: inline-block;
+    padding-block: var(--space-3xs);
+    font-size: calc(var(--text-title) * 1.12);
+    text-decoration: none;
+  }
+
+  /* Two tins of paint. Red needs large letters to be easy to read on blue. */
+  li:nth-child(even) a {
+    color: var(--awning-deep);
+  }
+
+  a:hover {
+    text-decoration: underline var(--focus);
+  }
+</style>
