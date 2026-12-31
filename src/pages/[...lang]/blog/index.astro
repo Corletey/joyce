@@ -1,0 +1,22 @@
+---
+import PageHead from '@/components/PageHead.astro';
+import PostList from '@/components/PostList.astro';
+import Scene from '@/components/Scene.astro';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPosts } from '@/lib/blog';
+
+export const getStaticPaths = languagePaths;
+const { lang, t } = useLanguage(Astro.url);
+const posts = await getPosts(lang);
+---
+
+<BaseLayout title={t.blog.title} description={t.blog.description}>
+  <PageHead title={t.blog.heading} lead={t.blog.lead}>
+    <Scene slot="picture" name="dinner" sizes="(min-width: 62rem) 42vw, 100vw" priority />
+  </PageHead>
+  <div class="wrap section">
+    <h2 class="visually-hidden">{t.blog.posts}</h2>
+    <PostList posts={posts} />
+  </div>
+</BaseLayout>

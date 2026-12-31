@@ -1,0 +1,252 @@
+---
+import { render } from 'astro:content';
+import PageHead from '@/components/PageHead.astro';
+import PostList from '@/components/PostList.astro';
+import ProductGrid from '@/components/ProductGrid.astro';
+import Scene from '@/components/Scene.astro';
+import { SHOWN, site } from '@/constants';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPosts, postPath, type Post } from '@/lib/blog';
+import { getProducts } from '@/lib/catalogue';
+import { breadcrumbData, postData } from '@/lib/structured-data';
+
+export async function getStaticPaths() {
+  const pages = languagePaths().map(async ({ params, props }) =>
+    (await getPosts(props.lang)).map((post) => ({
+      params: { ...params, id: post.slug },
+      props: { post },
+    })),
+  );
+  return (await Promise.all(pages)).flat();
+}
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { data } = post;
+const { lang, t, link } = useLanguage(Astro.url);
+const { Content, headings } = await render(post.entry);
+const all = await getProducts(lang);
+// In the order the post lists them.
+const products = data.products.flatMap(({ id }) => all.find((product) => product.id === id) ?? []);
+const more = (await getPosts(lang)).filter(({ slug }) => slug !== post.slug).slice(0, SHOWN.posts);
+const path = link(postPath(post.slug));
+const shown = data.updated ?? data.published;
+const trail = [
+  { name: t.nav.blog, path: link('/blog/') },
+  { name: data.title, path },
+];
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  data={[postData(Astro.site!, path, lang, data), breadcrumbData(Astro.site!, trail)]}
+>
+  <article>
+    <PageHead title={data.title} long>
+      <p>
+        {data.updated ? t.blog.updated : t.blog.published}{' '}
+        <time datetime={shown.toISOString().slice(0, 10)}>
+          {shown.toLocaleDateString(t.formatLocale, { dateStyle: 'long', timeZone: site.timeZone })}
+        </time>
+      </p>
+      <Scene slot="picture" name={data.scene} sizes="(min-width: 62rem) 42vw, 100vw" priority />
+    </PageHead>
+    <div class="post section">
+      <div class="text">
+        <div class="prose">
+          <Content />
+        </div>
+        {data.sources.length > 0 && (
+          <section class="sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">{t.blog.sources}</h2>
+            <ul>
+              {data.sources.map(({ title, url }) => (
+                <li>
+                  <a href={url}>{title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+      <aside aria-label={t.blog.beside}>
+        <nav aria-labelledby="contents-title">
+          <h2 id="contents-title">{t.blog.contents}</h2>
+          <ul>
+            {headings.map(({ slug, text }) => (
+              <li>
+                <a href={`#${slug}`}>{text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <section aria-labelledby="shelves-title">
+          <h2 id="shelves-title">{t.home.shelves}</h2>
+          <ProductGrid products={products} row sign="shop" />
+        </section>
+      </aside>
+    </div>
+  </article>
+  <section class="wrap section more" aria-labelledby="more-title">
+    <h2 id="more-title">{t.blog.more}</h2>
+    <PostList posts={more} />
+  </section>
+</BaseLayout>
+
+<style>
+  /* The text on the left. On the right a shelf that runs off the screen, and stays while you read. */
+  .post {
+    display: grid;
+    gap: var(--space-2xl) var(--column-gap);
+    padding-left: var(--side);
+  }
+
+  .text {
+    max-width: calc(var(--width-post) + var(--side));
+    padding-right: var(--side);
+  }
+
+  .prose {
+    font-size: var(--text-lead);
+  }
+
+  .prose :global(p) {
+    max-width: none;
+  }
+
+  .prose :global(> * + *) {
+    margin-top: var(--space-s);
+  }
+
+  .prose :global(h2) {
+    margin-top: var(--space-xl);
+    font-size: var(--text-subtitle);
+  }
+
+  .prose :global(ul) {
+    padding-left: var(--space-s);
+    list-style: disc;
+  }
+
+  .prose :global(li + li) {
+    margin-top: var(--space-2xs);
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .prose :global(:is(th, td)) {
+    padding: var(--space-2xs) var(--space-xs) var(--space-2xs) 0;
+    border-bottom: var(--hairline) solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  /* Phones: four columns side by side need every bit of the width. */
+  @media (max-width: 30rem) {
+    .prose :global(:is(th, td)) {
+      padding-right: var(--space-2xs);
+      font-size: var(--text-small);
+    }
+  }
+
+  .sources {
+    margin-top: var(--space-xl);
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  .sources h2,
+  aside h2 {
+    margin-bottom: var(--space-2xs);
+    font-size: var(--text-heading);
+    text-shadow: none;
+  }
+
+  aside {
+    min-width: 0;
+  }
+
+  /* Phones show the text at once, and the shelf after it. */
+  nav {
+    display: none;
+  }
+
+  .more {
+    padding-top: 0;
+  }
+
+  .more h2 {
+    margin-bottom: var(--space-l);
+  }
+
+  @media (max-width: 61.99rem) {
+    aside section {
+      margin-left: calc(-1 * var(--gutter));
+    }
+
+    aside section h2 {
+      padding-left: var(--gutter);
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .post {
+      grid-template-columns: minmax(0, var(--width-post)) minmax(var(--column-half), 1fr);
+    }
+
+    .text {
+      padding-right: 0;
+    }
+
+    aside {
+      position: sticky;
+      top: calc(var(--header) + var(--space-l));
+      align-self: start;
+      display: grid;
+      /* Without a lower limit of 0 the sliding shelf would push the page wider than the screen. */
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-l);
+    }
+
+    nav {
+      display: block;
+      padding-right: var(--gutter);
+    }
+
+    nav li {
+      border-top: var(--hairline) solid var(--line);
+    }
+
+    nav a {
+      display: block;
+      padding-block: var(--space-2xs);
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Lower bottles, so that the whole panel fits on the screen. */
+    aside section {
+      --shelf-card: var(--shelf-beside);
+    }
+  }
+
+  @media (min-width: 62rem) and (max-height: 56rem) {
+    aside :global(:is(.card .button, .note, .words p)) {
+      display: none;
+    }
+
+    aside :global(.card) {
+      padding-bottom: var(--space-xs);
+    }
+  }
+</style>

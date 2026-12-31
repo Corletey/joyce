@@ -1,0 +1,128 @@
+---
+/** Blog posts as cards with a picture. */
+import Scene from './Scene.astro';
+import { useLanguage } from '@/i18n';
+import { postPath, type Post } from '@/lib/blog';
+
+interface Props {
+  posts: Post[];
+}
+const { link } = useLanguage(Astro.url);
+---
+
+<ul>
+  {Astro.props.posts.map(({ slug, data }) => (
+    <li>
+      <div class="picture">
+        <Scene name={data.scene} sizes="(min-width: 62rem) 33vw, (min-width: 40rem) 50vw, 100vw" />
+      </div>
+      <div class="words">
+        <h3>
+          <a href={link(postPath(slug))}>{data.title}</a>
+        </h3>
+        <p>{data.description}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: var(--space-2xl) var(--space-l);
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-s);
+  }
+
+  /* The subject of every one of these pictures stands on the right. */
+  .picture {
+    --keep: 78% 50%;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    aspect-ratio: 16 / 10;
+    box-shadow: var(--lift-small);
+  }
+
+  .picture :global(img) {
+    transition: transform var(--slow) var(--glide);
+  }
+
+  li:hover .picture :global(img) {
+    transform: scale(1.04);
+  }
+
+  h3 {
+    font: 400 var(--text-subtitle) / 1.15 var(--font-display);
+    text-wrap: balance;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  li:hover a {
+    text-decoration: underline;
+  }
+
+  /* The whole card opens the post. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  p {
+    margin-top: var(--space-2xs);
+    color: var(--words-soft);
+  }
+
+  /* When the posts do not fill all rows, the newest one gets more room, so that no place is empty. */
+  @media (min-width: 40rem) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    li:first-child:nth-last-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    li:first-child:nth-last-child(odd) {
+      grid-column: auto;
+    }
+
+    li:first-child:nth-last-child(3n + 1) {
+      grid-column: 1 / -1;
+    }
+
+    li:first-child:nth-last-child(3n + 2) {
+      grid-column: span 2;
+    }
+  }
+
+  /* Across the whole page the picture stands beside the words. */
+  @media (min-width: 40rem) and (max-width: 61.99rem) {
+    li:first-child:nth-last-child(odd) {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    li:first-child:nth-last-child(3n + 1) {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+</style>
