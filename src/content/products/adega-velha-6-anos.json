@@ -1,0 +1,18 @@
+{
+  "name": "Adega Velha 6 Anos Reserva",
+  "brand": "Adega Velha",
+  "category": "spirits",
+  "options": [
+    {
+      "id": "bottle",
+      "price": 270
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/adega-velha-6-anos.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["rich"]
+}

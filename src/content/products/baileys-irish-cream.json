@@ -1,0 +1,19 @@
+{
+  "name": "Baileys Original Irish Cream",
+  "brand": "Baileys",
+  "category": "spirits",
+  "options": [
+    {
+      "id": "1-litre",
+      "price": 420
+    }
+  ],
+  "inStock": true,
+  "featured": true,
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/baileys-irish-cream.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["sweet", "rich"]
+}

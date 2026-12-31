@@ -1,0 +1,18 @@
+{
+  "name": "Gordon's London Dry Gin",
+  "brand": "Gordon's",
+  "category": "spirits",
+  "options": [
+    {
+      "id": "bottle",
+      "price": 250
+    }
+  ],
+  "inStock": true,
+  "featured": true,
+  "image": {
+    "src": "../../assets/products/gordons-london-dry-gin.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["fresh"]
+}

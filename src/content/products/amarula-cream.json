@@ -1,0 +1,19 @@
+{
+  "name": "Amarula Cream Liqueur",
+  "brand": "Amarula",
+  "category": "spirits",
+  "options": [
+    {
+      "id": "1-litre",
+      "price": 400
+    }
+  ],
+  "inStock": true,
+  "featured": true,
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/amarula-cream.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["sweet", "rich"]
+}
