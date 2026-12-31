@@ -1,0 +1,275 @@
+---
+import PageHead from '@/components/PageHead.astro';
+import Scene from '@/components/Scene.astro';
+import { PARTY } from '@/constants';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { postPath } from '@/lib/blog';
+import { categoryPath } from '@/lib/catalogue';
+import { planParty } from '@/lib/party';
+
+export const getStaticPaths = languagePaths;
+const { t, link } = useLanguage(Astro.url);
+const text = t.party;
+const { guests, drinkersPercent, drinksEach } = PARTY.defaults;
+// The answer is already in the page before any script runs.
+const plan = planParty({ ...PARTY.defaults, withSpirits: false });
+const choices = Array.from({ length: PARTY.maxDrinksEach }, (_, index) => index + 1);
+const examples = PARTY.examples.map((count) =>
+  planParty({ ...PARTY.defaults, guests: count, withSpirits: false }),
+);
+const capitalise = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
+---
+
+<BaseLayout title={text.title} description={text.description}>
+  <PageHead title={text.heading} lead={text.lead}>
+    <Scene slot="picture" name="party" sizes="(min-width: 62rem) 42vw, 100vw" priority />
+  </PageHead>
+  <div class="page">
+    <div class="wrap">
+      <form data-party>
+        <div class="questions">
+          <label>
+            {text.guests}
+            <input
+              type="number"
+              name="guests"
+              min="1"
+              max={PARTY.maxGuests}
+              value={guests}
+              inputmode="numeric"
+            />
+          </label>
+          <label>
+            <span>
+              {text.drinkers} <strong data-percent>{drinkersPercent}%</strong>
+            </span>
+            <input
+              type="range"
+              name="drinkers"
+              min="0"
+              max="100"
+              step="5"
+              value={drinkersPercent}
+            />
+          </label>
+          <label>
+            {text.each}
+            <select name="each">
+              {choices.map((count) => (
+                <option selected={count === drinksEach}>{count}</option>
+              ))}
+            </select>
+          </label>
+          <label class="tick">
+            <input type="checkbox" name="spirits" /> {text.spirits}
+          </label>
+        </div>
+        <output class="sign">
+          <span class="row">
+            <b data-plan="wine">{plan.wine}</b> {text.wineLine}
+          </span>
+          <span class="row" data-spirits-line hidden>
+            <b data-plan="spirits">{plan.spirits}</b> {text.spiritsLine}
+          </span>
+          <span class="row">
+            <b data-plan="soft">{plan.soft}</b> {text.softLine}
+          </span>
+          <span class="row">
+            <b data-plan="water">{plan.water}</b> {text.waterLine}
+          </span>
+        </output>
+      </form>
+    </div>
+  </div>
+  <div class="wrap section below">
+    <div>
+      <h2>{text.how}</h2>
+      <p>{text.howText(PARTY.glassesPerWineBottle, PARTY.measuresPerSpiritBottle)}</p>
+      <p>
+        {text.guide}{' '}
+        <a href={link(postPath('how-many-bottles-of-wine-for-a-party'))}>{text.tips}</a>.
+      </p>
+      <div class="actions">
+        <a class="button" href={link(categoryPath('wine'))}>
+          {text.chooseWine}
+        </a>
+        <a class="button button--white" href={link(categoryPath('soft-drinks'))}>
+          {text.chooseSoft}
+        </a>
+      </div>
+    </div>
+    <table>
+      <caption>{text.examples(drinkersPercent, drinksEach)}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{text.guests}</th>
+          <th scope="col">{capitalise(text.wineLine)}</th>
+          <th scope="col">{capitalise(text.softLine)}</th>
+          <th scope="col">{capitalise(text.waterLine)}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {examples.map(({ guests: count, wine, soft, water }) => (
+          <tr>
+            <th scope="row">{count}</th>
+            <td>{wine}</td>
+            <td>{soft}</td>
+            <td>{water}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--section);
+    background: var(--sun-pale);
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-half)), 1fr));
+    gap: var(--space-xl) var(--column-gap);
+  }
+
+  .questions {
+    display: grid;
+    align-content: start;
+    gap: var(--space-m);
+  }
+
+  label {
+    display: grid;
+    gap: var(--space-2xs);
+    font-weight: 600;
+  }
+
+  strong {
+    font: 400 var(--text-heading) / 1 var(--font-display);
+  }
+
+  input[type='number'],
+  select {
+    width: 100%;
+    height: var(--space-2xl);
+    padding-inline: var(--space-s);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--shelf);
+    font: 400 var(--text-subtitle) / 1 var(--font-display);
+  }
+
+  input[type='range'],
+  input[type='checkbox'] {
+    accent-color: var(--awning);
+  }
+
+  input[type='range'] {
+    height: var(--space-l);
+  }
+
+  .tick {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: var(--tap);
+  }
+
+  .tick input {
+    width: var(--tick);
+    height: var(--tick);
+  }
+
+  output {
+    display: block;
+  }
+
+  .row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-s);
+    padding-block: var(--space-2xs);
+    border-bottom: var(--hairline) solid var(--line);
+    font-size: var(--text-heading);
+  }
+
+  .row:last-child {
+    border: 0;
+  }
+
+  b {
+    min-width: 2.1ch;
+    font: 400 var(--text-figure) / 1.1 var(--font-display);
+  }
+
+  .below {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-half)), 1fr));
+    gap: var(--space-2xl) var(--column-gap);
+  }
+
+  .below p {
+    max-width: none;
+    margin-top: var(--space-s);
+  }
+
+  /* Stretched to the height of the text beside it. */
+  table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+  }
+
+  caption {
+    padding-bottom: var(--space-s);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  thead th {
+    padding: var(--space-xs);
+    background: var(--wall-deep);
+    color: var(--shelf);
+    line-height: 1.2;
+    vertical-align: bottom;
+  }
+
+  tbody :is(th, td) {
+    padding: var(--space-2xs) var(--space-xs);
+    border-bottom: var(--hairline) solid var(--line);
+    font: 400 var(--text-subtitle) / 1.2 var(--font-display);
+  }
+
+  table :is(th, td) {
+    text-align: right;
+  }
+
+  table :is(th, td):first-child {
+    text-align: left;
+  }
+
+  /* Phones: four columns side by side need every bit of the width, above all in French. */
+  @media (max-width: 30rem) {
+    table :is(th, td) {
+      padding-inline: var(--space-3xs);
+    }
+
+    thead th {
+      font-size: var(--text-small);
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+  }
+</style>
+
+<script>
+  import '@/scripts/party';
+</script>
