@@ -1,0 +1,170 @@
+---
+import PageHead from '@/components/PageHead.astro';
+import Scene from '@/components/Scene.astro';
+import { site } from '@/constants';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatPhone } from '@/lib/phone';
+import { sceneStyle } from '@/lib/scenes';
+
+export const getStaticPaths = languagePaths;
+const { t, link } = useLanguage(Astro.url);
+const text = t.ordering;
+---
+
+<BaseLayout title={text.title} description={text.description}>
+  <PageHead title={text.heading} lead={text.lead}>
+    <Scene slot="picture" name="open" sizes="(min-width: 62rem) 42vw, 100vw" priority />
+  </PageHead>
+  <section class="steps" aria-label={text.heading} style={await sceneStyle('wall')}>
+    <ol class="wrap">
+      {text.steps.map((step) => (
+        <li class="sign">
+          <h2>{step.title}</h2>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="wrap section" aria-labelledby="facts-title">
+    <h2 id="facts-title">{text.details}</h2>
+    <div class="facts">
+      {text.facts.map(({ title, points }) => (
+        <div>
+          <h3>{title}</h3>
+          <ul>
+            {points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="band" aria-labelledby="ready-title">
+    <div class="wrap ready">
+      <h2 id="ready-title">{text.ready}</h2>
+      <div class="actions">
+        <a class="button" href={link('/shop/')}>
+          {t.home.browse}
+        </a>
+        <a class="button button--white" href={link('/find-my-drink/')}>
+          {t.home.help}
+        </a>
+      </div>
+      <p>
+        {text.talk} <a href={`tel:${site.phone}`}>{formatPhone(site.phone)}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .steps {
+    padding-block: var(--section);
+    background: var(--sun-pale);
+  }
+
+  /* Five signs side by side, numbered by the sign painter. */
+  ol {
+    display: grid;
+    gap: var(--space-m);
+    counter-reset: step;
+  }
+
+  ol li {
+    --box-padding: var(--space-m);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-m);
+    align-content: start;
+    counter-increment: step;
+  }
+
+  ol li::before {
+    content: counter(step);
+    grid-row: 1 / 3;
+    color: var(--awning);
+    font: 400 var(--text-figure) / 0.9 var(--font-display);
+    text-shadow: var(--drop) var(--drop) 0 var(--line);
+  }
+
+  ol h2 {
+    font-size: var(--text-heading);
+    line-height: 1.15;
+    text-shadow: none;
+  }
+
+  ol p {
+    margin-top: var(--space-2xs);
+  }
+
+  /* Two by two, and the last one across. */
+  @media (min-width: 44rem) {
+    ol {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    ol li:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 75rem) {
+    ol {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    ol li:last-child {
+      grid-column: auto;
+    }
+
+    ol li {
+      grid-template-columns: 1fr;
+    }
+
+    ol li::before {
+      grid-row: auto;
+      margin-bottom: var(--space-s);
+    }
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-fact)), 1fr));
+    gap: var(--space-xl) var(--space-l);
+    margin-top: var(--space-l);
+  }
+
+  .facts > div {
+    padding-top: var(--space-s);
+    border-top: var(--stroke) solid var(--ink);
+  }
+
+  h3 {
+    font: 400 var(--text-subtitle) / 1.15 var(--font-display);
+  }
+
+  .facts li {
+    margin-top: var(--space-xs);
+  }
+
+  .ready {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m) var(--space-xl);
+    padding-block: var(--space-xl);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .ready p {
+    font-size: var(--text-lead);
+  }
+</style>
