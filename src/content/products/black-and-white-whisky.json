@@ -1,0 +1,18 @@
+{
+  "name": "Black & White Blended Scotch Whisky",
+  "brand": "Black & White",
+  "category": "whisky",
+  "options": [
+    {
+      "id": "bottle",
+      "price": 180
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/black-and-white-whisky.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["rich"]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "The Honest Man Truth Edition Whisky",
+  "brand": "The Honest Man",
+  "category": "whisky",
+  "options": [
+    {
+      "id": "1-litre",
+      "price": 150
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/honest-man-truth-edition.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["rich"]
+}

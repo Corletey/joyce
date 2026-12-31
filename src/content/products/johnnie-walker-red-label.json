@@ -1,0 +1,22 @@
+{
+  "name": "Johnnie Walker Red Label",
+  "brand": "Johnnie Walker",
+  "category": "whisky",
+  "options": [
+    {
+      "id": "1-litre",
+      "price": 340
+    },
+    {
+      "id": "200-ml",
+      "price": 75
+    }
+  ],
+  "inStock": true,
+  "featured": true,
+  "image": {
+    "src": "../../assets/products/johnnie-walker-red-label.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["rich"]
+}
