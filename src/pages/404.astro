@@ -1,0 +1,161 @@
+---
+/** The host serves this one page for every wrong address, so it speaks both languages. */
+import MissingBottle from '@/components/MissingBottle.astro';
+import PageHead from '@/components/PageHead.astro';
+import ProductPicture from '@/components/ProductPicture.astro';
+import { SHOWN } from '@/constants';
+import { LANGUAGES, localPath, texts } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProducts, productPath } from '@/lib/catalogue';
+
+const { en } = texts;
+const bottles = (await getProducts('en'))
+  .filter(({ data }) => data.featured && data.inStock && data.image?.kind === 'cutout')
+  .slice(0, SHOWN.missing);
+const middle = SHOWN.missing / 2;
+---
+
+<BaseLayout title={en.missing.title} description={en.missing.description} noindex>
+  <PageHead title={en.missing.heading} />
+  <ul>
+    {bottles.slice(0, middle).map((product) => (
+      <li>
+        <a class="shelf" href={productPath(product.id)}>
+          <ProductPicture product={product} />
+        </a>
+      </li>
+    ))}
+    <li class="shelf gap" aria-hidden="true">
+      <MissingBottle />
+      <span>404</span>
+    </li>
+    {bottles.slice(middle).map((product) => (
+      <li>
+        <a class="shelf" href={productPath(product.id)}>
+          <ProductPicture product={product} />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="wrap section">
+    {LANGUAGES.map((lang) => {
+      const t = texts[lang];
+      return (
+        <section lang={lang} aria-labelledby={`missing-${lang}`}>
+          <h2 id={`missing-${lang}`}>{t.missing.title}</h2>
+          <p>{t.missing.text}</p>
+          <form
+            action={localPath(lang, '/shop/')}
+            role="search"
+            aria-label={t.missing.searchButton}
+          >
+            <label>
+              <span>{t.shop.search}</span>
+              <input type="search" name="q" placeholder={t.shop.searchExample} />
+            </label>
+            <button class="button" type="submit">
+              {t.missing.searchButton}
+            </button>
+          </form>
+          <p class="links">
+            <a href={localPath(lang, '/')}>{t.nav.home}</a>
+            <a href={localPath(lang, '/shop/')}>{t.home.browse}</a>
+            <a href={localPath(lang, '/find-my-drink/')}>{t.home.help}</a>
+          </p>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  ul {
+    display: flex;
+    overflow: clip;
+  }
+
+  li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* The place where the bottle should be: its outline, and its price card on the board. */
+  .gap {
+    place-items: end center;
+  }
+
+  .gap span {
+    position: absolute;
+    bottom: var(--space-2xs);
+    padding: var(--space-3xs) var(--space-s);
+    border-radius: var(--radius);
+    background: var(--sun);
+    box-shadow: var(--lift-small);
+    font: 400 var(--text-title) / 1 var(--font-display);
+    rotate: -2deg;
+  }
+
+  .shelf :global(img) {
+    transition: transform var(--slow) var(--glide);
+    transform-origin: bottom;
+  }
+
+  a.shelf:hover :global(img) {
+    transform: scale(1.05);
+  }
+
+  /* Phones have room for one bottle on each side of the gap. */
+  @media (max-width: 40rem) {
+    li:is(:first-child, :last-child) {
+      display: none;
+    }
+  }
+
+  .section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-half)), 1fr));
+    gap: var(--space-2xl) var(--column-gap);
+  }
+
+  h2 {
+    font-size: var(--text-subtitle);
+  }
+
+  p {
+    margin-top: var(--space-xs);
+  }
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+  }
+
+  label {
+    flex: 1 1 var(--column-choice);
+    font-weight: 600;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    height: var(--field);
+    padding-inline: var(--space-xs);
+    border: var(--stroke) solid var(--ink-soft);
+    border-radius: var(--radius);
+    background: var(--shelf);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    margin-top: var(--space-m);
+  }
+
+  .links a {
+    padding-block: var(--space-2xs);
+  }
+</style>
