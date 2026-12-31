@@ -1,0 +1,77 @@
+---
+/**
+ * Warnings the Ghana FDA requires on alcohol advertising, as one notice. See docs/compliance.md.
+ * The required wording is English, so other languages show their own version and then the English.
+ */
+import { DEFAULT_LANGUAGE, texts, useLanguage } from '@/i18n';
+
+const { lang } = useLanguage(Astro.url);
+const versions = lang === DEFAULT_LANGUAGE ? [lang] : [lang, DEFAULT_LANGUAGE];
+---
+
+<div class="notice">
+  <span class="age" aria-hidden="true">
+    18+
+  </span>
+  <div>
+    {versions.map((version) => (
+      <p lang={version}>
+        {texts[version].healthWarnings.map((warning) => (
+          <Fragment>
+            <span>{warning}</span>{' '}
+          </Fragment>
+        ))}
+      </p>
+    ))}
+  </div>
+</div>
+
+<style>
+  .notice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+    padding: var(--space-s) var(--space-l);
+    border: var(--stroke) solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  p {
+    max-width: none;
+    font-size: var(--text-warning);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  /* A warning goes to the next line as a whole, so that none is cut after its first word. */
+  p span {
+    display: inline-block;
+    text-wrap: balance;
+  }
+
+  p + p {
+    margin-top: var(--space-2xs);
+  }
+
+  /* A round road sign: a red ring means "not allowed". */
+  .age {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--roundel);
+    aspect-ratio: 1;
+    border: calc(var(--roundel) * 0.1) solid var(--awning);
+    border-radius: 50%;
+    background: var(--shelf);
+    color: var(--ink);
+    font: 400 calc(var(--roundel) * 0.36) / 1 var(--font-display);
+  }
+
+  @media (max-width: 40rem) {
+    .notice {
+      align-items: start;
+      padding: var(--space-s);
+      gap: var(--space-s);
+    }
+  }
+</style>
