@@ -1,0 +1,83 @@
+---
+/** Product photo, or a drawn label when we do not have a correct photo yet. */
+import { Image } from 'astro:assets';
+import type { SHELF_ROOM } from '@/constants';
+import { useLanguage } from '@/i18n';
+import type { Product } from '@/lib/catalogue';
+import { pictureSizes } from '@/lib/pictures';
+
+interface Props {
+  product: Product;
+  /** Among others on a shelf, or alone on the page of the product. */
+  place?: keyof typeof SHELF_ROOM;
+  priority?: boolean;
+}
+const {
+  product: { data },
+  place = 'card',
+  priority = false,
+} = Astro.props;
+const { image } = data;
+const { t } = useLanguage(Astro.url);
+---
+
+{image ? (
+  <Image
+    class={image.kind}
+    src={image.src}
+    alt={data.name}
+    {...pictureSizes(place, image.src)}
+    style={`max-width: min(100%, ${image.src.width}px)`}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+  />
+) : (
+  <span class="placeholder" role="img" aria-label={t.product.noPhoto(data.name)}>
+    <span aria-hidden="true">{data.brand ?? data.name}</span>
+  </span>
+)}
+
+<style>
+  /* The inline max-width stops small photos being stretched until they blur. */
+  img {
+    width: auto;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* White backgrounds disappear into the wall behind the shelf. The board is polished, so the foot of
+     each bottle shows in it, in browsers that can draw that. */
+  .cutout {
+    mix-blend-mode: multiply;
+    -webkit-box-reflect: below calc(-1 * var(--hairline))
+      linear-gradient(var(--clear) calc(100% - var(--ledge) * 0.45), var(--gloss));
+  }
+
+  /* Clothes hang from the wall, above the board. */
+  .hanging {
+    align-self: start;
+  }
+
+  /* An ordinary photograph stands on the shelf as a print with a white edge. */
+  .photo {
+    border: var(--space-3xs) solid var(--shelf);
+    box-shadow: var(--lift-small);
+  }
+
+  /* A paper label with the name of the maker. */
+  .placeholder {
+    display: grid;
+    place-items: center;
+    width: min(var(--label), 80%);
+    aspect-ratio: 3 / 4;
+    padding: var(--space-2xs);
+    border: var(--space-3xs) solid var(--shelf);
+    outline: var(--stroke) solid var(--wall-deep);
+    background: var(--wall-pale);
+    color: var(--ink);
+    font: 400 var(--text-heading) / 1.1 var(--font-display);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+</style>
