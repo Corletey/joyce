@@ -1,0 +1,32 @@
+import { site } from '../constants/index.ts';
+import type { Text } from '../i18n/en.ts';
+
+export interface Priced {
+  price: number | null;
+}
+
+/**
+ * Shows whole cedis without decimals: GH₵90, GH₵1,250, GH₵7.50. The locale matters: French uses the
+ * comma for decimals, so a French reader could take "1,250" for one cedi and a quarter.
+ */
+export function formatPrice(amount: number, locale: string): string {
+  const decimals = Number.isInteger(amount) ? 0 : 2;
+  return `${site.currencySymbol}${amount.toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
+}
+
+/** The lowest known price, or null when no option has a price yet. */
+export function lowestPrice(options: readonly Priced[]): number | null {
+  const known = options.flatMap((option) => (option.price === null ? [] : [option.price]));
+  return known.length > 0 ? Math.min(...known) : null;
+}
+
+/** Text for a price sticker. "From" appears only when the known prices differ. */
+export function priceLabel(
+  options: readonly Priced[],
+  t: Pick<Text, 'price' | 'formatLocale'>,
+): string {
+  const lowest = lowestPrice(options);
+  if (lowest === null) return t.price.ask;
+  const varies = options.some((option) => option.price !== null && option.price !== lowest);
+  return `${varies ? `${t.price.from} ` : ''}${formatPrice(lowest, t.formatLocale)}`;
+}
