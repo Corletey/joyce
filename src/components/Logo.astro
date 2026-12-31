@@ -1,0 +1,56 @@
+---
+/** The mark is a bottle with a tick on its label: Joyce's choice. Also in public/favicon.svg. */
+import { site } from '@/constants';
+import { useLanguage } from '@/i18n';
+
+const { t } = useLanguage(Astro.url);
+---
+
+<span class="logo">
+  <svg viewBox="16 4 32 56" aria-hidden="true">
+    <rect x="26" y="6" width="12" height="7" rx="2" fill="var(--sun)"></rect>
+    <path
+      d="M27 15h10v8c0 4 9 6 9 14v17a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V37c0-8 9-10 9-14z"
+      fill="var(--shelf)"
+    ></path>
+    <path
+      d="m24 43 6 6 11-13"
+      fill="none"
+      stroke="var(--awning)"
+      stroke-width="5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    ></path>
+  </svg>
+  <span class="words">
+    <span class="name lettered">{site.name}</span>
+    <span class="descriptor">{t.descriptor}</span>
+  </span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  svg {
+    height: var(--tap);
+    width: auto;
+  }
+
+  .words {
+    display: grid;
+    line-height: 1.1;
+  }
+
+  .name {
+    font-size: var(--text-subtitle);
+    white-space: nowrap;
+  }
+
+  .descriptor {
+    font-size: var(--text-small);
+  }
+</style>
