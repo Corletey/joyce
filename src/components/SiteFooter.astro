@@ -1,0 +1,199 @@
+---
+/** The end of the page: the shutter comes down and the street is dark. */
+import HealthWarnings from './HealthWarnings.astro';
+import Logo from './Logo.astro';
+import { directionsUrl, site } from '@/constants';
+import { shopMessages, useLanguage } from '@/i18n';
+import { categoryPath, getCategories } from '@/lib/catalogue';
+import { formatPhone } from '@/lib/phone';
+import { whatsappUrl } from '@/lib/whatsapp';
+
+const { lang, t, link } = useLanguage(Astro.url);
+const categories = await getCategories(lang);
+const help = [
+  { href: link('/how-to-order/'), label: t.nav.order },
+  { href: link('/find-my-drink/'), label: t.nav.finder },
+  { href: link('/how-many-bottles/'), label: t.footer.party },
+  { href: link('/blog/'), label: t.nav.blog },
+  { href: link('/about/'), label: t.footer.about },
+  { href: link('/privacy/'), label: t.footer.privacy },
+];
+---
+
+<footer class="night">
+  <div class="shutter" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="columns">
+      <div class="shop-name">
+        <Logo />
+        <p>{t.tagline}</p>
+        <div class="contact">
+          <a class="button" href={`tel:${site.phone}`}>
+            {t.footer.call(formatPhone(site.phone))}
+          </a>
+          <a class="button button--leaf" href={whatsappUrl(site.phone, shopMessages.hello)}>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+      <nav class="sections" aria-label={t.footer.sections}>
+        <h2>{t.nav.shop}</h2>
+        <ul>
+          {categories.map(({ id, data }) => (
+            <li>
+              <a href={link(categoryPath(id))}>{data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-label={t.footer.help}>
+        <h2>{t.footer.help}</h2>
+        <ul>
+          {help.map(({ href, label }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div>
+        <h2>{t.footer.findUs}</h2>
+        <address>
+          <span>
+            {site.address.area}, {site.address.city}
+          </span>
+          <span class="unbroken">{site.address.digital}</span>
+          <span>{t.hours.label}</span>
+          <a href={directionsUrl}>{t.footer.directions}</a>
+        </address>
+      </div>
+    </div>
+    <HealthWarnings />
+    <div class="last">
+      <p>
+        © {new Date().getFullYear()} {site.name}
+      </p>
+      <a href="#main">{t.footer.top}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-bottom: var(--space-s);
+  }
+
+  /* Half way down. */
+  .shutter {
+    height: calc(var(--slat) * 6 + var(--space-xs));
+  }
+
+  /* As wide as what is in them, with the same space between all of them. */
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, var(--card)) auto auto auto;
+    justify-content: space-between;
+    gap: var(--space-xl) var(--space-l);
+    padding-block: var(--space-2xl);
+  }
+
+  .shop-name p {
+    margin-block: var(--space-s) var(--space-m);
+    color: var(--words-soft);
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-xs);
+  }
+
+  .contact .button {
+    padding-inline: var(--space-s);
+    white-space: nowrap;
+  }
+
+  h2 {
+    margin-bottom: var(--space-2xs);
+    font-size: var(--text-heading);
+    text-shadow: none;
+  }
+
+  .sections ul {
+    columns: 2;
+    column-gap: var(--space-l);
+  }
+
+  address {
+    display: grid;
+    justify-items: start;
+    font-style: normal;
+  }
+
+  /* Every line of every column has the same height, so that they line up across the page. */
+  li,
+  address > * {
+    padding-block: var(--space-3xs);
+    color: var(--words-soft);
+    line-height: 1.5;
+    break-inside: avoid;
+  }
+
+  li a {
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  li a:hover,
+  address a:hover {
+    color: var(--words);
+    text-decoration: underline;
+  }
+
+  address a {
+    color: var(--words);
+    font-weight: 600;
+  }
+
+  .last {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+    color: var(--words-soft);
+    font-size: var(--text-small);
+  }
+
+  .last a {
+    padding-block: var(--space-xs);
+  }
+
+  @media (max-width: 75rem) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .columns {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-l) var(--space-s);
+      padding-block: var(--space-xl);
+    }
+
+    .shop-name,
+    .sections {
+      grid-column: 1 / -1;
+    }
+
+    /* Fingers need more room than a mouse. */
+    li a {
+      padding-block: var(--space-3xs);
+    }
+
+    .contact .button {
+      flex: 1 1 auto;
+    }
+  }
+</style>
