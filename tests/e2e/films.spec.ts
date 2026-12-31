@@ -1,0 +1,155 @@
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { enter } from './helpers.ts';
+
+/** The films made in studio/: the shutter that opens the shop, and the two on the home page. */
+const FILMS = '**/*.mp4';
+
+test.describe('the shutter', () => {
+  test('rolls up when the visitor is 18 or older', async ({ page }) => {
+    const gate = page.locator('#age-gate');
+    // Nothing on the page tells when the film is ready, so allow another try.
+    await expect(async () => {
+      await page.goto('/privacy/', { waitUntil: 'networkidle' });
+      await page.evaluate(() => localStorage.clear());
+      await page.reload({ waitUntil: 'networkidle' });
+      await page.locator('[data-age-yes]').click();
+      await expect(gate).toHaveClass(/is-opening/, { timeout: 1000 });
+    }).toPass();
+    await expect(gate).toBeHidden();
+    // The page behind it can be scrolled again.
+    await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden');
+  });
+
+  test('never makes a visitor wait', async ({ page }) => {
+    await page.route(FILMS, () => {
+      // No answer, as on a connection that has stopped.
+    });
+    await page.goto('/privacy/');
+    await page.locator('[data-age-yes]').click();
+    await expect(page.locator('#age-gate')).toBeHidden();
+  });
+});
+
+const stills = (film: Locator) => film.locator('[data-still]');
+const moving = (film: Locator) => film.locator('video.is-on');
+
+/** Scrolls until the words of one panel are in the middle of the screen. */
+const read = (film: Locator, panel: number) =>
+  film
+    .locator('[data-panel]')
+    .nth(panel)
+    .evaluate((item) => item.scrollIntoView({ block: 'center', behavior: 'instant' }));
+
+/** The camera stands still, on a picture that has really been loaded. */
+async function expectAtRest(film: Locator, stop: number) {
+  const still = stills(film).nth(stop);
+  await expect(still).toHaveClass(/is-on/);
+  await expect(film.locator('[data-still].is-on')).toHaveCount(1);
+  await expect(moving(film)).toHaveCount(0);
+  await expect(still).toHaveCSS('opacity', '1');
+  const width = await still.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth);
+  expect(width).toBeGreaterThan(0);
+}
+
+const expectLoaded = (video: Locator) =>
+  expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).not.toBe(0);
+
+test('the camera travels from stop to stop and back, and always ends on a sharp picture', async ({
+  page,
+}) => {
+  await enter(page);
+  await page.goto('/');
+  for (const film of await page.locator('[data-film]').all()) {
+    const [ahead, back] = [film.locator('video').first(), film.locator('video').last()];
+    const last = (await stills(film).count()) - 1;
+    await read(film, 0);
+    await expectAtRest(film, 0);
+    await expectLoaded(ahead);
+
+    await read(film, 1);
+    await expect(ahead).toHaveClass(/is-on/);
+    await expectAtRest(film, 1);
+    // Several scenes at once, as when somebody scrolls quickly.
+    await read(film, last);
+    await expectAtRest(film, last);
+
+    await expectLoaded(back);
+    await read(film, 0);
+    await expect(back).toHaveClass(/is-on/);
+    await expectAtRest(film, 0);
+  }
+});
+
+test('no film is downloaded before it is needed', async ({ page }) => {
+  const films: string[] = [];
+  page.on('request', (request) => {
+    const [, name] = /([a-z-]+)-(?:wide|tall)\.[^/]+\.mp4$/.exec(request.url()) ?? [];
+    if (name) films.push(name);
+  });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page.locator('#age-gate')).toBeVisible();
+  await expect.poll(() => films).toEqual(['shutter']);
+
+  // The question is answered, so the visitor will see the shop.
+  await page.locator('[data-age-yes]').click();
+  await expect(page.locator('#age-gate')).toBeHidden();
+  await expect.poll(() => films).toEqual(['shutter', 'walk-in']);
+
+  // The way back is only needed once the camera has left the street.
+  await read(page.locator('[data-film]').first(), 1);
+  await expect.poll(() => films).toContain('walk-in-back');
+});
+
+const connection = (page: Page, value: object) =>
+  page.addInitScript((given) => {
+    Object.defineProperty(navigator, 'connection', { value: given });
+  }, value);
+
+for (const [who, prepare] of [
+  ['who prefer less motion', (page: Page) => page.emulateMedia({ reducedMotion: 'reduce' })],
+  ['who save data', (page: Page) => connection(page, { saveData: true })],
+  ['on a very slow connection', (page: Page) => connection(page, { effectiveType: '2g' })],
+] as const) {
+  test(`visitors ${who} get still pictures and download no film`, async ({ page }) => {
+    const films: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().endsWith('.mp4')) films.push(request.url());
+    });
+    await prepare(page);
+    await page.goto('/');
+    await page.locator('[data-age-yes]').click();
+    await expect(page.locator('#age-gate')).toBeHidden();
+    for (const film of await page.locator('[data-film]').all()) {
+      for (const stop of [0, 1, 0]) {
+        await read(film, stop);
+        await expectAtRest(film, stop);
+      }
+    }
+    expect(films).toEqual([]);
+  });
+}
+
+test('a film that does not arrive leaves the still pictures', async ({ page }) => {
+  await enter(page);
+  await page.route(FILMS, (route) => route.abort());
+  await page.goto('/');
+  const film = page.locator('[data-film]').first();
+  await read(film, 1);
+  await expectAtRest(film, 1);
+  await expect(page.locator('[data-trouble]')).toBeHidden();
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('every part of the film brings a picture of its own', async ({ page }) => {
+    await page.goto('/');
+    const pictures = await page
+      .locator('[data-film] [data-panel]')
+      .evaluateAll((panels) => panels.map((panel) => getComputedStyle(panel).backgroundImage));
+    expect(pictures.length).toBeGreaterThan(2);
+    expect(pictures.filter((picture) => !picture.includes('url('))).toEqual([]);
+    // Neither the arrival picture nor the question about age may cover the page.
+    await expect(page.locator('.arrival')).toBeHidden();
+    await expect(page.locator('#age-gate')).toBeHidden();
+  });
+});
