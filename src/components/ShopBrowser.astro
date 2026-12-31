@@ -1,0 +1,119 @@
+---
+/** Category links, search, sorting and the shelves. Shared by the shop and category pages. */
+import ProductGrid from './ProductGrid.astro';
+import { useLanguage } from '@/i18n';
+import { categoryPath, getCategories, type Product } from '@/lib/catalogue';
+
+interface Props {
+  products: Product[];
+  currentCategory?: string;
+}
+const { products, currentCategory } = Astro.props;
+const { lang, t, link } = useLanguage(Astro.url);
+const categories = await getCategories(lang);
+// The drink finder has nothing to say about soap.
+const hasDrinks = products.some(({ data }) => data.tastes.length > 0);
+---
+
+<div class="controls band">
+  <div class="wrap">
+    <nav class="sliding" aria-label={t.shop.categories} data-sections>
+      <a href={link('/shop/')} aria-current={currentCategory ? undefined : 'page'}>
+        {t.shop.everything}
+      </a>
+      {categories.map(({ id, data }) => (
+        <a href={link(categoryPath(id))} aria-current={id === currentCategory ? 'page' : undefined}>
+          {data.title}
+        </a>
+      ))}
+    </nav>
+    <form data-shop-filter role="search">
+      <label class="search">
+        <span>{t.shop.search}</span>
+        <input type="search" name="q" placeholder={t.shop.searchExample} autocomplete="off" />
+      </label>
+      <label>
+        <span>{t.shop.sort}</span>
+        <select name="sort">
+          <option value="">{t.shop.sortOurs}</option>
+          <option value="low">{t.shop.sortLow}</option>
+          <option value="high">{t.shop.sortHigh}</option>
+        </select>
+      </label>
+      <p role="status" data-result>
+        {t.shop.count(products.length)}
+      </p>
+    </form>
+  </div>
+</div>
+
+<h2 class="visually-hidden">{t.shop.products}</h2>
+<ProductGrid products={products} sign={hasDrinks ? 'finder' : 'ask'} />
+<p class="wrap nothing" data-no-results hidden>
+  {t.shop.nothing} <a href={link('/visit/')}>{t.shop.askShop}</a>.
+</p>
+
+<style>
+  .controls {
+    padding-bottom: var(--space-l);
+  }
+
+  nav a {
+    padding: var(--space-2xs) var(--space-s);
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 0 var(--stroke) var(--wall);
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    background: var(--ink);
+  }
+
+  nav a[aria-current] {
+    background: var(--shelf);
+    box-shadow: none;
+    color: var(--ink);
+  }
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-s);
+    margin-top: var(--space-l);
+  }
+
+  label span {
+    display: block;
+    font-weight: 600;
+  }
+
+  .search {
+    flex: 1 1 var(--column-choice);
+  }
+
+  input,
+  select {
+    width: 100%;
+    height: var(--field);
+    padding-inline: var(--space-xs);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--shelf);
+    color: var(--ink);
+  }
+
+  [data-result] {
+    line-height: var(--field);
+  }
+
+  .nothing {
+    padding-block: var(--space-xl);
+  }
+</style>
+
+<script>
+  import '@/scripts/shop-filter';
+</script>
