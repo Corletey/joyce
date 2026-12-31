@@ -1,0 +1,350 @@
+---
+/**
+ * The visitor's list. It becomes a message the visitor sends; no payment is taken on the site.
+ * Name, day and note go into that message only. They are never saved or sent anywhere else.
+ */
+import MissingBottle from './MissingBottle.astro';
+import { ORDER_LIMITS, site } from '@/constants';
+import { DEFAULT_LANGUAGE, useLanguage } from '@/i18n';
+import { formatPhone } from '@/lib/phone';
+
+const {
+  lang,
+  link,
+  t: { basket: t, home },
+} = useLanguage(Astro.url);
+---
+
+<dialog id="basket" aria-labelledby="basket-title">
+  <div class="head awning">
+    <h2 id="basket-title">{t.title}</h2>
+    <button class="button button--white" type="button" data-basket-close>
+      {t.close}
+    </button>
+  </div>
+  <div class="body">
+    <p data-basket-empty>{t.empty}</p>
+    <div class="start" data-basket-start hidden>
+      <div class="shelf">
+        <MissingBottle />
+        <MissingBottle />
+        <MissingBottle />
+      </div>
+      <a class="button" href={link('/shop/')}>
+        {home.browse}
+      </a>
+      <a class="button button--white" href={link('/find-my-drink/')}>
+        {home.help}
+      </a>
+    </div>
+    <p class="note" data-basket-gone hidden>
+      {t.gone}
+    </p>
+    <ul data-basket-lines></ul>
+    <div data-basket-summary hidden>
+      <p class="total">
+        <span>{t.total}</span> <span class="amount" data-basket-total></span>
+      </p>
+      <p class="note" data-basket-note hidden>
+        {t.unknownPrices}
+      </p>
+      <form data-order novalidate>
+        <label>
+          {t.name}
+          <input
+            name="name"
+            autocomplete="name"
+            maxlength={ORDER_LIMITS.name}
+            required
+            aria-describedby="name-error"
+          />
+        </label>
+        <p class="error" id="name-error" data-error-name hidden>
+          {t.nameMissing}
+        </p>
+        <fieldset>
+          <legend>{t.how}</legend>
+          <label class="choice">
+            <input type="radio" name="handover" value="collect" checked /> {t.collect}
+          </label>
+          <label class="choice">
+            <input type="radio" name="handover" value="rider" /> {t.rider}
+          </label>
+          <label class="choice">
+            <input type="radio" name="handover" value="findRider" /> {t.findRider}
+          </label>
+        </fieldset>
+        <p class="note" data-for="rider" hidden>
+          {t.riderNote}
+        </p>
+        <div class="part" data-for="findRider" hidden>
+          <p class="note">{t.findRiderNote}</p>
+          <label>
+            {t.where}
+            <input
+              name="where"
+              autocomplete="street-address"
+              maxlength={ORDER_LIMITS.where}
+              placeholder={t.whereExample}
+              required
+              aria-describedby="where-error"
+            />
+          </label>
+          <p class="error" id="where-error" data-error-where hidden>
+            {t.whereMissing}
+          </p>
+        </div>
+        {/* The script fills these in: they depend on the day on which the visitor looks. */}
+        <fieldset>
+          <legend>{t.when}</legend>
+          <div class="pair">
+            <label>
+              <span class="visually-hidden">{t.day}</span>
+              <select name="date"></select>
+            </label>
+            <label>
+              <span class="visually-hidden">{t.time}</span>
+              <select name="hour"></select>
+            </label>
+          </div>
+        </fieldset>
+        <label>
+          {t.note}
+          <input name="note" maxlength={ORDER_LIMITS.note} />
+        </label>
+        {lang !== DEFAULT_LANGUAGE && <p class="note">{t.english}</p>}
+        <button class="button button--leaf" type="submit" value="whatsapp">
+          {t.sendWhatsapp}
+        </button>
+        <button class="button button--white" type="submit" value="sms">
+          {t.sendText}
+        </button>
+      </form>
+      <p class="note">
+        {t.final} {t.call} <a href={`tel:${site.phone}`}>{formatPhone(site.phone)}</a>.
+      </p>
+    </div>
+  </div>
+  {/* Inside the list, because nothing outside an open dialog is read aloud. */}
+  <p class="visually-hidden" role="status" data-basket-change></p>
+</dialog>
+<p class="visually-hidden" role="status" data-basket-status></p>
+
+<template id="basket-line">
+  <li class="line">
+    <div>
+      <strong data-line-name></strong>
+      <span class="amount" data-line-price></span>
+    </div>
+    <div class="quantity">
+      <button type="button" data-line-less>
+        -
+      </button>
+      <span data-line-quantity></span>
+      <button type="button" data-line-more>
+        +
+      </button>
+    </div>
+  </li>
+</template>
+
+<style>
+  dialog {
+    width: min(var(--drawer), 100%);
+    max-width: 100%;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: var(--shelf);
+    color: var(--ink);
+    box-shadow: 0 0 var(--space-xl) var(--shadow-dark);
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background: var(--shadow-dark);
+  }
+
+  .head,
+  .line,
+  .total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: var(--space-xs) var(--space-s);
+  }
+
+  .head .button {
+    min-height: var(--tap);
+    padding-inline: var(--space-s);
+  }
+
+  .body {
+    padding: var(--space-s);
+  }
+
+  /* An empty list: an empty shelf, and two ways to fill it. */
+  .start {
+    display: grid;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+  }
+
+  .start .shelf {
+    --shelf-card: var(--shelf-low);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 calc(-1 * var(--space-s)) var(--space-xs);
+  }
+
+  .line {
+    padding-block: var(--space-s);
+    border-bottom: var(--hairline) solid var(--line);
+    line-height: 1.35;
+  }
+
+  .line strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  .amount {
+    font-family: var(--font-display);
+  }
+
+  .quantity {
+    display: flex;
+    align-items: center;
+    flex: none;
+  }
+
+  .quantity span {
+    min-width: var(--space-l);
+    text-align: center;
+  }
+
+  .quantity button {
+    width: var(--tap);
+    height: var(--tap);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--wall-pale);
+    box-shadow: 0 var(--press) 0 var(--line);
+    font-size: var(--text-heading);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .quantity button:active {
+    box-shadow: none;
+    translate: 0 var(--press);
+  }
+
+  .total {
+    max-width: none;
+    margin-block: var(--space-s) var(--space-2xs);
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--radius);
+    background: var(--sun);
+    font-size: var(--text-subtitle);
+    line-height: 1.2;
+  }
+
+  .note {
+    margin-block: var(--space-xs);
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  form,
+  .part {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  form {
+    margin-top: var(--space-m);
+  }
+
+  form label {
+    font-weight: 600;
+  }
+
+  form :is(select, input:not([type='radio'])) {
+    display: block;
+    width: 100%;
+    height: var(--field);
+    margin-top: var(--space-3xs);
+    padding-inline: var(--space-xs);
+    border: var(--stroke) solid var(--ink-soft);
+    border-radius: var(--radius);
+    background: var(--shelf);
+    font-weight: 400;
+  }
+
+  form input[aria-invalid='true'] {
+    border-color: var(--awning-deep);
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xs);
+  }
+
+  form .choice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-height: var(--tap);
+    font-weight: 400;
+  }
+
+  .choice input {
+    flex: none;
+    width: var(--tick);
+    height: var(--tick);
+    accent-color: var(--leaf);
+  }
+
+  .error {
+    margin-top: calc(-1 * var(--space-2xs));
+    color: var(--awning-deep);
+    font-weight: 600;
+  }
+
+  form .note {
+    margin: 0;
+  }
+
+  form .button {
+    width: 100%;
+  }
+
+  form .button + .button {
+    margin-top: var(--space-3xs);
+  }
+</style>
+
+<script>
+  import '@/scripts/basket-panel';
+</script>
