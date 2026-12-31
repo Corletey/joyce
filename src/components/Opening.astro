@@ -1,0 +1,141 @@
+---
+/**
+ * The opening of the home page. The first words are painted on the wall beside the door. As the
+ * visitor scrolls, the camera walks in and stops at the counter, where a sign says how it works.
+ */
+import Film from './Film.astro';
+import { useLanguage } from '@/i18n';
+import { sceneStyle } from '@/lib/scenes';
+
+const { t, link } = useLanguage(Astro.url);
+---
+
+<Film name="walk-in" stills={['open', 'inside']} keep="62% 50%" labelledby="opening-title" priority>
+  <div class="street" data-panel style={await sceneStyle('open')}>
+    <div class="painted sign">
+      <h1 id="opening-title">{t.home.heading}</h1>
+      <p>{t.home.lead}</p>
+      <div class="actions">
+        <a class="button" href={link('/shop/')}>
+          {t.home.browse}
+        </a>
+        <a class="button button--white" href={link('/find-my-drink/')}>
+          {t.home.help}
+        </a>
+      </div>
+    </div>
+  </div>
+  <div data-panel style={await sceneStyle('inside')}>
+    <div class="note sign">
+      <h2>{t.home.secondLine}</h2>
+      <p>{t.home.secondLead}</p>
+      <a class="button" href={link('/how-to-order/')}>
+        {t.home.ordering}
+      </a>
+    </div>
+  </div>
+</Film>
+
+<style>
+  /* The strip above the header is still on screen at this point. */
+  .street {
+    --panel: calc(var(--stage) - var(--strip));
+  }
+
+  .note {
+    width: min(var(--card), 100%);
+  }
+
+  .note h2 {
+    font-size: var(--text-subtitle);
+  }
+
+  .note .button {
+    margin-top: var(--space-m);
+  }
+
+  .sign p {
+    margin-top: var(--space-xs);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+  }
+
+  /* Computers: no sign, the words are painted straight on the free part of the wall. */
+  @media (min-aspect-ratio: 1/1) {
+    .painted {
+      --lettering: var(--wall-pale);
+      width: 41%;
+      padding: 0;
+      background: radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--wall) 60%, var(--clear)),
+        var(--clear)
+      );
+      box-shadow: none;
+    }
+
+    /* Words painted on a wall cannot be there while the camera is somewhere else. */
+    .street {
+      transition: opacity var(--quick);
+    }
+
+    :global(.is-travelling + .panels) .street {
+      opacity: 0;
+    }
+
+    h1 {
+      font-size: min(var(--text-display), 4.5vw, 11svh);
+    }
+
+    .painted p {
+      max-width: 30ch;
+      font-size: var(--text-lead);
+      font-weight: 500;
+    }
+  }
+
+  /* Phones: the sign stands on the pavement, so it has to be small. */
+  @media (max-aspect-ratio: 1/1) {
+    .sign {
+      --box-padding: var(--space-m);
+    }
+
+    h1 {
+      font-size: var(--text-title);
+    }
+
+    /* Side by side on most phones, so that the sign hides less of the shop. */
+    .actions {
+      gap: var(--space-2xs);
+    }
+
+    .actions .button {
+      flex: 1 1 auto;
+      padding-inline: var(--space-xs);
+      font-size: var(--text-small);
+    }
+  }
+
+  @media (max-aspect-ratio: 1/1) and (max-height: 50rem) {
+    h1 {
+      font-size: var(--text-subtitle);
+    }
+  }
+
+  /* Low screens, and phones whose browser bars take up much of the height: a smaller sign, or nothing
+     of the shop would be left in view. */
+  @media (max-aspect-ratio: 1/1) and (max-height: 42rem) {
+    .painted p {
+      display: none;
+    }
+
+    .actions {
+      margin-top: var(--space-s);
+    }
+  }
+</style>
