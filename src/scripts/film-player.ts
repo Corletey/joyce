@@ -1,0 +1,159 @@
+import { FILM } from '../constants';
+import { speedFor, stopAt } from '../lib/film';
+
+const connection = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } })
+  .connection;
+
+/**
+ * People who prefer less motion, save data or have a very slow connection keep the still pictures
+ * and never download a film.
+ */
+export const filmsAllowed = () =>
+  !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+  !connection?.saveData &&
+  !/2g/.test(connection?.effectiveType ?? '');
+
+const happens = (target: EventTarget, name: string) =>
+  new Promise((done) => target.addEventListener(name, done, { once: true }));
+
+/** Resolves when a new picture of the film is on the screen, or after a while when nobody can tell. */
+const nextPicture = (video: HTMLVideoElement) =>
+  Promise.race([
+    new Promise((done) => video.requestVideoFrameCallback?.(done)),
+    new Promise((done) => setTimeout(done, FILM.patience)),
+  ]);
+
+/**
+ * Downloads a whole film before it is used, so that it never stops half way to load. Computers get the
+ * wide version and phones the tall one, as with the still pictures.
+ */
+export async function loadFilm(
+  video: HTMLVideoElement,
+  priority: RequestPriority = 'auto',
+): Promise<void> {
+  const { wide, tall } = video.dataset;
+  const address = (matchMedia('(max-aspect-ratio: 1/1)').matches ? tall : wide)!;
+  const response = await fetch(address, { priority });
+  if (!response.ok) throw new Error(`Film request failed: ${response.status}`);
+  video.src = URL.createObjectURL(await response.blob());
+  await Promise.race([
+    happens(video, 'loadedmetadata'),
+    happens(video, 'error').then(() => Promise.reject(new Error('This film cannot be played.'))),
+  ]);
+}
+
+/** Starts a film and waits until its first picture can be seen. */
+export async function startFilm(video: HTMLVideoElement): Promise<void> {
+  const picture = nextPicture(video);
+  await video.play();
+  await picture;
+}
+
+/**
+ * The camera of one scene. It rests on a stop, where a sharp still picture is shown, and travels to
+ * the next one as a film. It always plays a whole move at its own speed, because a film that hangs
+ * between two pictures is a blur. Until the films are there, and for people who get none, the still
+ * pictures fade into each other.
+ */
+export function createCamera(stage: HTMLElement) {
+  const stills = [...stage.querySelectorAll<HTMLElement>('[data-still]')];
+  const [ahead, back] = stage.querySelectorAll('video');
+  const stops: number[] = JSON.parse(stage.dataset.stops!);
+  const ready = new Set<HTMLVideoElement>();
+  let at = 0;
+  let goal = 0;
+  let travelling = false;
+  let leave!: () => void;
+  /** Resolves when the camera leaves its first stop for the first time. */
+  const left = new Promise<void>((done) => (leave = done));
+
+  /** Puts a film over the still pictures, or takes it away. */
+  const show = (film?: HTMLVideoElement) => {
+    for (const video of [ahead!, back!]) video.classList.toggle('is-on', video === film);
+    // Under a film the still pictures change places at once. Fading would show through at the end.
+    stage.classList.toggle('is-filming', Boolean(film));
+  };
+  const inView = () => {
+    const { top, bottom } = stage.getBoundingClientRect();
+    return bottom > 0 && top < innerHeight;
+  };
+
+  /** Puts a still picture on screen, and starts to load the ones next to it. */
+  const rest = async (stop: number) => {
+    stills.forEach((still, index) =>
+      still.classList.toggle('is-near', Math.abs(index - stop) <= 1 || still.matches('.is-on')),
+    );
+    await stills[stop]!.querySelector('img')!
+      .decode()
+      .catch(() => undefined);
+    // The visitor may have moved on while the picture was loading.
+    if (stop === goal) stills.forEach((still, i) => still.classList.toggle('is-on', i === stop));
+  };
+
+  /** Plays from the stop where the camera is towards the goal, and returns the stop it reaches. */
+  const play = async (video: HTMLVideoElement) => {
+    const direction = video === ahead ? 1 : -1;
+    // The second film runs from the last stop to the first.
+    const times = direction > 0 ? stops : stops.map((stop) => video.duration - stop).reverse();
+    const place = (stop: number) => (direction > 0 ? stop : stops.length - 1 - stop);
+    if (Math.abs(video.currentTime - times[place(at)]!) > FILM.exact) {
+      video.currentTime = times[place(at)]!;
+      await happens(video, 'seeked');
+    }
+    await startFilm(video);
+    show(video);
+    let reached = at;
+    while (reached === at || (goal - reached) * direction > 0) {
+      const left = (goal - reached) * direction;
+      // When the visitor turns round half way, the move is finished quickly.
+      video.playbackRate = left > 0 ? speedFor(left) : FILM.fastest;
+      await new Promise(requestAnimationFrame);
+      reached = place(video.ended ? stops.length - 1 : stopAt(video.currentTime, times));
+    }
+    video.pause();
+    return reached;
+  };
+
+  const travel = async () => {
+    if (travelling || at === goal) return;
+    travelling = true;
+    stage.classList.add('is-travelling');
+    while (at !== goal) {
+      const video = goal > at ? ahead! : back!;
+      try {
+        at = ready.has(video) && inView() ? await play(video) : goal;
+      } catch {
+        // For example a phone in low power mode, which refuses to play anything.
+        ready.clear();
+        at = goal;
+      }
+      if (at === goal) await rest(at);
+      // When the visitor has moved on by now, the film stays and the camera leaves again at once.
+      if (at === goal) show();
+    }
+    travelling = false;
+    stage.classList.remove('is-travelling');
+  };
+
+  // Pictures and words that the visitor scrolls to go first.
+  const load = async (video: HTMLVideoElement) => {
+    await loadFilm(video, 'low');
+    ready.add(video);
+  };
+
+  void rest(0);
+  return {
+    /** Sends the camera to a stop. It may be called again at any time, also half way. */
+    go(stop: number) {
+      goal = stop;
+      if (stop > 0) leave();
+      void travel();
+    },
+    /** Loads the film. The one that runs backwards waits until there is a way back to go. */
+    async load() {
+      await load(ahead!);
+      await left;
+      await load(back!);
+    },
+  };
+}
