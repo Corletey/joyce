@@ -1,0 +1,17 @@
+{
+  "name": "Golden Tree Pebbles",
+  "brand": "Golden Tree",
+  "category": "snacks-pantry",
+  "options": [
+    {
+      "id": "pack",
+      "price": 60
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/golden-tree-pebbles.webp",
+    "kind": "cutout"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Lago Roll",
+  "brand": "Lago",
+  "category": "snacks-pantry",
+  "options": [
+    {
+      "id": "cocoa",
+      "price": 20
+    },
+    {
+      "id": "latte-milk",
+      "price": 20
+    },
+    {
+      "id": "strawberry",
+      "price": 20
+    },
+    {
+      "id": "hazelnut",
+      "price": 20
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/lago-roll.webp",
+    "kind": "cutout"
+  }
+}

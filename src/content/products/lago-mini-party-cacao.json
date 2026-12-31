@@ -1,0 +1,21 @@
+{
+  "name": "Lago Mini Party Cacao Wafers",
+  "brand": "Lago",
+  "category": "snacks-pantry",
+  "options": [
+    {
+      "id": "125-g",
+      "price": 30
+    },
+    {
+      "id": "box-of-12",
+      "price": 360
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/lago-mini-party-cacao.webp",
+    "kind": "cutout"
+  }
+}

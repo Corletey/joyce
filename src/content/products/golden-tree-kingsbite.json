@@ -1,0 +1,25 @@
+{
+  "name": "Golden Tree Kingsbite Milk Chocolate",
+  "brand": "Golden Tree",
+  "category": "snacks-pantry",
+  "options": [
+    {
+      "id": "100-g",
+      "price": 30
+    },
+    {
+      "id": "50-g",
+      "price": 15
+    },
+    {
+      "id": "box-of-10",
+      "price": 300
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/golden-tree-kingsbite.webp",
+    "kind": "cutout"
+  }
+}

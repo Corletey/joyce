@@ -1,0 +1,17 @@
+{
+  "name": "Lago Poker Cacao Wafers",
+  "brand": "Lago",
+  "category": "snacks-pantry",
+  "options": [
+    {
+      "id": "pack",
+      "price": 30
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/lago-poker-cacao-wafers.webp",
+    "kind": "cutout"
+  }
+}

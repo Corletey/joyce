@@ -1,0 +1,25 @@
+{
+  "name": "Lago Poker Wafers",
+  "brand": "Lago",
+  "category": "snacks-pantry",
+  "options": [
+    {
+      "id": "vanilla",
+      "price": 7
+    },
+    {
+      "id": "hazelnut",
+      "price": 7
+    },
+    {
+      "id": "cocoa",
+      "price": 7
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/lago-poker-wafers.webp",
+    "kind": "cutout"
+  }
+}

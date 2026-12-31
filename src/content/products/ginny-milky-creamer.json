@@ -1,0 +1,17 @@
+{
+  "name": "Ginny Milky Non-Dairy Creamer",
+  "brand": "Ginny",
+  "category": "snacks-pantry",
+  "options": [
+    {
+      "id": "220-g",
+      "price": 18
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/ginny-milky-creamer.webp",
+    "kind": "cutout"
+  }
+}

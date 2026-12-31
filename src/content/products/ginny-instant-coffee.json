@@ -1,0 +1,17 @@
+{
+  "name": "Ginny Instant Coffee",
+  "brand": "Ginny",
+  "category": "snacks-pantry",
+  "options": [
+    {
+      "id": "pack",
+      "price": 13
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/ginny-instant-coffee.webp",
+    "kind": "cutout"
+  }
+}

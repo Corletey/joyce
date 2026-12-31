@@ -1,0 +1,23 @@
+{
+  "name": "Pringles Texas BBQ Sauce",
+  "brand": "Pringles",
+  "category": "snacks-pantry",
+  "options": [
+    {
+      "id": "can",
+      "price": 35
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/pringles-texas-bbq.webp",
+    "kind": "cutout",
+    "credit": {
+      "name": "Open Food Facts",
+      "source": "https://world.openfoodfacts.org/product/5053990161966",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  }
+}
