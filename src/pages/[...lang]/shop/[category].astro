@@ -1,0 +1,37 @@
+---
+import PageHead from '@/components/PageHead.astro';
+import ShopBrowser from '@/components/ShopBrowser.astro';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { categoryPath, getCategories, getProducts, type Category } from '@/lib/catalogue';
+import { breadcrumbData } from '@/lib/structured-data';
+
+export async function getStaticPaths() {
+  const pages = languagePaths().map(async ({ params, props }) =>
+    (await getCategories(props.lang)).map((category) => ({
+      params: { ...params, category: category.id },
+      props: { category },
+    })),
+  );
+  return (await Promise.all(pages)).flat();
+}
+interface Props {
+  category: Category;
+}
+const { id, data } = Astro.props.category;
+const { lang, t, link } = useLanguage(Astro.url);
+const products = await getProducts(lang, id);
+const trail = [
+  { name: t.nav.shop, path: link('/shop/') },
+  { name: data.title, path: link(categoryPath(id)) },
+];
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  data={[breadcrumbData(Astro.site!, trail)]}
+>
+  <PageHead title={data.title} lead={data.description} />
+  <ShopBrowser products={products} currentCategory={id} />
+</BaseLayout>
