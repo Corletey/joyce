@@ -1,0 +1,56 @@
+---
+import AtDusk from '@/components/AtDusk.astro';
+import MapSketch from '@/components/MapSketch.astro';
+import VisitDetails from '@/components/VisitDetails.astro';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { shopData } from '@/lib/structured-data';
+
+export const getStaticPaths = languagePaths;
+const { t } = useLanguage(Astro.url);
+---
+
+<BaseLayout
+  title={t.visit.title}
+  description={t.visit.description}
+  data={[shopData(Astro.site!, t)]}
+>
+  <AtDusk labelledby="visit-title" priority>
+    <VisitDetails>
+      <h1 id="visit-title">{t.visit.heading}</h1>
+      <p>{t.visit.lead}</p>
+    </VisitDetails>
+  </AtDusk>
+  <div class="wrap section">
+    <section aria-labelledby="good-title">
+      <h2 id="good-title">{t.visit.good}</h2>
+      {t.visit.questions.map(({ ask, answer }) => (
+        <>
+          <h3>{ask}</h3>
+          <p>{answer}</p>
+        </>
+      ))}
+    </section>
+    <MapSketch />
+  </div>
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: var(--text-title);
+  }
+
+  h1 + p {
+    margin-top: var(--space-xs);
+  }
+
+  .section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-half)), 1fr));
+    gap: var(--space-xl) var(--column-gap);
+  }
+
+  h3 {
+    margin-block: var(--space-m) var(--space-3xs);
+  }
+</style>

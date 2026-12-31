@@ -1,0 +1,51 @@
+---
+/** The shop after sunset with its light on, and room for a sign on the wall. */
+import Scene from './Scene.astro';
+
+interface Props {
+  labelledby: string;
+  priority?: boolean;
+}
+const { labelledby, priority } = Astro.props;
+---
+
+<section aria-labelledby={labelledby}>
+  <Scene name="dusk" priority={priority} />
+  <div class="wrap">
+    <slot />
+  </div>
+</section>
+
+<style>
+  section {
+    --keep: 62% 50%;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    min-height: min(100svh, 56vw);
+    padding-block: var(--page-top) var(--section);
+    background: var(--night);
+  }
+
+  .wrap {
+    position: relative;
+  }
+
+  .wrap > :global(*) {
+    max-width: var(--sign);
+  }
+
+  /* On phones the lit shop fills the first screen and the sign stands on the dark street below. */
+  @media (max-aspect-ratio: 1/1) {
+    section {
+      padding-block: 104vw var(--space-l);
+    }
+
+    section > :global(picture img) {
+      height: auto;
+      aspect-ratio: 9 / 16;
+      mask-image: linear-gradient(var(--ink) 70%, var(--clear));
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+/**
+ * A drawn map, traced from the shop's pin on Google Maps. Loads nothing from Google. It fills the
+ * height of whatever stands beside it. Only streets at the edge are cut off then.
+ */
+import { site } from '@/constants';
+import { useLanguage } from '@/i18n';
+
+const { t } = useLanguage(Astro.url);
+---
+
+<svg
+  viewBox="0 0 520 340"
+  preserveAspectRatio="xMidYMid slice"
+  role="img"
+  aria-labelledby="map-title"
+>
+  <title id="map-title">{t.visit.map}</title>
+  <rect width="520" height="340" fill="var(--wall-pale)"></rect>
+  <g fill="none" stroke="var(--shelf)" stroke-linecap="square">
+    <path d="M-10 62 530 108" stroke-width="34"></path>
+    <path d="M152 78 118 350" stroke-width="18"></path>
+    <path d="M388 172 356 350" stroke-width="16"></path>
+    <path d="M140 152 530 184" stroke-width="16"></path>
+    <path d="M128 268 530 296" stroke-width="16"></path>
+  </g>
+  <g font-size="15" font-weight="600" fill="var(--ink)">
+    <text transform="translate(300 94) rotate(5)">Accra Road (N6)</text>
+    <text transform="translate(116 322) rotate(-83)">J.K. Acheampong Ave</text>
+    <text transform="translate(386 326) rotate(-80)">Owusu Diaka Ave</text>
+    <text x="166" y="224" font-size="24" font-weight="400" font-family="var(--font-display)">
+      {site.name}
+    </text>
+  </g>
+  <path
+    d="M232 168c-14-20-22-29-22-42a22 22 0 0 1 44 0c0 13-8 22-22 42z"
+    fill="var(--awning)"
+    stroke="var(--shelf)"
+    stroke-width="3"
+  ></path>
+  <circle cx="232" cy="126" r="8" fill="var(--shelf)"></circle>
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: 100%;
+    min-height: var(--map);
+    border: var(--space-2xs) solid var(--shelf);
+    border-radius: var(--radius);
+    box-shadow: var(--lift);
+    font-family: var(--font);
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+/** Where the shop is and when it is open, on a sign. */
+import { directionsUrl, site } from '@/constants';
+import { useLanguage } from '@/i18n';
+import { formatPhone } from '@/lib/phone';
+
+const { t } = useLanguage(Astro.url);
+---
+
+<div class="sign">
+  <slot />
+  <p class="status" data-open-status hidden></p>
+  <dl>
+    <div>
+      <dt>{t.visit.where}</dt>
+      <dd>
+        {site.address.area}, {site.address.city}. {t.landmark}.
+      </dd>
+    </div>
+    <div>
+      <dt>{t.visit.open}</dt>
+      <dd>
+        {t.hours.label}. {t.hours.closedDay}
+      </dd>
+    </div>
+    <div>
+      <dt>{t.visit.call}</dt>
+      <dd>
+        <a href={`tel:${site.phone}`}>{formatPhone(site.phone)}</a>
+      </dd>
+    </div>
+    <div>
+      <dt>{t.visit.digital}</dt>
+      <dd>
+        <span class="unbroken">{site.address.digital}</span> (GhanaPost GPS)
+      </dd>
+    </div>
+    <div>
+      <dt>{t.visit.plusCode}</dt>
+      <dd>
+        {site.address.plusCode} {t.visit.plusCodeHint}
+      </dd>
+    </div>
+  </dl>
+  <a class="button" href={directionsUrl}>
+    {t.visit.directions}
+  </a>
+</div>
+
+<style>
+  .status {
+    display: inline-block;
+    margin-top: var(--space-s);
+    padding: var(--space-3xs) var(--space-xs);
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--shelf);
+    font-weight: 600;
+  }
+
+  .status.is-open {
+    background: var(--leaf);
+  }
+
+  dl {
+    margin-block: var(--space-s) var(--space-l);
+  }
+
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-s);
+    padding-block: var(--space-xs);
+    border-bottom: var(--hairline) solid var(--line);
+  }
+
+  dt {
+    width: var(--label);
+    font-weight: 600;
+  }
+
+  /* On the smallest phones there is no room for this beside the label, so it moves below it. */
+  dd {
+    flex: 1 1 var(--value);
+  }
+</style>
+
+<script>
+  import '@/scripts/open-status';
+</script>
