@@ -1,0 +1,69 @@
+---
+/**
+ * A picture made in studio/. It fills the box it is in. Computers get the wide one and phones the
+ * tall one.
+ */
+import { getImage } from 'astro:assets';
+import { scene, SCENE_WIDTHS } from '@/lib/scenes';
+
+interface Props {
+  name: string;
+  alt?: string;
+  /** For the first picture on a page: loads it before everything else. */
+  priority?: boolean;
+  /** For a picture that does not fill the screen: how wide it is. Phones get the wide one too. */
+  sizes?: string;
+}
+const { name, alt = '', priority = false, sizes } = Astro.props;
+const { wide, tall } = scene(name);
+const make = (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') =>
+  getImage({ src, format, widths: widths.filter((width) => width <= src.width) });
+const widths = sizes ? SCENE_WIDTHS.part : SCENE_WIDTHS.wide;
+const [wideAvif, wideWebp] = await Promise.all([
+  make(wide, widths, 'avif'),
+  make(wide, widths, 'webp'),
+]);
+const [tallAvif, tallWebp] = sizes
+  ? []
+  : await Promise.all([
+      make(tall, SCENE_WIDTHS.tall, 'avif'),
+      make(tall, SCENE_WIDTHS.tall, 'webp'),
+    ]);
+const phone = '(max-aspect-ratio: 1/1)';
+---
+
+<picture>
+  {tallAvif && tallWebp && (
+    <>
+      <source media={phone} type="image/avif" srcset={tallAvif.srcSet.attribute} sizes="100vw" />
+      <source media={phone} type="image/webp" srcset={tallWebp.srcSet.attribute} sizes="100vw" />
+    </>
+  )}
+  <source type="image/avif" srcset={wideAvif.srcSet.attribute} sizes={sizes ?? '100vw'} />
+  <img
+    src={wideWebp.src}
+    srcset={wideWebp.srcSet.attribute}
+    sizes={sizes ?? '100vw'}
+    width={wide.width}
+    height={wide.height}
+    alt={alt}
+    decoding="async"
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+  />
+</picture>
+
+<style>
+  picture {
+    display: contents;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--keep);
+  }
+</style>
