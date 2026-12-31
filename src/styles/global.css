@@ -1,0 +1,343 @@
+/* Two letter files can hold the same letter. The browser takes it from the one that is named last, so
+   the file that every page needs comes after the one with rare letters. */
+@import '@fontsource/protest-strike/latin-ext.css';
+@import '@fontsource/protest-strike/latin.css';
+@import '@fontsource-variable/signika';
+@import './tokens.css';
+
+/* The cedi sign alone. Without these two small files every price would make the browser download all
+   the rare letters, 50 kB of them. See src/assets/letters/README.md. */
+@font-face {
+  font-family: 'Protest Strike';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/letters/protest-strike-cedi.woff2') format('woff2');
+  unicode-range: U+20B5;
+}
+
+@font-face {
+  font-family: 'Signika Variable';
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../assets/letters/signika-cedi.woff2') format('woff2-variations');
+  unicode-range: U+20B5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* On screens wider than an ordinary monitor everything grows with the screen. Without this the page
+     would be a narrow strip in the middle. */
+  font-size: max(100%, 0.84vw);
+  /* Keeps the header, which stays on top, from covering whatever the keyboard or a link jumps to. */
+  scroll-padding-top: calc(var(--header) + var(--space-l));
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* On low screens the header scrolls away with the page. */
+@media (max-height: 30rem) {
+  html {
+    scroll-padding-top: 0;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--shelf);
+  color: var(--words);
+  font: 400 var(--text-body)/1.55 var(--font);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* Lettered as sign painters do it: solid letters with a flat drop shade. */
+h1,
+h2,
+.lettered {
+  font: 400 var(--text-title) / 1.02 var(--font-display);
+  text-shadow: var(--drop) var(--drop) 0 var(--lettering);
+  text-wrap: balance;
+}
+
+/* The same with an outline of pale paint all round, for walls where a shadow falls on the words. */
+.outlined {
+  --edge: calc(var(--drop) * 0.8);
+  --slant: calc(var(--edge) * 0.7);
+  --back: calc(var(--drop) * 1.6);
+  text-shadow:
+    var(--edge) 0 0 var(--lettering),
+    calc(-1 * var(--edge)) 0 0 var(--lettering),
+    0 var(--edge) 0 var(--lettering),
+    0 calc(-1 * var(--edge)) 0 var(--lettering),
+    var(--slant) var(--slant) 0 var(--lettering),
+    calc(-1 * var(--slant)) var(--slant) 0 var(--lettering),
+    var(--slant) calc(-1 * var(--slant)) 0 var(--lettering),
+    calc(-1 * var(--slant)) calc(-1 * var(--slant)) 0 var(--lettering),
+    var(--back) var(--back) 0 var(--wall-deep);
+}
+
+/* The keyboard ring gets pale paint on both sides too, or it would vanish where the shadow falls. */
+.outlined:focus-visible {
+  box-shadow: 0 0 0 calc(var(--focus) * 3) var(--lettering);
+}
+
+h1 {
+  font-size: var(--text-display);
+}
+
+h3 {
+  font-size: var(--text-heading);
+  line-height: 1.25;
+}
+
+p {
+  max-width: var(--width-text);
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+/* A phone number or a digital address cut in two is hard to read. */
+.unbroken,
+a[href^='tel:'] {
+  white-space: nowrap;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: var(--focus) solid var(--ring);
+  outline-offset: var(--focus);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+/* A raised plate with a hard lower edge. It goes down when it is pressed. */
+.button {
+  --plate: var(--awning);
+  --edge: var(--awning-shade);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--field);
+  padding: var(--space-2xs) var(--space-m);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--plate);
+  box-shadow:
+    inset 0 var(--hairline) 0 var(--gloss),
+    0 var(--press) 0 var(--edge),
+    0 calc(var(--press) * 2.5) calc(var(--press) * 3) var(--shadow-soft);
+  color: var(--shelf);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--quick),
+    translate var(--quick),
+    box-shadow var(--quick);
+}
+
+.button:hover {
+  --plate: var(--awning-deep);
+}
+
+.button:active {
+  box-shadow:
+    inset 0 var(--hairline) 0 var(--gloss),
+    0 0 0 var(--edge);
+  translate: 0 var(--press);
+}
+
+.button--sun {
+  --plate: var(--sun);
+  --edge: var(--sun-shade);
+  color: var(--ink);
+}
+
+.button--sun:hover {
+  --plate: var(--sun-pale);
+}
+
+.button--leaf {
+  --plate: var(--leaf);
+  --edge: var(--leaf-shade);
+}
+
+.button--leaf:hover {
+  --plate: var(--leaf-deep);
+}
+
+.button--white {
+  --plate: var(--shelf);
+  --edge: var(--line);
+  color: var(--ink);
+}
+
+.button--white:hover {
+  --plate: var(--wall-pale);
+}
+
+/* A white enamel sign with a painted border and four screws. */
+.sign {
+  --at: calc(var(--space-xs) + var(--screw) / 2);
+  --head:
+    var(--words-soft) 0 calc(var(--screw) / 2),
+    var(--clear) calc(var(--screw) / 2 + var(--hairline));
+  padding: var(--box-padding);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at var(--at) var(--at), var(--head)),
+    radial-gradient(circle at calc(100% - var(--at)) var(--at), var(--head)),
+    radial-gradient(circle at var(--at) calc(100% - var(--at)), var(--head)),
+    radial-gradient(circle at calc(100% - var(--at)) calc(100% - var(--at)), var(--head)),
+    var(--shelf);
+  box-shadow:
+    inset 0 0 0 var(--space-3xs) var(--shelf),
+    inset 0 0 0 calc(var(--space-3xs) + var(--stroke)) var(--wall-deep),
+    var(--lift);
+}
+
+/* A shelf. From the bottom up: the front of the board, its polished top, and the wall behind. */
+.shelf {
+  --room: var(--shelf-card);
+  height: calc(var(--room) + var(--ledge) + var(--board));
+  background:
+    linear-gradient(var(--shelf), var(--shade)) 0 100% / 100% var(--board) no-repeat,
+    linear-gradient(var(--line-day), var(--shade)) 0 calc(100% - var(--board)) / 100% var(--ledge)
+      no-repeat,
+    linear-gradient(var(--shade), var(--shelf) 35%) var(--shelf);
+  box-shadow: 0 var(--space-2xs) var(--space-s) calc(-1 * var(--space-2xs)) var(--shadow-hard);
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: end center;
+  padding: var(--space-m) var(--space-xs) calc(var(--board) + var(--ledge) * 0.45);
+}
+
+/* The shutter of the shop: steel slats with a rail at the bottom. */
+.shutter {
+  border-bottom: var(--space-2xs) solid var(--ink-soft);
+  background: repeating-linear-gradient(
+    var(--shade),
+    var(--shelf) calc(var(--slat) * 0.3),
+    var(--line-day) calc(var(--slat) * 0.9),
+    var(--ink-soft) calc(var(--slat) - var(--hairline)),
+    var(--ink-soft) var(--slat)
+  );
+  box-shadow: 0 var(--space-xs) var(--space-l) var(--shadow-dark);
+}
+
+/* A line of choices. On phones it slides sideways, and its ends fade to show that there is more. */
+.sliding {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+@media (max-width: 62rem) {
+  .sliding {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: var(--focus) var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    mask-image: linear-gradient(
+      90deg,
+      var(--clear),
+      var(--ink) var(--gutter) calc(100% - var(--gutter)),
+      var(--clear)
+    );
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 10;
+  padding: var(--space-xs) var(--space-s);
+  background: var(--sun);
+  color: var(--ink);
+  transform: translateY(-110%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
