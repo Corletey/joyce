@@ -1,0 +1,161 @@
+---
+/**
+ * Five moments that call for a bottle. The camera moves along the counter from one to the next, and
+ * each has a card made like the label of its bottle.
+ */
+import Film from './Film.astro';
+import { useLanguage } from '@/i18n';
+import { sceneStyle } from '@/lib/scenes';
+
+const { t, link } = useLanguage(Astro.url);
+// In the order in which they stand on the counter in the film. See studio/glasses.py.
+const OCCASIONS = ['home', 'party', 'dinner', 'wedding', 'gift'] as const;
+const scenes = await Promise.all(
+  OCCASIONS.map(async (id) => ({ id, style: await sceneStyle(id) })),
+);
+---
+
+<Film name="counter" stills={[...OCCASIONS]} keep="75% 50%" labelledby="occasions-title">
+  <h2 id="occasions-title" class="visually-hidden">
+    {t.home.occasions}
+  </h2>
+  {scenes.map(({ id, style }) => (
+    <div data-panel style={style}>
+      <div class:list={['label', id]}>
+        <h3>
+          <span>{t.home.need}</span> {t.finder.occasions[id]}
+        </h3>
+        <p>{t.home.scenes[id]}</p>
+        <a class="button" href={link(`/find-my-drink/?for=${id}`)}>
+          {t.home.pick}
+        </a>
+      </div>
+    </div>
+  ))}
+</Film>
+
+<style>
+  .label {
+    --words: var(--ink);
+    --ring: var(--ink);
+    --paper: var(--shelf);
+    --print: var(--awning-deep);
+    position: relative;
+    width: min(var(--card), 100%);
+    padding: calc(var(--pattern) * 2 + var(--space-l)) var(--space-l) var(--space-l);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: var(--lift);
+    color: var(--words);
+  }
+
+  /* The printed band at the top, as on the bottles in the film. */
+  .label::before {
+    content: '';
+    position: absolute;
+    inset: var(--space-2xs) var(--space-2xs) auto;
+    height: calc(var(--pattern) * 2);
+    background-size: var(--pattern) var(--pattern);
+  }
+
+  h3 {
+    color: var(--print);
+    font: 400 var(--text-title) / 1 var(--font-display);
+    text-wrap: balance;
+  }
+
+  h3 span {
+    display: block;
+    margin-bottom: var(--space-3xs);
+    color: var(--words);
+    font: 600 var(--text-body) / 1.3 var(--font);
+  }
+
+  p {
+    margin-block: var(--space-xs) var(--space-m);
+  }
+
+  /* Whisky: a dark label with a checked cloth. */
+  .home {
+    --words: var(--shelf);
+    --ring: var(--sun);
+    --paper: var(--ink);
+    --print: var(--sun);
+  }
+
+  .home::before {
+    background-image:
+      linear-gradient(90deg, var(--shadow-soft) 50%, var(--clear) 50%),
+      linear-gradient(var(--shadow-soft) 50%, var(--clear) 50%);
+    background-color: var(--sun);
+  }
+
+  /* Beer: arches. */
+  .party {
+    --paper: var(--sun);
+    --print: var(--ink);
+  }
+
+  .party::before {
+    background-image: radial-gradient(
+      circle at 50% 100%,
+      var(--clear) 22%,
+      var(--ink) 23% 44%,
+      var(--clear) 45%
+    );
+  }
+
+  /* Red wine: diamonds. */
+  .dinner::before {
+    background-image: conic-gradient(
+      from 45deg at 50% 50%,
+      var(--clear) 90deg,
+      var(--awning) 90deg 180deg,
+      var(--clear) 180deg 270deg,
+      var(--awning) 270deg
+    );
+  }
+
+  /* Sparkling wine: scales. */
+  .wedding {
+    --print: var(--wall-deep);
+  }
+
+  .wedding::before {
+    background-image: radial-gradient(circle at 50% 0, var(--wall-deep) 47%, var(--clear) 49%);
+  }
+
+  /* A present: red paper and a yellow ribbon. */
+  .gift {
+    --words: var(--shelf);
+    --ring: var(--shelf);
+    --paper: var(--awning);
+    --print: var(--shelf);
+  }
+
+  .gift::before {
+    height: var(--pattern);
+    background: var(--sun);
+  }
+
+  :is(.home, .gift) .button {
+    --plate: var(--sun);
+    --edge: var(--sun-shade);
+    color: var(--ink);
+  }
+
+  :is(.home, .gift) .button:hover {
+    --plate: var(--sun-pale);
+  }
+
+  /* On phones the label sits below the glasses, so it is smaller. */
+  @media (max-aspect-ratio: 1/1) {
+    .label {
+      padding: calc(var(--pattern) * 2 + var(--space-s)) var(--space-m) var(--space-m);
+    }
+
+    p {
+      margin-bottom: var(--space-s);
+    }
+  }
+</style>
