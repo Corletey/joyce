@@ -1,0 +1,31 @@
+# Changelog
+
+This file follows [Keep a Changelog](https://keepachangelog.com) and the project uses
+[Semantic Versioning](https://semver.org).
+
+## [Unreleased]
+
+### Added
+
+- Shop with 83 products in twelve sections, with search and price sorting. Packs have their own price.
+- Kente woven by craftsmen in Morso, and thirteen pieces of clothing with three pictures each, their
+  features and what to wear them with.
+- Shopping list that is sent to the shop by WhatsApp or text, with a name, a day and an hour. Customers
+  can collect, send a rider, or ask the shop to find one. Orders reach the shop in English.
+- Blog with six posts answering common questions.
+- Visit page with opening hours, directions and a drawn map, a page that explains how to order, and a page
+  about the shop.
+- Age check, after which the shutter of the shop rolls up, and the health warnings required by the Ghana
+  FDA.
+- French version of every page, product and blog post.
+- Home page with two 3D films that run as the visitor scrolls: a walk into the shop, and a counter with a
+  drink for five occasions. The camera rests on a sharp picture at each stop. Also sliding shelves, and
+  crates that stack up with the number of guests.
+- A bottle that fills up while the first page of a visit loads.
+- Pages for a wrong address, for no connection and for a fault on the server, and a notice with other ways
+  to reach the shop when a script fails.
+- "Find my drink", which suggests bottles from three answers, and a party drinks calculator.
+- Pictures in the size in which each screen shows them, films that load only when they are needed, and a
+  test that stops a page from becoming heavy.
+- Hosting settings for Cloudflare, and a guide to protecting the site from robots and scams.
+- Search engine data, sitemap and link previews.
