@@ -1,0 +1,254 @@
+/*
+ * Design tokens: every colour and size on the site. Change one here and the whole site follows.
+ * Components never contain their own colours. `npm test` fails if one does.
+ *
+ * The colours are those of the shop itself: a pale blue wall with a darker band at the foot, a red
+ * awning, white shelves and low evening sun. Each has one job:
+ *   wall     calm. Cool blue rests the eyes, and whisky, beer and juice look warmer beside it
+ *   shelf    white shelves, so that the bottles are the brightest thing on the page
+ *   awning   appetite and action: the awning, and the button that buys
+ *   sun      the price. The eye finds yellow first, so it is kept for price tags
+ *   leaf     "yes": the shop is open, an answer is chosen, the order can go
+ *   night    the end of the page, when the street is dark and the shop is lit
+ */
+:root {
+  /* The sign painter's tins. The films in studio/ read these same colours. */
+  --wall: #8cbad4;
+  --wall-deep: #16557c;
+  --awning: #cc3316;
+  --sun: #ffb627;
+  --leaf: #2c6e49;
+  --shelf: #f3f7f8;
+  --ink: #0f2a35;
+
+  /* The same tins, thinned with white or darkened with ink */
+  --wall-lit: #9dc3e0;
+  --wall-pale: #d3e5ef;
+  --awning-deep: #a82a10;
+  --awning-shade: #7a1d09;
+  --sun-pale: #ffdc94;
+  --sun-shade: #b87400;
+  --leaf-deep: #1f5236;
+  --leaf-shade: #143825;
+  --shade: #dbe5ea;
+  --ink-soft: #45606c;
+  --line-day: #a9bfca;
+  --night: #0a1f2b;
+  --night-soft: #14323f;
+  --mist: #bccfd8;
+
+  /* Words and lines. Dark areas below give these other values. */
+  --words: var(--ink);
+  --words-soft: var(--ink-soft);
+  --line: var(--line-day);
+  --ring: var(--ink);
+  /* The drop shade that sign painters put behind big letters */
+  --lettering: var(--wall);
+
+  /* Light and shadow. The sun is low and comes from the left, as in the films. */
+  --shadow-soft: rgb(15 42 53 / 0.16);
+  --shadow-hard: rgb(15 42 53 / 0.38);
+  --shadow-dark: rgb(6 20 28 / 0.72);
+  --gloss: rgb(255 255 255 / 0.75);
+  --clear: rgb(255 255 255 / 0);
+  --lift: 0 0.75rem 1.75rem -0.75rem var(--shadow-hard);
+  --lift-small: 0 0.35rem 0.6rem -0.3rem var(--shadow-hard);
+  /* The size of the drop shade behind big letters, as part of the letter height */
+  --drop: 0.055em;
+
+  /* Type */
+  --font: 'Signika Variable', 'Trebuchet MS', sans-serif;
+  --font-display: 'Protest Strike', 'Arial Black', sans-serif;
+  --text-display: clamp(2.6rem, 1.4rem + 5vw, 6rem);
+  --text-title: clamp(2.1rem, 1.5rem + 2.6vw, 3.75rem);
+  --text-figure: clamp(2.5rem, 6vw, 4.25rem);
+  --text-subtitle: 1.625rem;
+  --text-heading: 1.25rem;
+  --text-lead: 1.25rem;
+  --text-body: 1.125rem;
+  --text-small: 1rem;
+  /* The FDA asks for warnings at no less than 30% of the largest text. */
+  --text-warning: max(1.125rem, calc(var(--text-display) * 0.3));
+
+  /* Space between things */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 2.75rem;
+  --space-2xl: 3.5rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  /* From the edge of the screen to the words. For the padding of anything as wide as the screen, so
+     that the header, the pictures, the text and the footer all start on one line. */
+  --side: max(var(--gutter), calc(50% - var(--width) / 2));
+  --column-gap: clamp(2rem, 6vw, 5rem);
+  --box-padding: clamp(1.5rem, 4vw, 3rem);
+  --section: clamp(3rem, 5.5vw, 5rem);
+  /* Room under the awning, so that its edge never touches the name of a page */
+  --page-top: clamp(3.25rem, 7vw, 5.5rem);
+  --gap-grid: clamp(0.75rem, 2vw, 1.75rem);
+
+  /* Narrowest a column may get before the layout drops to fewer columns */
+  --column-choice: 13rem;
+  --column-slide: clamp(11rem, 21vw, 15.5rem);
+  --column-fact: 17rem;
+  --column-half: 20rem;
+
+  /* Shelves: the space a bottle stands in, the top of the board and its front edge */
+  --shelf-card: clamp(14rem, 22vw, 18.5rem);
+  --shelf-product: clamp(20rem, min(52vw, 60svh), 32rem);
+  /* Lower ones: beside a text that is being read, and with nothing on it but a sign */
+  --shelf-beside: clamp(8.5rem, 28svh, 16rem);
+  --shelf-low: 11rem;
+  /* The usual height of what is under a bottle: the board, the name, the taste and the button */
+  --under-shelf: 13rem;
+  --ledge: 0.9rem;
+  --board: 1.75rem;
+  --places: 2;
+
+  /* The awning: how far one scallop hangs down, and its white trim */
+  --scallop: clamp(0.7rem, 1.7vw, 1.05rem);
+  --trim: 0.2rem;
+
+  /* Fixed sizes. --tap is the smallest comfortable size for a finger. */
+  --width: 100rem;
+  --width-text: 62ch;
+  --width-post: 46rem;
+  --tap: 2.75rem;
+  --field: 3rem;
+  --tick: 1.5rem;
+  --roundel: 4.5rem;
+  --drawer: 27rem;
+  --sign: 34rem;
+  --card: 25rem;
+  --label: 7rem;
+  --value: 9rem;
+  --screw: 0.42rem;
+  --band: 1.4rem;
+  --window: clamp(20rem, 48svh, 30rem);
+  --map: 18rem;
+  --drawing: 17rem;
+  --crate: clamp(2.6rem, 13vw, 5.6rem);
+  --foot: 3.25rem;
+  --pattern: 1.5rem;
+  --header: 5rem;
+  --strip: 2.6rem;
+  --slat: 1.05rem;
+  --radius: 0.3rem;
+  --hairline: 1px;
+  --stroke: 2px;
+  --focus: 3px;
+  --press: 0.22rem;
+
+  /* Pictures that a component fills in. Nothing is downloaded until one is used. */
+  --picture: none;
+  --picture-tall: none;
+  /* Laid over a picture of the wall, so that words stay readable where a shadow falls */
+  --wash: color-mix(in srgb, var(--wall-lit) 76%, var(--clear));
+  /* The part of a picture that must stay in view when its sides are cut off: across, then down */
+  --keep: 50% 50%;
+  /* The height of the picture that stays put while the page scrolls past it */
+  --stage: calc(100svh - var(--header));
+
+  /* Movement */
+  --quick: 0.16s;
+  --slow: 0.6s;
+  --glide: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* How many bottles stand side by side on a shelf. */
+@media (min-width: 29rem) {
+  :root {
+    --places: 3;
+  }
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --places: 4;
+  }
+}
+
+@media (min-width: 62rem) {
+  :root {
+    --places: 5;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --places: 6;
+  }
+}
+
+@media (min-width: 104rem) {
+  :root {
+    --places: 7;
+  }
+}
+
+/* Below this width the menu moves to a second line, so the header is taller. Screen widths in @media
+   rules are typed as numbers everywhere because CSS does not allow tokens there. */
+@media (max-width: 62rem) {
+  :root {
+    --header: 6.5rem;
+  }
+}
+
+/* On low screens the header scrolls away with the page. */
+@media (max-height: 30rem) {
+  :root {
+    --stage: 100svh;
+  }
+}
+
+/* The painted wall. */
+.wall {
+  --lettering: var(--wall-pale);
+  --words-soft: var(--ink);
+  background: var(--wall);
+}
+
+/* The darker band at the foot of the wall. */
+.band {
+  --words: var(--shelf);
+  --words-soft: var(--wall-pale);
+  --line: var(--wall);
+  --ring: var(--sun);
+  --lettering: var(--ink);
+  background: var(--wall-deep);
+  color: var(--words);
+}
+
+/* The street after dark. */
+.night {
+  --words: var(--shelf);
+  --words-soft: var(--mist);
+  --line: var(--words-soft);
+  --ring: var(--sun);
+  --lettering: var(--awning);
+  background: var(--night);
+  color: var(--words);
+}
+
+/* The awning over the door. */
+.awning {
+  --words: var(--shelf);
+  --words-soft: var(--shelf);
+  --ring: var(--shelf);
+  --lettering: var(--awning-shade);
+  background: var(--awning);
+  color: var(--words);
+}
+
+/* A white sign on any of the above goes back to dark words. */
+.sign {
+  --words: var(--ink);
+  --words-soft: var(--ink-soft);
+  --line: var(--line-day);
+  --ring: var(--ink);
+  --lettering: var(--wall);
+  color: var(--words);
+}
