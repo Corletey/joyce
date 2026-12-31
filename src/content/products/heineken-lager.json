@@ -1,0 +1,22 @@
+{
+  "name": "Heineken Lager Beer",
+  "brand": "Heineken",
+  "category": "beer-cider",
+  "options": [
+    {
+      "id": "bottle",
+      "price": 22
+    },
+    {
+      "id": "box-of-24",
+      "price": 528
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/heineken-lager.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["fresh"]
+}

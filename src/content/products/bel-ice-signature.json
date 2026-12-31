@@ -1,0 +1,22 @@
+{
+  "name": "Bel Ice Signature",
+  "brand": "Bel Ice",
+  "category": "beer-cider",
+  "options": [
+    {
+      "id": "bottle-330-ml",
+      "price": 15
+    },
+    {
+      "id": "box-of-24",
+      "price": 360
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/bel-ice-signature.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["sweet"]
+}

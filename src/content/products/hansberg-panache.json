@@ -1,0 +1,17 @@
+{
+  "name": "Hansberg Panache",
+  "brand": "Hansberg",
+  "category": "beer-cider",
+  "options": [
+    {
+      "id": "each",
+      "price": 12
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/hansberg-panache.webp",
+    "kind": "cutout"
+  }
+}

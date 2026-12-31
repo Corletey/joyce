@@ -1,0 +1,22 @@
+{
+  "name": "Hunter's Gold Real Cider",
+  "brand": "Hunter's",
+  "category": "beer-cider",
+  "options": [
+    {
+      "id": "single-330-ml",
+      "price": 22
+    },
+    {
+      "id": "pack-of-6-330-ml",
+      "price": 125
+    }
+  ],
+  "inStock": true,
+  "featured": true,
+  "image": {
+    "src": "../../assets/products/hunters-gold-cider.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["sweet", "fresh"]
+}

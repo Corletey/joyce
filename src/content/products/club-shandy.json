@@ -1,0 +1,19 @@
+{
+  "name": "Club Shandy Bosoe",
+  "brand": "Club",
+  "category": "beer-cider",
+  "options": [
+    {
+      "id": "bottle",
+      "price": 12
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/club-shandy.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["sweet", "fresh"]
+}

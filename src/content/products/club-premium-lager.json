@@ -1,0 +1,19 @@
+{
+  "name": "Club Premium Lager",
+  "brand": "Club",
+  "category": "beer-cider",
+  "options": [
+    {
+      "id": "large-bottle",
+      "price": 20
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/club-premium-lager.webp",
+    "kind": "cutout"
+  },
+  "tastes": ["fresh"]
+}
