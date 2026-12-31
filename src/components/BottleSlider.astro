@@ -1,0 +1,118 @@
+---
+/** Sliding shelves of bottles with a tab for each category. */
+import ProductGrid from './ProductGrid.astro';
+import { useLanguage } from '@/i18n';
+import type { Product } from '@/lib/catalogue';
+
+interface Props {
+  title: string;
+  rows: { id: string; label: string; products: Product[] }[];
+}
+const { title, rows } = Astro.props;
+const { t } = useLanguage(Astro.url);
+---
+
+<section class="section" data-slider>
+  <div class="wrap head">
+    <h2>{title}</h2>
+    <div class="tabs sliding" role="group" aria-label={t.home.chooseShelf}>
+      {rows.map(({ id, label }, index) => (
+        <button type="button" data-tab={id} aria-pressed={index === 0 ? 'true' : 'false'}>
+          {label}
+        </button>
+      ))}
+    </div>
+    <div class="arrows">
+      <button class="button button--white" type="button" data-move="-1" aria-label={t.home.earlier}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 12H5m6-6-6 6 6 6"></path>
+        </svg>
+      </button>
+      <button class="button button--white" type="button" data-move="1" aria-label={t.home.later}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12h15m-6-6 6 6-6 6"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  {rows.map(({ id, products }, index) => (
+    <div data-row={id} hidden={index > 0}>
+      <ProductGrid products={products} row sign="shop" />
+    </div>
+  ))}
+</section>
+
+<style>
+  .section {
+    padding-bottom: 0;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+    margin-bottom: var(--space-l);
+  }
+
+  h2 {
+    margin-right: auto;
+  }
+
+  .arrows {
+    display: flex;
+    gap: var(--space-2xs);
+  }
+
+  /* On phones the arrows stand at the end of the line of tabs. */
+  @media (max-width: 62rem) {
+    h2 {
+      width: 100%;
+    }
+
+    .tabs {
+      flex: 1 1 0;
+      margin-right: 0;
+    }
+  }
+
+  .tabs button {
+    min-height: var(--tap);
+    padding: var(--space-2xs) var(--space-s);
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    font-weight: 600;
+  }
+
+  .tabs button:hover {
+    background: var(--wall-pale);
+  }
+
+  .tabs [aria-pressed='true'] {
+    background: var(--wall-deep);
+    color: var(--shelf);
+  }
+
+  .arrows .button {
+    width: var(--tap);
+    min-height: var(--tap);
+    padding: var(--space-2xs);
+  }
+
+  .arrows .button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  svg {
+    width: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+  }
+</style>
+
+<script>
+  import '@/scripts/product-slider';
+</script>
