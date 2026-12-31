@@ -1,0 +1,117 @@
+---
+/**
+ * The top of an inner page: the name of the page, painted on the wall of the shop. With something in
+ * the slot "picture" there is a window in the wall, and the picture is what you see through it.
+ */
+import { sceneStyle } from '@/lib/scenes';
+
+interface Props {
+  title: string;
+  lead?: string;
+  /** For titles that are whole sentences. */
+  long?: boolean;
+}
+const { title, lead, long = false } = Astro.props;
+const window = Astro.slots.has('picture');
+---
+
+<div class:list={['wall head', { 'has-window': window }]} style={await sceneStyle('wall')}>
+  <div class="wrap">
+    <div class="words">
+      <h1 class:list={{ long }}>{title}</h1>
+      {lead && <p>{lead}</p>}
+      <slot />
+    </div>
+  </div>
+  {window && (
+    <div class="window">
+      <slot name="picture" />
+    </div>
+  )}
+</div>
+
+<style>
+  .head {
+    position: relative;
+    isolation: isolate;
+    padding-block: var(--page-top) var(--space-xl);
+    border-bottom: var(--band) solid var(--wall-deep);
+  }
+
+  .head::before,
+  .head::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  /* Mirrored, so that the palm throws its shadow beside the words and not on them. */
+  .head::before {
+    background: var(--picture) 50% 0 / cover;
+    scale: -1 1;
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    .head::before {
+      background-image: var(--picture-tall);
+    }
+  }
+
+  /* Calms what is left of the shadow behind the words, and clears where the column of text ends. */
+  .head::after {
+    --end: calc(var(--side) + var(--width-text));
+    background: linear-gradient(
+      90deg,
+      var(--wash) var(--end),
+      var(--clear) calc(var(--end) + var(--sign))
+    );
+    font-size: var(--text-lead);
+  }
+
+  h1 {
+    max-width: 16ch;
+  }
+
+  .long {
+    max-width: 24ch;
+    font-size: var(--text-title);
+  }
+
+  .words > :global(p) {
+    margin-top: var(--space-s);
+    font-size: var(--text-lead);
+  }
+
+  /* Every picture that is used here has its subject on the right. */
+  .window {
+    --keep: 78% 50%;
+    position: relative;
+    margin-block: var(--space-l) calc(-1 * var(--space-xl));
+    overflow: hidden;
+    border-top: var(--space-2xs) solid var(--shelf);
+    aspect-ratio: 16 / 9;
+  }
+
+  @media (min-width: 62rem) {
+    .has-window {
+      display: flex;
+      align-items: center;
+      min-height: var(--window);
+    }
+
+    .has-window .words {
+      max-width: 54%;
+    }
+
+    .window {
+      position: absolute;
+      inset: 0 0 0 58%;
+      margin: 0;
+      border-top: 0;
+      border-left: var(--space-2xs) solid var(--shelf);
+      box-shadow: var(--lift);
+      aspect-ratio: auto;
+    }
+  }
+</style>
