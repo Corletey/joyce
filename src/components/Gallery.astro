@@ -1,0 +1,72 @@
+---
+/**
+ * Goods that people want to see close: the whole of it large, and two details beside it. All three
+ * have the same shape, so that together they fill one block without a gap.
+ */
+import { Picture } from 'astro:assets';
+import PriceSticker from './PriceSticker.astro';
+import type { Product } from '@/lib/catalogue';
+
+interface Props {
+  product: Product;
+}
+const { gallery, options } = Astro.props.product.data;
+// The large one is two thirds of the block. The block is half the screen, or all of it on a phone.
+const large = { widths: [360, 720, 1080], sizes: '(min-width: 50rem) 34vw, 67vw' };
+const small = { widths: [240, 480, 720], sizes: '(min-width: 50rem) 17vw, 33vw' };
+// Cloth has fine patterns, which make large files. This kind of file is half as large as the usual one.
+const kind = { formats: ['avif' as const], fallbackFormat: 'webp' as const, quality: 60 };
+---
+
+<div class="gallery">
+  {gallery.map(({ src, alt }, index) => (
+    <Picture
+      src={src}
+      alt={alt}
+      {...kind}
+      {...(index === 0 ? large : small)}
+      loading="eager"
+      fetchpriority={index === 0 ? 'high' : 'auto'}
+    />
+  ))}
+  <p>
+    <PriceSticker options={options} large />
+  </p>
+</div>
+
+<style>
+  .gallery {
+    position: relative;
+    display: grid;
+    grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--space-3xs);
+    aspect-ratio: 6 / 5;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  picture:first-child {
+    grid-row: span 2;
+  }
+
+  /* The price hangs where the three pictures meet, so that it covers little of any of them. */
+  p {
+    position: absolute;
+    left: calc(200% / 3);
+    bottom: calc(-1 * var(--space-l));
+    translate: -50%;
+  }
+
+  /* The smallest phones: a third of the width is less than half a price tag. */
+  @media (max-width: 23rem) {
+    p {
+      left: auto;
+      right: var(--space-2xs);
+      translate: none;
+    }
+  }
+</style>
