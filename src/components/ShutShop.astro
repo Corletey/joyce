@@ -1,0 +1,102 @@
+---
+/**
+ * The shop with its shutter down and a sign on it, for the two pages that a visitor sees when something
+ * is wrong. They are kept on the visitor's device, so everything here is drawn and nothing has to be
+ * downloaded.
+ */
+import { site } from '@/constants';
+import { useLanguage } from '@/i18n';
+import { formatPhone } from '@/lib/phone';
+import { smsUrl } from '@/lib/whatsapp';
+
+interface Props {
+  title: string;
+  text: string;
+}
+const { title, text } = Astro.props;
+const { t } = useLanguage(Astro.url);
+---
+
+<section class="shutter" aria-labelledby="shut-title">
+  <div class="sign">
+    <slot />
+    <h1 id="shut-title">{title}</h1>
+    <p>{text}</p>
+    <div class="actions">
+      {/* An empty address means "this page again", which is the page that could not be shown. */}
+      <a class="button" href="">
+        {t.offline.retry}
+      </a>
+      <a class="button button--leaf" href={`tel:${site.phone}`}>
+        {t.footer.call(formatPhone(site.phone))}
+      </a>
+      <a class="button button--white" href={smsUrl(site.phone, '')}>
+        SMS
+      </a>
+    </div>
+    <p class="where">
+      {site.address.area}, {site.address.city}. <span class="unbroken">{site.address.digital}</span>
+      .
+      <br />
+      {t.hours.label}.
+    </p>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    min-height: var(--stage);
+    padding: var(--page-top) var(--gutter) var(--section);
+  }
+
+  /* This shutter is all the way down, so the one above the footer would be a second one. */
+  :global(main:has(> .shutter) + footer > .shutter) {
+    display: none;
+  }
+
+  .sign {
+    width: min(var(--sign), 100%);
+    text-align: center;
+  }
+
+  h1 {
+    font-size: var(--text-title);
+  }
+
+  p {
+    margin: var(--space-s) auto 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-s) var(--space-2xs);
+    margin-top: var(--space-m);
+  }
+
+  .actions .button {
+    flex: 1 1 auto;
+  }
+
+  .where {
+    margin-top: var(--space-l);
+    padding-top: var(--space-s);
+    border-top: var(--hairline) solid var(--line);
+    color: var(--words-soft);
+  }
+
+  /* The smallest phones: the phone number has to stay on one line. */
+  @media (max-width: 23rem) {
+    .sign {
+      --box-padding: var(--space-l) var(--space-xs);
+    }
+
+    .button {
+      padding-inline: var(--space-xs);
+    }
+  }
+</style>

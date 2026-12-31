@@ -1,0 +1,44 @@
+---
+/** Kept on the visitor's device. src/scripts/service-worker.js shows it when the server fails. */
+import ShutShop from '@/components/ShutShop.astro';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { broken: text } = useLanguage(Astro.url).t;
+---
+
+<BaseLayout title={text.title} description={text.text} noindex>
+  <ShutShop title={text.heading} text={text.text}>
+    {/* The bottle of our logo, on its side, and what was in it. */}
+    <svg viewBox="0 0 120 44" aria-hidden="true">
+      <path
+        d="M4 38c0-5 14-6 24-5 8 1 13-3 22-2 7 1 9 5 9 7 0 3-8 4-18 4H16c-8 0-12-1-12-4z"
+        fill="var(--awning)"
+      ></path>
+      <path
+        d="M58 33V23h8c4 0 6-9 14-9h17a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H80c-8 0-10-9-14-9z"
+        fill="var(--wall-pale)"
+        stroke="var(--ink)"
+        stroke-width="2"
+      ></path>
+      <path d="M97 40H81c-6 0-9-5-13-8l31 1v5a2 2 0 0 1-2 2z" fill="var(--awning)"></path>
+      <rect
+        x="44"
+        y="6"
+        width="7"
+        height="12"
+        rx="2"
+        fill="var(--sun)"
+        transform="rotate(24 47 12)"
+      ></rect>
+    </svg>
+  </ShutShop>
+</BaseLayout>
+
+<style>
+  svg {
+    width: min(var(--drawing), 80%);
+    margin: 0 auto var(--space-s);
+  }
+</style>

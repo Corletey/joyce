@@ -1,0 +1,13 @@
+---
+/** Kept on the visitor's device. src/scripts/service-worker.js shows it when there is no connection. */
+import ShutShop from '@/components/ShutShop.astro';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { offline: text } = useLanguage(Astro.url).t;
+---
+
+<BaseLayout title={text.title} description={text.text} noindex>
+  <ShutShop title={text.heading} text={text.text} />
+</BaseLayout>
