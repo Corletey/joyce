@@ -1,0 +1,22 @@
+{
+  "name": "Awake Purified Water",
+  "brand": "Awake",
+  "category": "water",
+  "options": [
+    {
+      "id": "bottle-750-ml",
+      "price": 5
+    },
+    {
+      "id": "pack-of-16",
+      "price": 80
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/awake-purified-water.webp",
+    "kind": "cutout"
+  }
+}

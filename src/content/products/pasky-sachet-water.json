@@ -1,0 +1,18 @@
+{
+  "name": "Pasky Sachet Water",
+  "brand": "Pasky",
+  "category": "water",
+  "options": [
+    {
+      "id": "single-sachet",
+      "price": 0.5
+    },
+    {
+      "id": "bag-of-30",
+      "price": 15
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "isNew": true
+}

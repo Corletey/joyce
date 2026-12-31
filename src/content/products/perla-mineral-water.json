@@ -1,0 +1,21 @@
+{
+  "name": "Perla Mineral Water",
+  "brand": "Perla",
+  "category": "water",
+  "options": [
+    {
+      "id": "bottle-500-ml",
+      "price": 3
+    },
+    {
+      "id": "pack-of-24",
+      "price": 72
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/perla-mineral-water.webp",
+    "kind": "cutout"
+  }
+}

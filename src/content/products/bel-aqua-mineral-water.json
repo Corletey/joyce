@@ -1,0 +1,29 @@
+{
+  "name": "Bel-Aqua Mineral Water",
+  "brand": "Bel-Aqua",
+  "category": "water",
+  "options": [
+    {
+      "id": "bottle-500-ml",
+      "price": 3
+    },
+    {
+      "id": "pack-of-24",
+      "price": 72
+    },
+    {
+      "id": "bottle-750-ml",
+      "price": 5
+    },
+    {
+      "id": "pack-of-12",
+      "price": 60
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/bel-aqua-mineral-water.webp",
+    "kind": "cutout"
+  }
+}

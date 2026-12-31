@@ -1,0 +1,21 @@
+{
+  "name": "Mobile Sachet Water",
+  "brand": "Mobile",
+  "category": "water",
+  "options": [
+    {
+      "id": "single-sachet",
+      "price": 0.5
+    },
+    {
+      "id": "bag-of-30",
+      "price": 15
+    }
+  ],
+  "inStock": true,
+  "featured": false,
+  "image": {
+    "src": "../../assets/products/mobile-sachet-water.webp",
+    "kind": "cutout"
+  }
+}
