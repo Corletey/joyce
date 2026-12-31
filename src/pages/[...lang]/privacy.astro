@@ -1,0 +1,42 @@
+---
+import PageHead from '@/components/PageHead.astro';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { privacy: t } = useLanguage(Astro.url).t;
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <PageHead title={t.title} lead={t.lead} />
+  <div class="wrap section columns">
+    {t.sections.map(({ heading, text }) => (
+      <section>
+        <h2>{heading}</h2>
+        <p>{text}</p>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  /* Two columns of the same height, however long each part is. */
+  .columns {
+    columns: var(--card) 2;
+    column-gap: var(--column-gap);
+  }
+
+  section {
+    padding-bottom: var(--space-l);
+    break-inside: avoid;
+  }
+
+  p {
+    max-width: none;
+  }
+
+  h2 {
+    margin-bottom: var(--space-2xs);
+    font-size: var(--text-subtitle);
+  }
+</style>
