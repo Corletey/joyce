@@ -1,0 +1,168 @@
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { basename, join, sep } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { site } from '../../src/constants/index.ts';
+import { languageOf, LANGUAGES, localPath, plainPath, texts } from '../../src/i18n/index.ts';
+
+/** Checks every built page. Run `npm run build` first. */
+const dist = 'dist';
+if (!existsSync(dist)) throw new Error('No dist folder. Run "npm run build" first.');
+
+const pages = readdirSync(dist, { recursive: true, encoding: 'utf8' })
+  .filter((file) => file.endsWith('.html'))
+  .map((file) => ({
+    path: `/${file
+      .split(sep)
+      .join('/')
+      .replace(/index\.html$/, '')}`,
+    html: readFileSync(join(dist, file), 'utf8'),
+  }));
+const first = (html: string, pattern: RegExp) => html.match(pattern)?.[1] ?? '';
+const all = (html: string, pattern: RegExp) => [...html.matchAll(pattern)].map((m) => m[1] ?? '');
+
+const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
+const isHidden = (page: { html: string }) => page.html.includes('name="robots" content="noindex"');
+
+/**
+ * Megabytes for all films that everybody gets. The ones that run backwards come later and only to
+ * visitors who stay. People who save data download none.
+ */
+const FILM_BUDGET = { tall: 4, wide: 8 };
+
+describe('pictures', () => {
+  const sources: Record<string, { source: string; rights: string }> =
+    readJson('docs/image-sources.json');
+
+  it('of products all have a recorded source, and nothing else does', () => {
+    const files = readdirSync('src/assets/products').map((file) => file.replace('.webp', ''));
+    expect(Object.keys(sources).sort()).toEqual(files.sort());
+  });
+
+  it('of clothes each belong to a product', () => {
+    const used = readdirSync('src/content/products').flatMap((file) =>
+      (readJson(`src/content/products/${file}`).gallery ?? []).map(({ src }: { src: string }) =>
+        basename(src),
+      ),
+    );
+    expect(readdirSync('src/assets/clothes').sort()).toEqual(used.sort());
+  });
+
+  it('that move are small enough for a phone on mobile data', () => {
+    const MEGABYTE = 1024 * 1024;
+    const total = (shape: string) =>
+      readdirSync('src/assets/films')
+        .filter((file) => file.endsWith(`-${shape}.mp4`) && !file.includes('-back-'))
+        .reduce((sum, file) => sum + statSync(join('src/assets/films', file)).size, 0) / MEGABYTE;
+    expect(total('tall')).toBeLessThan(FILM_BUDGET.tall);
+    expect(total('wide')).toBeLessThan(FILM_BUDGET.wide);
+  });
+
+  it('are credited on the page when the licence asks for it', () => {
+    for (const [id, { rights }] of Object.entries(sources)) {
+      if (!rights.startsWith('CC BY')) continue;
+      const { credit } = readJson(`src/content/products/${id}.json`).image;
+      for (const lang of LANGUAGES) {
+        const page = pages.find(({ path }) => path === localPath(lang, `/products/${id}/`))!;
+        for (const part of [credit.name, credit.source, credit.licence, credit.licenceUrl]) {
+          expect(page.html).toContain(part);
+        }
+      }
+    }
+  });
+});
+
+describe('built pages', () => {
+  it('found the whole site', () => expect(pages.length).toBeGreaterThan(120));
+
+  it('have unique titles and descriptions', () => {
+    for (const pattern of [/<title>([^<]*)/, /name="description" content="([^"]*)"/]) {
+      const values = pages.map(({ html }) => first(html, pattern));
+      expect(values).not.toContain('');
+      expect(new Set(values).size).toBe(values.length);
+    }
+  });
+
+  it('never run two sentences together', () => {
+    // Happens when two texts sit side by side in a component without a space between them.
+    const joined = pages.flatMap(({ path, html }) => {
+      const body = html.replace(/<(script|style)\b.*?<\/\1>/gs, '');
+      return all(body, />([^<]+)</g)
+        .flatMap((text) => text.match(/\S*\p{Ll}[.?!]\p{Lu}\p{Ll}\S*/gu) ?? [])
+        .map((found) => `${path}: ${found}`);
+    });
+    expect(joined).toEqual([]);
+  });
+
+  it('give search engines the same price as the page', () => {
+    for (const { path, html } of pages.filter((page) => page.path.includes('/products/'))) {
+      const label = first(html, /class="[^"]*sticker[^"]*large[^"]*"[^>]*>([^<]+)</);
+      const asked = Object.values(texts).some(({ price }) => price.ask === label);
+      if (!asked)
+        expect(first(html, /name="description" content="([^"]*)"/), path).toContain(label);
+      expect(label, path).not.toBe('');
+    }
+  });
+
+  it('exist in every language and point to each other', () => {
+    const paths = pages.map(({ path }) => path);
+    for (const { path, html } of pages.filter((page) => page.path !== '/404.html')) {
+      for (const lang of LANGUAGES) {
+        const twin = localPath(lang, plainPath(path));
+        expect(paths).toContain(twin);
+        // This is for search engines, so pages that they skip do not need it.
+        const link = new RegExp(`hreflang="${lang}" href="[^"]*?//[^/"]*${twin}"`);
+        expect(link.test(html), `${path} to ${lang}`).toBe(!isHidden({ html }));
+      }
+    }
+  });
+
+  it('are offered to search engines, except those for bad moments', () => {
+    const pathsOf = (list: typeof pages) => list.map(({ path }) => path).sort();
+    const hidden = ['/404.html', '/error/', '/fr/error/', '/fr/offline/', '/offline/'];
+    expect(pathsOf(pages.filter(isHidden))).toEqual(hidden);
+    const sitemap = readFileSync(join(dist, 'sitemap-0.xml'), 'utf8');
+    expect(all(sitemap, /<loc>[^<]*?\/\/[^/<]*([^<]*)/g).sort()).toEqual(
+      pathsOf(pages.filter((page) => !isHidden(page))),
+    );
+  });
+
+  it.each(pages)('$path is complete', ({ path, html }) => {
+    expect(all(html, /<h1[\s>]()/g)).toHaveLength(1);
+    expect(first(html, /rel="canonical" href="([^"]*)"/)).toMatch(/^https?:\/\//);
+    for (const image of all(html, /(<img\b[^>]*>)/g)) {
+      // An empty description may be written as a bare "alt". Both mean "decoration only".
+      expect(image).toMatch(/\salt(=|\s|>)/);
+    }
+
+    // The required alcohol warnings in English on every page, and in the language of the page.
+    const text = html.replace(/&#39;|&apos;/g, "'");
+    const lang = languageOf(path);
+    for (const warning of [...texts.en.healthWarnings, ...texts[lang].healthWarnings]) {
+      expect(text).toContain(warning);
+    }
+    expect(first(html, /<html lang="([^"]*)/)).toBe(texts[lang].locale);
+
+    // Without JavaScript the list does nothing, so the page has to say how to order instead.
+    const note = first(html, /<noscript>(.*?)<\/noscript>/s);
+    expect(note).toContain(texts[lang].noScript);
+    expect(note).toContain(`tel:${site.phone}`);
+
+    // The security policy blocks scripts written inside the page.
+    const inline = all(html, /<script\b([^>]*)>/g).filter(
+      (attributes) => !attributes.includes('src=') && !attributes.includes('ld+json'),
+    );
+    expect(inline).toEqual([]);
+
+    // Structured data must be readable, or search engines ignore it.
+    for (const json of all(html, /application\/ld\+json">(.*?)<\/script>/gs)) {
+      expect(() => JSON.parse(json)).not.toThrow();
+    }
+
+    // Every link and file inside the site must exist.
+    const targets = all(html, /(?:href|src)="(\/[^"#?]*)/g);
+    const missing = targets.filter(
+      (target) => !existsSync(join(dist, target.endsWith('/') ? `${target}index.html` : target)),
+    );
+    expect(missing, `broken links on ${path}`).toEqual([]);
+  });
+});
