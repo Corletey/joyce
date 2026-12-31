@@ -45,16 +45,17 @@ for (const path of [
   });
 }
 
-test('the age question, an unfinished order and the suggestions are accessible', async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const folder of ['', '/fr']) {
+for (const [language, folder] of [
+  ['English', ''],
+  ['French', '/fr'],
+] as const) {
+  test(`the age question, an unfinished order and the suggestions are accessible in ${language}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`${folder}/shop/`);
-    await page.evaluate(() => localStorage.clear());
-    await page.reload();
     await expect(page.locator('#age-gate')).toBeVisible();
-    await expectAccessible(page, `${folder} age question`);
+    await expectAccessible(page, 'age question');
 
     await page.locator('[data-age-yes]').click();
     await saveList(page, [line('gordons-london-dry-gin')]);
@@ -63,14 +64,14 @@ test('the age question, an unfinished order and the suggestions are accessible',
     await page.locator('[value=findRider]').check();
     await page.locator('[data-order] [value=whatsapp]').click();
     await expect(page.locator('.error:visible')).toHaveCount(2);
-    await expectAccessible(page, `${folder} order with mistakes`);
+    await expectAccessible(page, 'order with mistakes');
 
     await page.goto(`${folder}/find-my-drink/`);
     await page.locator('[data-finder] [type=submit]').click();
     await expect(page.locator('[data-finder-result]')).toBeVisible();
-    await expectAccessible(page, `${folder} suggestions`);
-  }
-});
+    await expectAccessible(page, 'suggestions');
+  });
+}
 
 test('words painted on a picture are easy to read', async ({ page }) => {
   await enter(page);
