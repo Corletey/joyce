@@ -1,0 +1,180 @@
+---
+/** Only facts about the shop: where it is, what stands on the shelves and how it works. */
+import { Image } from 'astro:assets';
+import beer from '@/assets/shop/beer.webp';
+import chocolate from '@/assets/shop/chocolate.webp';
+import cloth from '@/assets/shop/cloth.webp';
+import shelves from '@/assets/shop/shelves.webp';
+import wine from '@/assets/shop/wine.webp';
+import AtDusk from '@/components/AtDusk.astro';
+import PageHead from '@/components/PageHead.astro';
+import VisitDetails from '@/components/VisitDetails.astro';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { categoryPath, getCategories, getProducts } from '@/lib/catalogue';
+import { shopData } from '@/lib/structured-data';
+
+export const getStaticPaths = languagePaths;
+const { lang, t, link } = useLanguage(Astro.url);
+const text = t.about;
+const products = await getProducts(lang);
+const categories = (await getCategories(lang)).map(({ id, data }) => ({
+  href: link(categoryPath(id)),
+  title: data.title,
+  count: products.filter((product) => product.data.category.id === id).length,
+}));
+const photos = [
+  { src: wine, alt: text.photos.wine },
+  { src: cloth, alt: text.photos.cloth },
+  { src: chocolate, alt: text.photos.chocolate },
+  { src: beer, alt: text.photos.beer },
+];
+---
+
+<BaseLayout title={text.title} description={text.description} data={[shopData(Astro.site!, t)]}>
+  <PageHead title={text.heading} lead={text.lead}>
+    <Image
+      slot="picture"
+      class="photo"
+      src={shelves}
+      alt={text.shelvesPhoto}
+      widths={[480, 960, 1500]}
+      sizes="(min-width: 62rem) 42vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </PageHead>
+  <section class="wrap section shelves" aria-labelledby="shelves-title">
+    <div>
+      <h2 id="shelves-title">{text.shelves}</h2>
+      <p>{text.shelvesText(products.length, categories.length)}</p>
+      <ul>
+        {categories.map(({ href, title, count }) => (
+          <li>
+            <a href={href}>{title}</a> <span>{count}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="photos">
+      {photos.map(({ src, alt }) => (
+        <Image src={src} alt={alt} widths={[320, 640, 900]} sizes="(min-width: 62rem) 24vw, 50vw" />
+      ))}
+    </div>
+  </section>
+  <section class="band" aria-labelledby="work-title">
+    <div class="wrap section">
+      <h2 id="work-title">{text.work}</h2>
+      <div class="points">
+        {text.points.map((point) => (
+          <div>
+            <h3>{point.title}</h3>
+            <p>{point.text}</p>
+          </div>
+        ))}
+      </div>
+      <a class="button button--white" href={link('/how-to-order/')}>
+        {t.home.ordering}
+      </a>
+    </div>
+  </section>
+  <AtDusk labelledby="visit-title">
+    <VisitDetails>
+      <h2 id="visit-title">{t.visit.heading}</h2>
+    </VisitDetails>
+  </AtDusk>
+</BaseLayout>
+
+<style>
+  .photo,
+  .photos img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .shelves {
+    display: grid;
+    gap: var(--space-xl) var(--column-gap);
+  }
+
+  /* Four prints from the shop itself, side by side. */
+  .photos {
+    display: grid;
+    grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+  }
+
+  .photos img {
+    min-height: 0;
+    aspect-ratio: 1;
+    border: var(--space-3xs) solid var(--shelf);
+    border-radius: var(--radius);
+    box-shadow: var(--lift);
+  }
+
+  p {
+    margin-top: var(--space-s);
+  }
+
+  /* The sections and how many products stand in each, like a price board. */
+  ul {
+    margin-top: var(--space-m);
+    border-top: var(--stroke) solid var(--ink);
+  }
+
+  ul li {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding-block: var(--space-2xs);
+    border-bottom: var(--hairline) solid var(--line);
+    font: 400 var(--text-heading) / 1.4 var(--font-display);
+  }
+
+  ul a {
+    text-decoration: none;
+  }
+
+  ul a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  ul li:hover {
+    background: var(--wall-pale);
+  }
+
+  .points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-fact)), 1fr));
+    gap: var(--space-l);
+    margin-block: var(--space-l) var(--space-xl);
+  }
+
+  .points > div {
+    padding-top: var(--space-s);
+    border-top: var(--stroke) solid var(--line);
+  }
+
+  h3 {
+    font: 400 var(--text-subtitle) / 1.15 var(--font-display);
+  }
+
+  .points p {
+    margin-top: var(--space-2xs);
+  }
+
+  @media (min-width: 62rem) {
+    .shelves {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* As tall as the list of sections beside them. */
+    .photos img {
+      aspect-ratio: auto;
+    }
+  }
+</style>
