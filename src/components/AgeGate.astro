@@ -1,0 +1,162 @@
+---
+/**
+ * The shop is shut until the visitor says that they are 18 or older. Then the shutter rolls up.
+ * Stores only a yes on the visitor's own device: no date of birth, nothing sent anywhere. Page
+ * content stays in the HTML for search engines.
+ */
+import Scene from './Scene.astro';
+import { useLanguage } from '@/i18n';
+import { film } from '@/lib/scenes';
+
+const { t } = useLanguage(Astro.url);
+const { wide, tall } = film('shutter');
+---
+
+<dialog id="age-gate" aria-labelledby="age-title">
+  <Scene name="closed" />
+  <video
+    data-wide={wide}
+    data-tall={tall}
+    muted
+    playsinline
+    preload="none"
+    aria-hidden="true"
+  ></video>
+  <div class="sign">
+    <div data-age-question>
+      <h2 id="age-title">{t.age.question}</h2>
+      <p>{t.age.why}</p>
+      <div class="actions">
+        <button class="button" type="button" data-age-yes>
+          {t.age.yes}
+        </button>
+        <button class="button button--white" type="button" data-age-no>
+          {t.age.no}
+        </button>
+      </div>
+    </div>
+    <p data-age-refused tabindex="-1" hidden>
+      {t.age.refused}
+    </p>
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    --keep: 62% 50%;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-s) var(--side);
+    border: 0;
+    background: var(--wall-deep);
+    transition: opacity var(--slow);
+  }
+
+  /* The sign hangs on the free part of the wall, left of the door. */
+  dialog[open] {
+    display: grid;
+    align-items: center;
+    animation: appear var(--slow);
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--keep);
+    opacity: 0;
+  }
+
+  .sign {
+    position: relative;
+    width: min(var(--card), 100%);
+    transition:
+      opacity var(--slow),
+      translate var(--slow) var(--glide);
+  }
+
+  h2 {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .actions {
+    display: grid;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+  }
+
+  [data-age-refused] {
+    font-size: var(--text-lead);
+  }
+
+  .is-opening video {
+    opacity: 1;
+  }
+
+  .is-opening .sign {
+    opacity: 0;
+    translate: 0 var(--space-xl);
+  }
+
+  .is-open {
+    opacity: 0;
+  }
+
+  /* On phones the sign stands on the pavement and the shutter stays in view above it. */
+  @media (max-aspect-ratio: 1/1) {
+    dialog {
+      --keep: 50% 0%;
+    }
+
+    dialog[open] {
+      align-items: end;
+      justify-items: center;
+    }
+
+    .sign {
+      --box-padding: var(--space-m);
+      text-align: center;
+    }
+
+    /* Side by side, so that the sign does not hide the name on the shutter. */
+    .actions {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xs);
+    }
+
+    .actions .button {
+      padding-inline: var(--space-xs);
+      font-size: var(--text-small);
+    }
+  }
+
+  /* On most phones a large sign would cover the name on the shutter. */
+  @media (max-aspect-ratio: 1/1) and (max-height: 50rem) {
+    h2 {
+      font-size: var(--text-subtitle);
+    }
+
+    p {
+      font-size: var(--text-small);
+    }
+
+    .actions {
+      margin-top: var(--space-s);
+    }
+  }
+</style>
+
+<script>
+  import '@/scripts/age-gate';
+</script>
