@@ -1,0 +1,174 @@
+---
+import HealthWarnings from '@/components/HealthWarnings.astro';
+import PageHead from '@/components/PageHead.astro';
+import PriceTable from '@/components/PriceTable.astro';
+import { site } from '@/constants';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { categoryPath, getCategories, getProducts } from '@/lib/catalogue';
+import { longDate } from '@/lib/dates';
+import { formatPhone } from '@/lib/phone';
+import { breadcrumbData } from '@/lib/structured-data';
+
+export const getStaticPaths = languagePaths;
+const { lang, t, link } = useLanguage(Astro.url);
+const text = t.prices;
+const sections = await Promise.all(
+  (await getCategories(lang)).map(async ({ id, data: { title } }) => {
+    const products = await getProducts(lang, id);
+    return { id, title, products, lines: products.flatMap(({ data }) => data.options).length };
+  }),
+);
+// Two columns of about the same length. The order stays, so a phone can show one after the other.
+const all = sections.reduce((sum, { lines }) => sum + lines, 0);
+const columns: (typeof sections)[] = [[], []];
+let before = 0;
+for (const section of sections) {
+  columns[before + section.lines / 2 < all / 2 ? 0 : 1]!.push(section);
+  before += section.lines;
+}
+const trail = [
+  { name: t.nav.shop, path: link('/shop/') },
+  { name: text.heading, path: Astro.url.pathname },
+];
+---
+
+<BaseLayout
+  title={text.title}
+  description={text.description}
+  data={[breadcrumbData(Astro.site!, trail)]}
+>
+  <PageHead title={text.heading}>
+    <p class="how">{text.lead}</p>
+    <p>
+      <time datetime={site.pricesChecked}>
+        {text.checked(longDate(new Date(site.pricesChecked), t.formatLocale))}
+      </time>
+    </p>
+    {/* For the sheet of paper, which has no header and no footer. */}
+    <p class="on-paper">
+      {site.name}, {site.address.area}, {site.address.city}. {formatPhone(site.phone)}.{' '}
+      {t.hours.label}.
+    </p>
+    <button class="button button--white" type="button" data-print>
+      {text.print}
+    </button>
+  </PageHead>
+  <div class="band contents">
+    <div class="wrap">
+      <nav class="sliding" aria-label={t.shop.categories}>
+        {sections.map(({ id, title }) => (
+          <a href={`#${id}`}>{title}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+  <div class="boards section">
+    <div class="wrap columns">
+      {columns.map((column) => (
+        <div>
+          {column.map(({ id, title, products }) => (
+            <section id={id} class="sign" aria-labelledby={`${id}-title`}>
+              <h2 id={`${id}-title`}>
+                <a href={link(categoryPath(id))}>{title}</a>
+              </h2>
+              <PriceTable products={products} />
+            </section>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="wrap on-paper">
+    <HealthWarnings />
+  </div>
+</BaseLayout>
+
+<style>
+  .button {
+    margin-top: var(--space-m);
+  }
+
+  .contents {
+    padding-bottom: var(--space-l);
+  }
+
+  .boards {
+    background: var(--sun-pale);
+  }
+
+  .columns {
+    display: grid;
+    gap: var(--space-l);
+    align-items: start;
+  }
+
+  .columns > div {
+    display: grid;
+    gap: var(--space-l);
+    min-width: 0;
+  }
+
+  @media (min-width: 62rem) {
+    .columns {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  section {
+    --box-padding: clamp(var(--space-m), 3vw, var(--space-l));
+  }
+
+  h2 {
+    margin-bottom: var(--space-s);
+    font-size: var(--text-subtitle);
+  }
+
+  h2 a {
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    text-decoration: underline;
+  }
+
+  .on-paper {
+    display: none;
+  }
+
+  /* On paper: only the list, in two columns, and small enough for two sheets. */
+  @media print {
+    :global(html) {
+      font-size: 50%;
+    }
+
+    .how,
+    .contents,
+    .button {
+      display: none;
+    }
+
+    .on-paper {
+      display: block;
+    }
+
+    .boards {
+      padding: 0;
+      background: none;
+    }
+
+    .columns {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    section {
+      padding: 0;
+      background: none;
+      box-shadow: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelector('[data-print]')!.addEventListener('click', () => print());
+</script>
