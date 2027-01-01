@@ -699,6 +699,10 @@ export const en = {
         text: 'If you call us, or send your list or a question by WhatsApp or text message, we see your number and your message. An order includes your name, the time, how you will get it, and any address or note you typed. This site does not keep any of it. WhatsApp and your phone company handle messages under their own terms. We use what you send to answer you and prepare your order. If you ask us to find a rider, we give that rider your name, number and address.',
       },
       {
+        heading: 'Invitations and labels',
+        text: 'If you make an invitation here, everything you type is written inside its link, after the # sign. Browsers do not send that part to us, so we never see it and cannot keep it. Everybody who has the link can read it, also your WhatsApp number if you gave one, so send it only to your guests. Their answers go to you on WhatsApp, not to us. Your browser may keep the link in its history. Labels are drawn on your own phone or computer, and nobody else sees them.',
+      },
+      {
         heading: 'Your rights',
         text: "Under Ghana's Data Protection Act, 2012 (Act 843), you can ask what we hold about you and ask us to correct or delete it. Contact Joyce's Choice by phone, on WhatsApp or at the shop.",
       },
