@@ -5,7 +5,7 @@ import { LANGUAGES, localPath, plainPath, texts, useLanguage } from '@/i18n';
 
 const { lang, t, link } = useLanguage(Astro.url);
 const items = [
-  { href: link('/shop/'), label: t.nav.shop },
+  { href: link('/shop/'), label: t.nav.shop, also: [link('/prices/')] },
   { href: link('/find-my-drink/'), label: t.nav.finderShort },
   { href: link('/how-to-order/'), label: t.nav.order },
   // Phones have no room for a sixth word. They find this page on the home page and in the footer.

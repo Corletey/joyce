@@ -12,6 +12,7 @@ const { lang, t, link } = useLanguage(Astro.url);
 const categories = await getCategories(lang);
 const help = [
   { href: link('/how-to-order/'), label: t.nav.order },
+  { href: link('/prices/'), label: t.footer.prices },
   { href: link('/find-my-drink/'), label: t.nav.finder },
   { href: link('/how-many-bottles/'), label: t.footer.party },
   { href: link('/invitation/'), label: t.footer.invitation },

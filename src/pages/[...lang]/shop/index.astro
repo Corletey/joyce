@@ -6,11 +6,15 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProducts } from '@/lib/catalogue';
 
 export const getStaticPaths = languagePaths;
-const { lang, t } = useLanguage(Astro.url);
+const { lang, t, link } = useLanguage(Astro.url);
 const products = await getProducts(lang);
 ---
 
 <BaseLayout title={t.shop.title} description={t.shop.description}>
-  <PageHead title={t.shop.heading} lead={t.shop.lead} />
+  <PageHead title={t.shop.heading} lead={t.shop.lead}>
+    <p>
+      <a href={link('/prices/')}>{t.prices.see}</a>
+    </p>
+  </PageHead>
   <ShopBrowser products={products} />
 </BaseLayout>

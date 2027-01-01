@@ -29,9 +29,14 @@ const { t, link } = useLanguage(Astro.url);
     <div class="note sign">
       <h2>{t.home.secondLine}</h2>
       <p>{t.home.secondLead}</p>
-      <a class="button" href={link('/how-to-order/')}>
-        {t.home.ordering}
-      </a>
+      <div class="actions">
+        <a class="button" href={link('/prices/')}>
+          {t.prices.see}
+        </a>
+        <a class="button button--white" href={link('/how-to-order/')}>
+          {t.home.ordering}
+        </a>
+      </div>
     </div>
   </div>
 </Film>
