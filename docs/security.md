@@ -11,9 +11,13 @@ attack, block what can be blocked, and make scams easy for customers to spot.
   refuse showing our site inside another one. A test opens the site with these rules switched on.
 - **No old prices.** Browsers keep a copy of two pages only, the ones for "no connection" and "something
   went wrong". Every other page always comes from the shop's site.
-- **Robots that copy sites are told to stay out.** The list is in `src/constants/crawlers.ts`.
-  Honest robots obey it. Cloudflare has to block the others. The robots that put us in Google and Bing
-  are not on it. `Google-Extended` is, because it covers AI training and not search.
+- **Nobody may train AI on this site.** `robots.txt` says so to everybody, in a shared form that Google
+  and Microsoft follow from early 2027 and that OpenAI and Anthropic have announced too. Robots known for
+  collecting training material, or for reselling other people's pages, are also told by name to stay out.
+  One of the names is `Google-Extended`, which is what Google calls the use of a site for its AI. The names
+  are in `src/constants/crawlers.ts`. Honest robots obey, and Cloudflare has to block the others.
+- **Search robots may come in.** Customers find us through Google and Bing. Keeping AI training out does
+  not change our place in their results.
 - **A warning for customers.** The Visit page says that we never ask for a PIN, a code or card details.
 
 ## Switch on in Cloudflare
@@ -30,6 +34,11 @@ These need the shop's own domain. Menu names were read in Cloudflare's documenta
 
 Bot fight mode adds a small script of its own, which our security policy may refuse. After switching
 it on, open the site and check that the list, the finder and the films on the home page still work.
+
+Google also writes short AI answers above its search results. They can link to the shop, and they are not
+training. We leave them on because they can send customers. To stop them, use the setting for generative AI
+in Google Search Console. The ordinary results stay as they are
+([Google](https://developers.google.com/search/docs/fundamentals/gen-ai-controls)).
 
 Leave Cloudflare Web Analytics off. The privacy page promises that nobody is counted or followed, and our
 security policy would block its script anyway.

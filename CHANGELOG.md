@@ -28,5 +28,6 @@ This file follows [Keep a Changelog](https://keepachangelog.com) and the project
 - "Find my drink", which suggests bottles from three answers, and a party drinks calculator.
 - Pictures in the size in which each screen shows them, films that load only when they are needed, and a
   test that stops a page from becoming heavy.
-- Hosting settings for Cloudflare, and a guide to protecting the site from robots and scams.
+- Hosting settings for Cloudflare, and a guide to protecting the site from robots and scams. Robots are
+  told that nobody may train AI on the site.
 - Search engine data, sitemap and link previews.
