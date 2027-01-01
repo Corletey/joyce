@@ -207,7 +207,7 @@ export const fr: Text = {
     description:
       "Vins, whiskies, spiritueux, bières, sodas, biscuits, kente et vêtements chez Joyce's Choice à Bomso, Kumasi. Prix en cedis. Envoyez-nous votre liste.",
     heading: 'Toute la boutique',
-    lead: 'Les prix sont en cedis ghanéens. Là où vous lisez « Prix sur demande », écrivez-nous.',
+    lead: 'Tous les prix sont en cedis ghanéens. Ajoutez ce qui vous plaît à votre liste, puis envoyez-la-nous.',
     categories: 'Rayons',
     everything: 'Tout',
     search: 'Rechercher',
@@ -314,11 +314,6 @@ export const fr: Text = {
         answer:
           "Utilisez le numéro affiché sur ce site. Vous réglez directement auprès de la boutique, jamais sur ce site. Nous ne demanderons jamais votre code PIN mobile money, un code reçu par téléphone ni les informations de votre carte bancaire. Si quelqu'un le fait, c'est une arnaque : ne répondez pas et appelez-nous.",
       },
-      {
-        ask: 'Pourquoi certains produits indiquent « Prix sur demande » ?',
-        answer:
-          "Nous n'avons pas encore ajouté tous les prix. Écrivez-nous ou appelez-nous pour les connaître.",
-      },
     ],
   },
   ordering: {
@@ -330,7 +325,7 @@ export const fr: Text = {
     steps: [
       {
         title: 'Trouvez vos bouteilles',
-        text: 'Parcourez les rayons. Les prix sont affichés, et quand il en manque un, vous pouvez nous le demander.',
+        text: 'Parcourez les rayons, ou cherchez un nom. Le prix est affiché sous chaque produit.',
       },
       {
         title: 'Faites votre liste',
