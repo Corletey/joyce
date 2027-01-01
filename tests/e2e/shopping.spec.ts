@@ -167,7 +167,7 @@ test('more guests bring more crates, and the calculator starts from that number'
   const guests = String(PARTY.teaser.max);
   await teaser.getByRole('slider').fill(guests);
   expect(await crates.count()).toBeGreaterThan(before);
-  await teaser.getByRole('link').click();
+  await teaser.getByRole('link', { name: 'Work it out properly' }).click();
   await expect(page.getByLabel('Guests', { exact: true })).toHaveValue(guests);
 });
 

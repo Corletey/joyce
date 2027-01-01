@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { enter, openFully } from './helpers.ts';
+import { enter, invitation, linkTo, openFully } from './helpers.ts';
 
 /**
  * What a page costs to download. Many visitors pay for every megabyte, and a heavy page is a slow one.
@@ -50,6 +50,15 @@ for (const [path, limit] of Object.entries(PICTURES)) {
     expect(list.filter(({ name }) => name.includes('latin-ext'))).toEqual([]);
   });
 }
+
+/** Everything that a guest downloads to read an invitation, in kilobytes. */
+const INVITATION = 160;
+
+test('an invitation costs a guest very little data', async ({ page }) => {
+  await page.goto(linkTo(), { waitUntil: 'networkidle' });
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(invitation.names);
+  expect(weigh(await files(page), /./)).toBeLessThan(INVITATION);
+});
 
 test('every screen gets product pictures of the right size', async ({ page }) => {
   await enter(page);

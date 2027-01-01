@@ -1,6 +1,8 @@
 import { expect, type Page } from '@playwright/test';
-import { STORAGE } from '../../src/constants/index.ts';
+import { site, STORAGE } from '../../src/constants/index.ts';
 import type { BasketLine } from '../../src/lib/basket.ts';
+import { daysAfter, shopClock } from '../../src/lib/hours.ts';
+import { writeInvitation, type Invitation } from '../../src/lib/invitation.ts';
 
 /**
  * Answers the age question and skips the picture at the start of a visit, so a test can start at the
@@ -60,8 +62,8 @@ export const saveList = (page: Page, lines: BasketLine[]) =>
     JSON.stringify(lines),
   ] as const);
 
-/** Catches the finished message instead of opening WhatsApp. */
-export async function catchOrder(page: Page) {
+/** Catches the finished message instead of opening WhatsApp, and the number it goes to. */
+export async function catchMessage(page: Page) {
   await page.evaluate(() => {
     const open = (url?: string | URL) => {
       document.body.dataset.opened = String(url);
@@ -73,6 +75,30 @@ export async function catchOrder(page: Page) {
     await expect(page.locator('body')).toHaveAttribute('data-opened', /./);
     const url = new URL((await page.locator('body').getAttribute('data-opened'))!);
     expect(url.hostname).toBe('wa.me');
-    return url.searchParams.get('text')!;
+    return { number: url.pathname.slice(1), text: url.searchParams.get('text')! };
   };
 }
+
+export async function catchOrder(page: Page) {
+  const message = await catchMessage(page);
+  return async () => (await message()).text;
+}
+
+/** A day that is this far away, on the clock of the shop. */
+export const dayFromNow = (days: number) =>
+  daysAfter(shopClock(new Date(), site.timeZone).date, days);
+
+export const invitation: Invitation = {
+  kind: 'wedding',
+  names: 'FIXTURE One and Two',
+  date: dayFromNow(30),
+  place: 'FIXTURE Hall, Kumasi',
+  programme: [
+    { time: '10:00', what: 'FIXTURE Ceremony' },
+    { time: '12:30', what: 'FIXTURE Food' },
+  ],
+  phone: '+233244000111',
+};
+/** The link to an invitation, without the address of the site. */
+export const linkTo = (changes: Partial<Invitation> = {}, folder = '') =>
+  `${folder}/invited/#${writeInvitation({ ...invitation, ...changes })}`;

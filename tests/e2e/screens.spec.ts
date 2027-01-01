@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { enter, line, saveList } from './helpers.ts';
+import { EVENT_KINDS, readInvitation } from '../../src/lib/invitation.ts';
+import { enter, line, linkTo, saveList } from './helpers.ts';
 import { ringContrast, wordContrast } from './pictures.ts';
 
 async function expectAccessible(page: Page, where: string) {
@@ -39,6 +40,10 @@ for (const path of [
   '/how-to-order/',
   '/find-my-drink/',
   '/how-many-bottles/',
+  '/invitation/',
+  '/labels/',
+  '/invited/',
+  ...EVENT_KINDS.map((kind) => linkTo({ kind })),
   '/privacy/',
   '/offline/',
   '/error/',
@@ -49,8 +54,14 @@ for (const path of [
   '/fr/products/pink-balloon-kaftan/',
   '/fr/find-my-drink/',
   '/fr/how-many-bottles/',
+  '/fr/invitation/',
+  '/fr/labels/',
+  linkTo({ kind: 'birthday' }, '/fr'),
 ]) {
-  test(`${path} is accessible and fits the screen`, async ({ page }) => {
+  // What stands after the # sign changes with the day on which the tests run.
+  const [folder, code] = path.split('#');
+  const name = code ? `${folder} with an invitation (${readInvitation(code)?.kind})` : path;
+  test(`${name} is accessible and fits the screen`, async ({ page }) => {
     await enter(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(path);
@@ -63,9 +74,7 @@ for (const [language, folder] of [
   ['English', ''],
   ['French', '/fr'],
 ] as const) {
-  test(`the age question, an unfinished order and the suggestions are accessible in ${language}`, async ({
-    page,
-  }) => {
+  test(`what appears on a page after a press is accessible in ${language}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`${folder}/shop/`);
     await expect(page.locator('#age-gate')).toBeVisible();
@@ -84,6 +93,11 @@ for (const [language, folder] of [
     await page.locator('[data-finder] [type=submit]').click();
     await expect(page.locator('[data-finder-result]')).toBeVisible();
     await expectAccessible(page, 'suggestions');
+
+    await page.goto(`${folder}/invitation/`);
+    await page.locator('[data-host] [value=send]').click();
+    await expect(page.locator('.mistake:visible')).toHaveCount(3);
+    await expectAccessible(page, 'invitation with mistakes');
   });
 }
 
@@ -110,7 +124,17 @@ test('the keyboard position is always easy to see', async ({ page }) => {
   const reachable = 'main a, main button, main select, aside a, header a, footer a';
   await enter(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const path of ['/', '/shop/', '/visit/', '/find-my-drink/', '/how-many-bottles/', '/fr/']) {
+  for (const path of [
+    '/',
+    '/shop/',
+    '/visit/',
+    '/find-my-drink/',
+    '/how-many-bottles/',
+    '/invitation/',
+    '/labels/',
+    linkTo(),
+    '/fr/',
+  ]) {
     await page.goto(path);
     // The ring only shows for keyboard users, so start with a key.
     await page.keyboard.press('Tab');
@@ -137,7 +161,8 @@ test('the keyboard position is always easy to see', async ({ page }) => {
         const [, , , alpha = 1] = colour(backgroundColor);
         return alpha > 0.5 ? backgroundColor : behind(item.parentElement);
       };
-      const header = document.querySelector('header')!;
+      // The page for guests has no header.
+      const header = document.querySelector('header');
       const onPicture: number[] = [];
       const items = [...document.querySelectorAll<HTMLElement>(selector)];
       const problems = items.flatMap((item, index) => {
@@ -152,6 +177,7 @@ test('the keyboard position is always easy to see', async ({ page }) => {
         const contrast = ground === 'picture' ? 21 : (pair[1]! + 0.05) / (pair[0]! + 0.05);
         const name = `${item.tagName} "${item.textContent!.trim().slice(0, 30)}"`;
         const covered =
+          header !== null &&
           !header.contains(item) &&
           getComputedStyle(header).position === 'sticky' &&
           item.getBoundingClientRect().bottom > header.getBoundingClientRect().top &&
@@ -228,7 +254,7 @@ test.describe('screen sizes', () => {
     [1024, 768],
   ] as const) {
     test(`every kind of page fits ${width} by ${height}`, async ({ page }) => {
-      // It opens thirty-one pages. On a busy computer that takes longer than one test may last.
+      // It opens many pages. On a busy computer that takes longer than one test may last.
       test.slow();
       await enter(page);
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -242,6 +268,9 @@ test.describe('screen sizes', () => {
         '/products/pink-balloon-kaftan/',
         '/find-my-drink/',
         '/how-many-bottles/',
+        '/invitation/',
+        '/labels/',
+        linkTo({ names: 'FIXTURE Serwaa Boatemaa Prempeh, aged 84' }),
         '/visit/',
         '/about/',
         '/how-to-order/',
@@ -273,8 +302,10 @@ test.describe('screen sizes', () => {
               );
             })
             .map((name) => name.textContent.trim());
-          const menu = document.querySelector('header nav ul')!;
-          return { small, cut, menuHidden: Math.max(0, menu.scrollWidth - menu.clientWidth) };
+          // The page for guests has no menu.
+          const menu = document.querySelector('header nav ul');
+          const menuHidden = menu ? Math.max(0, menu.scrollWidth - menu.clientWidth) : 0;
+          return { small, cut, menuHidden };
         });
         expect({ wide, ...problems }, path).toEqual({
           wide: 0,
