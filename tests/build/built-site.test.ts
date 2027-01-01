@@ -27,7 +27,7 @@ const isHidden = (page: { html: string }) => page.html.includes('name="robots" c
  * Megabytes for all films that everybody gets. The ones that run backwards come later and only to
  * visitors who stay. People who save data download none.
  */
-const FILM_BUDGET = { tall: 4, wide: 8 };
+const FILM_BUDGET = { tall: 3, wide: 5 };
 
 describe('pictures', () => {
   const sources: Record<string, { source: string; rights: string }> =

@@ -25,6 +25,20 @@ const files = (page: Page) =>
 const weigh = (list: { name: string; size: number }[], kind: RegExp) =>
   list.filter(({ name }) => kind.test(name)).reduce((sum, { size }) => sum + size, 0);
 
+/**
+ * What somebody downloads who comes for the first time, until the question about age can be answered:
+ * the shut shop, the open shop behind it, and the film of the shutter that rolls up.
+ */
+const FIRST_VISIT = { mobile: 850, desktop: 1000 };
+
+test('the first visit stays light', async ({ page, isMobile }) => {
+  await page.goto('/');
+  // The film is the last to come. It gets this address when all of it is there.
+  await expect(page.locator('#age-gate video')).toHaveAttribute('src', /^blob:/);
+  const weight = weigh(await files(page), /\.(mp4|webp|avif|png|jpg|svg)$/);
+  expect(weight).toBeLessThan(isMobile ? FIRST_VISIT.mobile : FIRST_VISIT.desktop);
+});
+
 for (const [path, limit] of Object.entries(PICTURES)) {
   test(`${path} stays light`, async ({ page }) => {
     await enter(page);
