@@ -194,7 +194,8 @@ export const fr: Text = {
     },
     pick: 'Aidez-moi à en choisir une',
     hosting: 'Combien de personnes viennent ?',
-    hostingLead: 'Déplacez le curseur et regardez les casiers monter.',
+    hostingLead:
+      'Déplacez le curseur et regardez les casiers monter. Choisissez les bouteilles à la page suivante, et votre liste se remplit toute seule.',
     hostingGuests: 'Invités',
     hostingButton: 'Faire le calcul complet',
     wall: 'Ce que nous vendons',
@@ -265,10 +266,25 @@ export const fr: Text = {
     drinkers: "Invités qui boivent de l'alcool :",
     each: "Verres d'alcool pour chacun d'eux",
     spirits: 'Servir aussi des spiritueux',
-    wineLine: 'bouteilles de vin',
-    spiritsLine: 'bouteilles de spiritueux',
-    softLine: 'malts et sodas',
-    waterLine: "bouteilles d'eau",
+    // French writes none and one without an s.
+    lines: {
+      wine: (count) => `${count < 2 ? 'bouteille' : 'bouteilles'} de vin`,
+      spirits: (count) => `${count < 2 ? 'bouteille' : 'bouteilles'} de spiritueux`,
+      soft: (count) => (count < 2 ? 'malt ou soda' : 'malts et sodas'),
+      water: (count) => `${count < 2 ? 'bouteille' : 'bouteilles'} d'eau`,
+    },
+    choose: 'Choisissez les bouteilles, et votre liste se remplit toute seule',
+    kinds: {
+      wine: 'Vin',
+      spirits: 'Spiritueux',
+      soft: 'Malts et sodas',
+      water: 'Eau',
+    },
+    leaveOut: 'Ne pas en prendre',
+    together: 'En tout',
+    fill: 'Tout mettre sur ma liste',
+    tooMany: (most) =>
+      `Une liste contient au plus ${most} articles de chaque sorte. Pour une fête aussi grande, appelez-nous et nous préparons la commande avec vous :`,
     how: 'Comment nous calculons',
     howText: (glasses, measures) =>
       `Une bouteille de vin de 750 ml donne ${glasses} verres, et une bouteille de spiritueux de 750 ml donne ${measures} doses de 30 ml. Si vous servez les deux, nous comptons 3 verres d'alcool sur 10 en spiritueux. Chacun reçoit une bouteille d'eau et un soda, et ceux qui ne boivent pas d'alcool reçoivent un deuxième soda.`,
