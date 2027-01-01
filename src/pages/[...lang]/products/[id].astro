@@ -183,8 +183,11 @@ const notes = [
     padding-bottom: var(--space-2xl);
   }
 
+  /* Wide, low goods such as folded cloth get a lower shelf, or an empty wall would stand above them.
+     A shape of 2 is twice as wide as it is high. */
   .shelf {
-    --room: var(--shelf-product);
+    --across: 50vw;
+    --room: min(var(--shelf-product), calc(var(--across) / var(--shape, 1) + var(--space-2xl)));
     height: calc(var(--room) + var(--ledge) + var(--board));
   }
 
@@ -288,10 +291,8 @@ const notes = [
   }
 
   @media (max-width: 50rem) {
-    /* Wide, low goods such as folded cloth get a lower shelf, or an empty wall would stand above them.
-       A shape of 2 is twice as wide as it is high. */
     .shelf {
-      --room: min(var(--shelf-product), calc(100vw / var(--shape, 1) + var(--space-2xl)));
+      --across: 100vw;
     }
 
     article {
