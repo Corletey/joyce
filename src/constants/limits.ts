@@ -1,5 +1,5 @@
-/** Fixed numbers used by the shop rules. */
-export const MAX_QUANTITY = 99;
+/** The most of one thing on a list. Enough for a large party, and it stops damaged numbers. */
+export const MAX_QUANTITY = 999;
 export const ORDER_LIMITS = { name: 60, where: 120, note: 200 } as const;
 
 /**
@@ -96,6 +96,13 @@ export const PARTY = {
   defaults: { guests: 50, drinkersPercent: 50, drinksEach: 2 },
   /** Numbers of guests in the ready-made table. */
   examples: [20, 50, 100, 200],
+  /** The product that stands first in each place on the shelf. If it is sold out, the cheapest does. */
+  suggest: {
+    wine: 'casal-garcia-fruitzy',
+    spirits: 'legend-premium-whisky',
+    soft: 'malta-guinness',
+    water: 'bel-aqua-mineral-water',
+  },
   /** The slider on the home page, and how many bottles each crate drawn there stands for. */
   teaser: { min: 10, max: 200, step: 5 },
   crate: { wine: 12, soft: 24, water: 24 },

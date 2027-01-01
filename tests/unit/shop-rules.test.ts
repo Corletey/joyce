@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   addToBasket,
   basketTotal,
+  fillBasket,
   parseBasket,
   resolveBasket,
   setQuantity,
@@ -30,7 +31,15 @@ import { matchesSearch } from '../../src/lib/search.ts';
 import { siteAddress } from '../../src/lib/site-address.ts';
 import { productData } from '../../src/lib/structured-data.ts';
 import { findDrinks, type Candidate } from '../../src/lib/drink-finder.ts';
-import { crateCount, planParty } from '../../src/lib/party.ts';
+import {
+  costOf,
+  crateCount,
+  inWords,
+  linesFor,
+  PARTY_KINDS,
+  partyChoices,
+  planParty,
+} from '../../src/lib/party.ts';
 import { findGaps, onlyInOne, plainFrenchSpaces } from '../../src/lib/translations.ts';
 import { orderMessage, smsUrl, whatsappUrl } from '../../src/lib/whatsapp.ts';
 
@@ -52,6 +61,38 @@ const catalogue = [
     ],
   },
 ];
+
+const products = readdirSync('src/content/products').map((file) => ({
+  ...(JSON.parse(readFileSync(join('src/content/products', file), 'utf8')) as {
+    category: string;
+    options: { id: string; price: number | null; pack?: { of: string; count: number } }[];
+  }),
+  id: file.replace('.json', ''),
+}));
+
+it('packs hold as many as their name says', () => {
+  const packs = products.flatMap(({ id, options }) =>
+    options.flatMap((option) => {
+      const [, count] = /^(?:pack|box|bag)-of-(\d+)/.exec(option.id) ?? [];
+      return count
+        ? [{ name: `${id}, ${option.id}`, count: Number(count), pack: option.pack }]
+        : [];
+    }),
+  );
+  expect(packs.length).toBeGreaterThan(0);
+  expect(packs.filter(({ count, pack }) => pack?.count !== count)).toEqual([]);
+});
+
+// It happens when only the price of one is changed.
+it('packs never cost more than the same goods one by one', () => {
+  const tooDear = products.flatMap(({ id, options }) =>
+    options.flatMap(({ id: size, price, pack }) => {
+      const single = options.find((option) => option.id === pack?.of)?.price;
+      return pack && single && price && price > pack.count * single ? [`${id}, ${size}`] : [];
+    }),
+  );
+  expect(tooDear).toEqual([]);
+});
 
 describe('phone', () => {
   it('accepts nine digits after +233 and nothing else', () => {
@@ -90,10 +131,39 @@ describe('basket', () => {
     expect(lines[0]?.quantity).toBe(MAX_QUANTITY);
     expect(setQuantity(lines, 'gin', 'bottle', 0)).toEqual([]);
   });
+  describe('when the party calculator fills it', () => {
+    const malt = { productId: 'malt', optionId: 'pack', quantity: 12 };
+    const cola = { productId: 'cola', optionId: 'can', quantity: 150 };
+
+    it('takes the new answer in the place of the old one, also in a later visit', () => {
+      const once = fillBasket([], [malt]);
+      expect(once).toEqual([{ ...malt, planned: 12 }]);
+      const later = parseBasket(JSON.stringify(once));
+      expect(fillBasket(later, [malt])).toEqual(once);
+      expect(fillBasket(later, [cola])).toEqual([{ ...cola, planned: 150 }]);
+    });
+    it('keeps what customers put there on their own', () => {
+      const gin = { productId: 'gin', optionId: 'bottle', quantity: 1 };
+      const own = [gin, { ...malt, quantity: 30 }];
+      const filled = fillBasket(own, [malt]);
+      expect(filled).toEqual([gin, { ...malt, quantity: 42, planned: 12 }]);
+      expect(fillBasket(filled, [cola])).toEqual([...own, { ...cola, planned: 150 }]);
+    });
+    it('follows what customers change by hand afterwards', () => {
+      const filled = fillBasket([], [malt]);
+      const more = setQuantity(filled, 'malt', 'pack', 15);
+      expect(fillBasket(more, [malt])[0]?.quantity).toBe(15);
+      expect(fillBasket(more, [cola])[0]).toEqual({ ...malt, quantity: 3 });
+      const fewer = setQuantity(filled, 'malt', 'pack', 5);
+      expect(fillBasket(fewer, [malt])).toEqual(filled);
+    });
+  });
   it('drops damaged saved data', () => {
     expect(parseBasket('not json')).toEqual([]);
     expect(parseBasket('{"a":1}')).toEqual([]);
     expect(parseBasket('[null,{"productId":"gin","optionId":"bottle","quantity":-1}]')).toEqual([]);
+    const planned = '[{"productId":"gin","optionId":"bottle","quantity":2,"planned":"2"}]';
+    expect(parseBasket(planned)).toEqual([]);
   });
   it('drops products no longer sold and totals only known prices', () => {
     const lines = resolveBasket(
@@ -411,6 +481,54 @@ describe('party calculator', () => {
   });
   it('gives everybody water and something soft', () => {
     expect(planParty(party)).toMatchObject({ soft: 150, water: 100 });
+  });
+  it('counts one bottle and several in words that fit', () => {
+    expect([1, 2].map(en.party.lines.spirits)).toEqual(['bottle of spirits', 'bottles of spirits']);
+    expect([0, 1, 2].map(fr.party.lines.wine)).toEqual([
+      'bouteille de vin',
+      'bouteille de vin',
+      'bouteilles de vin',
+    ]);
+  });
+
+  const sizes = (packPrice: number) => [
+    { id: 'bottle', label: 'Bottle', price: 7, forParty: true },
+    {
+      id: 'pack',
+      label: 'Pack',
+      price: packPrice,
+      forParty: true,
+      pack: { of: 'bottle', count: 12 },
+    },
+    { id: 'litre', label: '1 litre', price: 35, forParty: false },
+    { id: 'can', label: 'Can', price: null, forParty: true },
+  ];
+  const buy = (bottles: number, packPrice = 84) => {
+    const [choice] = partyChoices('cola', sizes(packPrice));
+    const lines = linesFor(bottles, choice!);
+    return [inWords(lines).replaceAll('\u00a0', ' '), costOf(lines)];
+  };
+  it('offers the sizes for a party that have a price, each with its pack', () => {
+    const choices = partyChoices('cola', sizes(84));
+    expect(choices.map(({ optionId, pack }) => [optionId, pack?.optionId])).toEqual([
+      ['bottle', 'pack'],
+    ]);
+  });
+  it('buys full packs, and single bottles for the rest', () => {
+    expect(buy(150)).toEqual(['12 × Pack + 6 × Bottle', 1050]);
+    expect(buy(24)).toEqual(['2 × Pack', 168]);
+    expect(buy(5)).toEqual(['5 × Bottle', 35]);
+    expect(buy(0)).toEqual(['', 0]);
+  });
+  it('buys one more pack when that costs no more than the single bottles', () => {
+    expect(buy(23, 60)).toEqual(['2 × Pack', 120]);
+    expect(buy(20, 60)).toEqual(['1 × Pack + 8 × Bottle', 116]);
+  });
+  it('starts with bottles that the shop sells', () => {
+    for (const { id, categories } of PARTY_KINDS) {
+      const { category } = products.find((product) => product.id === PARTY.suggest[id])!;
+      expect(categories).toContain(category);
+    }
   });
   it('draws a crate for every full or started crate of bottles', () => {
     const { wine } = PARTY.crate;

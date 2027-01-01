@@ -9,6 +9,8 @@ export interface BasketLine {
   productId: string;
   optionId: string;
   quantity: number;
+  /** How many of them the party calculator put there. The others are the customer's own choice. */
+  planned?: number;
 }
 
 export interface CatalogueItem {
@@ -44,7 +46,24 @@ export function setQuantity(
   const wanted = { productId, optionId, quantity: Math.min(MAX_QUANTITY, Math.floor(quantity)) };
   if (wanted.quantity <= 0) return lines.filter((line) => !isSame(line, wanted));
   if (!lines.some((line) => isSame(line, wanted))) return [...lines, wanted];
-  return lines.map((line) => (isSame(line, wanted) ? wanted : line));
+  return lines.map((line) => (isSame(line, wanted) ? { ...line, ...wanted } : line));
+}
+
+/**
+ * Puts what a party needs on the list. It takes the place of the last party, so that asking twice does
+ * not double anything, and what customers chose on their own stays.
+ */
+export function fillBasket(lines: readonly BasketLine[], party: readonly BasketLine[]) {
+  const own = lines
+    .map(({ planned = 0, ...line }) => ({ ...line, quantity: line.quantity - planned }))
+    .filter(({ quantity }) => quantity > 0);
+  return [
+    ...own.filter((line) => !party.some((wanted) => isSame(wanted, line))),
+    ...party.map(({ productId, optionId, quantity: planned }): BasketLine => {
+      const extra = own.find((line) => isSame(line, { productId, optionId }))?.quantity ?? 0;
+      return { productId, optionId, quantity: Math.min(MAX_QUANTITY, planned + extra), planned };
+    }),
+  ];
 }
 
 export function addToBasket(lines: readonly BasketLine[], productId: string, optionId: string) {
@@ -63,7 +82,8 @@ export function parseBasket(saved: string | null): BasketLine[] {
         typeof line.optionId === 'string' &&
         Number.isInteger(line.quantity) &&
         line.quantity > 0 &&
-        line.quantity <= MAX_QUANTITY,
+        line.quantity <= MAX_QUANTITY &&
+        (line.planned === undefined || (Number.isInteger(line.planned) && line.planned > 0)),
     );
   } catch {
     return [];
