@@ -71,6 +71,31 @@ describe('pictures', () => {
   });
 });
 
+describe('robots.txt', () => {
+  const groups = readFileSync(join(dist, 'robots.txt'), 'utf8')
+    .toLowerCase()
+    .split('\n\n')
+    .map((group) => ({
+      names: all(group, /^user-agent: (.+)$/gm),
+      closed: /^disallow: \/$/m.test(group),
+    }));
+  const isKeptOut = (name: string) =>
+    groups.some(({ names, closed }) => closed && names.includes(name.toLowerCase()));
+
+  it('lets nobody train AI on the site', () => {
+    for (const name of ['__usage_ai-training', 'Google-Extended', 'GPTBot', 'ClaudeBot', 'CCBot']) {
+      expect(isKeptOut(name), name).toBe(true);
+    }
+  });
+
+  it('lets in the robots that bring customers', () => {
+    // Search engines, the link previews of WhatsApp and Facebook, and assistants that look up shops.
+    for (const name of ['*', 'Googlebot', 'bingbot', 'facebookexternalhit', 'OAI-SearchBot']) {
+      expect(isKeptOut(name), name).toBe(false);
+    }
+  });
+});
+
 describe('built pages', () => {
   it('found the whole site', () => expect(pages.length).toBeGreaterThan(120));
 

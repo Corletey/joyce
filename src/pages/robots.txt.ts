@@ -1,5 +1,11 @@
 import type { APIRoute } from 'astro';
-import { UNWANTED_CRAWLERS } from '@/constants';
+import { AI_TRAINING, UNWANTED_CRAWLERS } from '@/constants';
+
+const keepOut = (names: readonly string[]) => [
+  ...names.map((name) => `User-agent: ${name}`),
+  'Disallow: /',
+  '',
+];
 
 export const GET: APIRoute = ({ site }) =>
   new Response(
@@ -7,9 +13,8 @@ export const GET: APIRoute = ({ site }) =>
       'User-agent: *',
       'Allow: /',
       '',
-      ...UNWANTED_CRAWLERS.map((name) => `User-agent: ${name}`),
-      'Disallow: /',
-      '',
+      ...keepOut([AI_TRAINING]),
+      ...keepOut(UNWANTED_CRAWLERS),
       `Sitemap: ${new URL('/sitemap-index.xml', site).href}`,
       '',
     ].join('\n'),
