@@ -4,6 +4,10 @@ import type { Text } from './en.ts';
 const clock = (hour: number) => `${hour} h`;
 const openingHours = `du lundi au samedi, de ${clock(site.hours.opens)} à ${clock(site.hours.closes)}`;
 
+/** La boutique telle que les gens du quartier la connaissent. */
+const neighbour = "à côté d'Africamy";
+const landmark = `${neighbour} et tout près de l'University Hotel`;
+
 /** Tous les mots affichés, en français. */
 export const fr: Text = {
   locale: 'fr',
@@ -12,7 +16,8 @@ export const fr: Text = {
   descriptor: 'Vins et spiritueux',
   tagline: 'De bonnes bouteilles, tout près de chez vous.',
   description: `Joyce's Choice, vins et spiritueux à Sissanso, Bomso, Kumasi. Voyez les prix, faites votre liste et envoyez-la-nous. Ouvert ${openingHours}.`,
-  landmark: "Juste au sud d'Accra Road (N6), près de J.K. Acheampong Avenue",
+  landmark,
+  streets: "Juste au sud d'Accra Road (N6), près de J.K. Acheampong Avenue",
   hours: {
     label: openingHours.replace('du', 'Du'),
     closedDay: 'Fermé le dimanche.',
@@ -275,9 +280,9 @@ export const fr: Text = {
   },
   visit: {
     title: 'Nous trouver à Bomso, Kumasi : itinéraire et horaires',
-    description: `Joyce's Choice se trouve à Sissanso (Susuanso), Bomso, Kumasi, juste au sud d'Accra Road. Ouvert ${openingHours}.`,
+    description: `Joyce's Choice se trouve à Sissanso (Susuanso), Bomso, Kumasi, près de l'University Hotel et d'Accra Road. Ouvert ${openingHours}.`,
     heading: 'Venir à la boutique',
-    lead: 'Nous sommes à Sissanso, que certaines cartes écrivent Susuanso, dans le quartier de Bomso à Kumasi.',
+    lead: `Nous sommes à Sissanso, que certaines cartes écrivent Susuanso, dans le quartier de Bomso à Kumasi. Demandez l'University Hotel à votre chauffeur : la boutique est tout près, ${neighbour}.`,
     where: 'Où',
     open: 'Horaires',
     call: 'Téléphone',
@@ -285,7 +290,9 @@ export const fr: Text = {
     plusCode: 'Plus code',
     plusCodeHint: '(à saisir dans Google Maps)',
     directions: "Voir l'itinéraire",
-    map: "Plan dessiné : la boutique est à une rue au sud d'Accra Road, entre J.K. Acheampong Avenue et Owusu Diaka Avenue.",
+    map: "Plan dessiné : la boutique est à une rue au sud d'Accra Road, tout près de l'University Hotel, entre J.K. Acheampong Avenue et Owusu Diaka Avenue.",
+    neighbour,
+    mapData: "Données cartographiques d'OpenStreetMap",
     good: 'Bon à savoir',
     questions: [
       {
@@ -355,7 +362,7 @@ export const fr: Text = {
       {
         title: 'Comment recevoir',
         points: [
-          'Venez chercher votre commande.',
+          `Venez chercher votre commande. Nous sommes ${landmark}.`,
           'Envoyez votre propre livreur. Réservez-le et payez-le après notre confirmation.',
           "Demandez-nous de trouver un livreur. Vous payez d'abord votre commande à la boutique, puis le livreur à l'arrivée. Nous n'avons pas nos propres livreurs, nous ne pouvons donc pas toujours en promettre un.",
         ],
