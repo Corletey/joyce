@@ -11,7 +11,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,6 +19,12 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Making every size of every picture takes minutes. Finished ones are kept for the next run.
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: pictures-${{ hashFiles('src/assets/**') }}
+          restore-keys: pictures-
       - run: npm run format:check
       - run: npm run lint
       - run: npm run check:translations
