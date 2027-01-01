@@ -1,32 +1,40 @@
 ---
 /**
- * A shelf with one bottle for each line of the party plan. Visitors can change every bottle, and the
- * button puts as many of each as the party needs on their list. src/scripts/party.ts keeps the numbers
- * in step with the questions above it.
+ * A shelf with one thing in every place, for somebody who plans an event. Visitors can change what
+ * stands there, and the button puts as many of everything as the event needs on their list.
+ * src/scripts/plan-shelf.ts keeps the numbers in step with the questions above it.
  */
 import MissingBottle from './MissingBottle.astro';
 import PriceSticker from './PriceSticker.astro';
 import ProductPicture from './ProductPicture.astro';
-import { MAX_QUANTITY, PARTY, site } from '@/constants';
+import { MAX_QUANTITY, site } from '@/constants';
 import { useLanguage } from '@/i18n';
-import { getProducts } from '@/lib/catalogue';
-import { costOf, inWords, linesFor, PARTY_KINDS, partyChoices, type PartyKind } from '@/lib/party';
+import type { Product } from '@/lib/catalogue';
+import { costOf, inWords, linesFor, partyChoices } from '@/lib/party';
 import { formatPhone } from '@/lib/phone';
 import { formatPrice } from '@/lib/price';
 
 interface Props {
-  /** How many bottles each place needs before the visitor changes anything. */
-  plan: Record<PartyKind, number>;
+  title: string;
+  places: {
+    id: string;
+    label: string;
+    /** What visitors can choose from. */
+    products: Product[];
+    /** How many are needed before the visitor changes anything. */
+    count: number;
+    /** What stands there first: the id of a product, or null for nothing. */
+    first: string | null;
+    hidden?: boolean;
+  }[];
 }
-const { plan } = Astro.props;
-const { lang, t } = useLanguage(Astro.url);
+const { title } = Astro.props;
+const { t } = useLanguage(Astro.url);
 const text = t.party;
 const cedis = (amount: number) => formatPrice(amount, t.formatLocale);
 
-const inStock = (await getProducts(lang)).filter(({ data }) => data.inStock);
-const places = PARTY_KINDS.map(({ id, categories }) => {
-  const choices = inStock
-    .filter(({ data }) => categories.some((category) => category === data.category.id))
+const places = Astro.props.places.map(({ products: goods, count, first: suggested, ...place }) => {
+  const choices = goods
     .flatMap((product) => {
       const sizes = partyChoices(product.id, product.data.options);
       // The size or the flavour is only worth a word where there are several.
@@ -37,20 +45,24 @@ const places = PARTY_KINDS.map(({ id, categories }) => {
       });
     })
     .sort((a, b) => a.choice.price - b.choice.price);
-  const first = choices.find(({ product }) => product.id === PARTY.suggest[id]) ?? choices[0];
-  const lines = first ? linesFor(plan[id], first.choice) : [];
+  // If the suggestion is sold out, the cheapest takes its place.
+  const first =
+    suggested === null
+      ? undefined
+      : (choices.find(({ product }) => product.id === suggested) ?? choices[0]);
+  const lines = first ? linesFor(count, first.choice) : [];
   // Sizes and flavours of one product share its picture.
   const products = new Set(choices.map(({ product }) => product));
-  return { id, choices, first, lines, products: [...products] };
+  return { ...place, choices, first, lines, products: [...products] };
 });
 const total = costOf(places.flatMap(({ lines }) => lines));
 ---
 
-<section aria-labelledby="party-shelf">
-  <h2 id="party-shelf">{text.choose}</h2>
+<section aria-labelledby="plan-shelf" data-plan-shelf>
+  <h2 id="plan-shelf">{title}</h2>
   <ul>
-    {places.map(({ id, choices, first, lines, products }) => (
-      <li data-kind={id} hidden={id === 'spirits'}>
+    {places.map(({ id, label, choices, first, lines, products, hidden }) => (
+      <li data-kind={id} hidden={hidden}>
         <div class="shelf">
           {/* An empty place: none needed, or none wanted. */}
           <span data-picture="" hidden={lines.length > 0}>
@@ -70,14 +82,16 @@ const total = costOf(places.flatMap(({ lines }) => lines));
         </div>
         <div class="words">
           <label>
-            {text.kinds[id]}
+            {label}
             <select>
               {choices.map(({ choice, name }) => (
                 <option value={JSON.stringify(choice)} selected={choice === first?.choice}>
                   {name}, {cedis(choice.price)}
                 </option>
               ))}
-              <option value="">{text.leaveOut}</option>
+              <option value="" selected={!first}>
+                {text.leaveOut}
+              </option>
             </select>
           </label>
           <p data-lines>{inWords(lines)}</p>

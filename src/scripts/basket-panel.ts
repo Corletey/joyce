@@ -11,6 +11,7 @@ import {
   setQuantity,
   type BasketLine,
   type CatalogueItem,
+  type PlannedGoods,
   type ResolvedLine,
 } from '../lib/basket';
 import { dayName, pickupDays, type PickupDay } from '../lib/pickup';
@@ -30,8 +31,9 @@ const status = find('[data-basket-status]');
 const change = find('[data-basket-change]');
 const gone = find('[data-basket-gone]');
 const order = find<HTMLFormElement>('[data-order]');
-const daySelect = find<HTMLSelectElement>('[name=date]');
-const hourSelect = find<HTMLSelectElement>('[name=hour]');
+// The list is on every page, and some of them have a form of their own that asks for a day.
+const daySelect = order.querySelector<HTMLSelectElement>('[name=date]')!;
+const hourSelect = order.querySelector<HTMLSelectElement>('[name=hour]')!;
 
 let lines: BasketLine[] = parseBasket(readStored(KEY));
 /** What the panel last showed, so the message always matches what the visitor saw. */
@@ -215,7 +217,7 @@ document.addEventListener('click', (event) => {
 });
 
 document.addEventListener(FILL_LIST, (event) => {
-  update(fillBasket(lines, (event as CustomEvent<BasketLine[]>).detail));
+  update(fillBasket(lines, (event as CustomEvent<PlannedGoods>).detail));
   openPanel();
 });
 

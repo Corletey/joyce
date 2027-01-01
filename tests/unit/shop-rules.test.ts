@@ -8,6 +8,7 @@ import {
   parseBasket,
   resolveBasket,
   setQuantity,
+  type BasketLine,
 } from '../../src/lib/basket.ts';
 import {
   FILM,
@@ -131,39 +132,82 @@ describe('basket', () => {
     expect(lines[0]?.quantity).toBe(MAX_QUANTITY);
     expect(setQuantity(lines, 'gin', 'bottle', 0)).toEqual([]);
   });
-  describe('when the party calculator fills it', () => {
+  describe('when a plan fills it', () => {
     const malt = { productId: 'malt', optionId: 'pack', quantity: 12 };
     const cola = { productId: 'cola', optionId: 'can', quantity: 150 };
+    const party = (...lines: BasketLine[]) => ({ plan: 'party', lines }) as const;
+    const souvenirs = (...lines: BasketLine[]) => ({ plan: 'souvenirs', lines }) as const;
 
     it('takes the new answer in the place of the old one, also in a later visit', () => {
-      const once = fillBasket([], [malt]);
-      expect(once).toEqual([{ ...malt, planned: 12 }]);
+      const once = fillBasket([], party(malt));
+      expect(once).toEqual([{ ...malt, planned: { party: 12 } }]);
       const later = parseBasket(JSON.stringify(once));
-      expect(fillBasket(later, [malt])).toEqual(once);
-      expect(fillBasket(later, [cola])).toEqual([{ ...cola, planned: 150 }]);
+      expect(fillBasket(later, party(malt))).toEqual(once);
+      expect(fillBasket(later, party(cola))).toEqual([{ ...cola, planned: { party: 150 } }]);
     });
     it('keeps what customers put there on their own', () => {
       const gin = { productId: 'gin', optionId: 'bottle', quantity: 1 };
       const own = [gin, { ...malt, quantity: 30 }];
-      const filled = fillBasket(own, [malt]);
-      expect(filled).toEqual([gin, { ...malt, quantity: 42, planned: 12 }]);
-      expect(fillBasket(filled, [cola])).toEqual([...own, { ...cola, planned: 150 }]);
+      const filled = fillBasket(own, party(malt));
+      expect(filled).toEqual([gin, { ...malt, quantity: 42, planned: { party: 12 } }]);
+      expect(fillBasket(filled, party(cola))).toEqual([
+        ...own,
+        { ...cola, planned: { party: 150 } },
+      ]);
     });
     it('follows what customers change by hand afterwards', () => {
-      const filled = fillBasket([], [malt]);
+      const filled = fillBasket([], party(malt));
       const more = setQuantity(filled, 'malt', 'pack', 15);
-      expect(fillBasket(more, [malt])[0]?.quantity).toBe(15);
-      expect(fillBasket(more, [cola])[0]).toEqual({ ...malt, quantity: 3 });
+      expect(fillBasket(more, party(malt))[0]?.quantity).toBe(15);
+      expect(fillBasket(more, party(cola))[0]).toEqual({ ...malt, quantity: 3 });
       const fewer = setQuantity(filled, 'malt', 'pack', 5);
-      expect(fillBasket(fewer, [malt])).toEqual(filled);
+      expect(fillBasket(fewer, party(malt))).toEqual(filled);
+    });
+    it('lets the drinks and the souvenirs of one event stand side by side', () => {
+      const water = { productId: 'water', optionId: 'bottle', quantity: 50 };
+      const gifts = { ...water, quantity: 25 };
+      const both = fillBasket(fillBasket([], party(malt, water)), souvenirs(gifts));
+      const planned = { party: 50, souvenirs: 25 };
+      expect(both).toEqual([
+        { ...malt, planned: { party: 12 } },
+        { ...water, quantity: 75, planned },
+      ]);
+      // Either plan can change its mind without touching the other, in this visit and in the next.
+      const later = parseBasket(JSON.stringify(both));
+      expect(fillBasket(later, souvenirs(gifts))).toEqual(both);
+      expect(fillBasket(later, souvenirs())).toEqual(fillBasket([], party(malt, water)));
+      expect(fillBasket(later, party())).toEqual(fillBasket([], souvenirs(gifts)));
+    });
+    it('never takes away what the other plan still needs', () => {
+      const water = { productId: 'water', optionId: 'bottle', quantity: 50 };
+      const gifts = { ...water, quantity: 25 };
+      const both = fillBasket(fillBasket([], party(water)), souvenirs(gifts));
+      // The customer has made the 75 smaller by hand, and the party needs all that is left.
+      for (const quantity of [20, 35]) {
+        const fewer = setQuantity(both, 'water', 'bottle', quantity);
+        expect(fillBasket(fewer, souvenirs())).toEqual([
+          { ...water, quantity, planned: { party: quantity } },
+        ]);
+      }
+      // Nobody can order more than the list holds, even if two plans ask for it.
+      const many = { ...water, quantity: MAX_QUANTITY };
+      const full = fillBasket(fillBasket([], party(many)), souvenirs(many));
+      expect(full[0]?.quantity).toBe(MAX_QUANTITY);
+      expect(fillBasket(full, souvenirs())).toEqual(fillBasket([], party(many)));
     });
   });
   it('drops damaged saved data', () => {
     expect(parseBasket('not json')).toEqual([]);
     expect(parseBasket('{"a":1}')).toEqual([]);
     expect(parseBasket('[null,{"productId":"gin","optionId":"bottle","quantity":-1}]')).toEqual([]);
-    const planned = '[{"productId":"gin","optionId":"bottle","quantity":2,"planned":"2"}]';
-    expect(parseBasket(planned)).toEqual([]);
+  });
+  it('keeps the goods when only the note about the plans is damaged', () => {
+    const gin = { productId: 'gin', optionId: 'bottle', quantity: 2 };
+    for (const planned of [{ party: '2' }, { party: 0 }, { other: 1 }, null, 2, 'party'])
+      expect(parseBasket(JSON.stringify([{ ...gin, planned }]))).toEqual([gin]);
+    const planned = { party: 1, souvenirs: -1, other: 1 };
+    const saved = JSON.stringify([{ ...gin, planned, price: 1 }]);
+    expect(parseBasket(saved)).toEqual([{ ...gin, planned: { party: 1 } }]);
   });
   it('drops products no longer sold and totals only known prices', () => {
     const lines = resolveBasket(
