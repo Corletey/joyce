@@ -29,7 +29,7 @@ const films = [film(name), film(`${name}-back`)];
       </div>
     ))}
     {films.map(({ wide, tall }) => (
-      <video data-wide={wide} data-tall={tall} muted playsinline preload="none"></video>
+      <video data-wide={wide} data-tall={tall} muted playsinline preload="auto"></video>
     ))}
   </div>
   <div class="panels">
