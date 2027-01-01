@@ -681,6 +681,10 @@ export const fr: Text = {
         text: "Si vous nous appelez, ou si vous nous envoyez votre liste ou une question par WhatsApp ou par SMS, nous voyons votre numéro et votre message. Une commande contient votre nom, l'heure, la façon de la recevoir, et l'adresse ou la remarque que vous avez écrite. Ce site n'en garde rien. WhatsApp et votre opérateur traitent les messages selon leurs propres conditions. Nous utilisons ce que vous envoyez pour vous répondre et préparer votre commande. Si vous nous demandez de trouver un livreur, nous lui donnons votre nom, votre numéro et votre adresse.",
       },
       {
+        heading: 'Invitations et étiquettes',
+        text: "Si vous créez une invitation ici, tout ce que vous écrivez est inscrit dans son lien, après le signe #. Les navigateurs ne nous envoient pas cette partie : nous ne la voyons donc jamais et ne pouvons pas la garder. Toute personne qui a le lien peut la lire, ainsi que votre numéro WhatsApp si vous l'avez donné. Ne l'envoyez donc qu'à vos invités. Leurs réponses vous parviennent sur WhatsApp, elles ne passent pas par nous. Votre navigateur peut garder le lien dans son historique. Les étiquettes sont dessinées sur votre propre téléphone ou ordinateur, et personne d'autre ne les voit.",
+      },
+      {
         heading: 'Vos droits',
         text: "La loi ghanéenne sur la protection des données (Data Protection Act, 2012, Act 843) vous permet de demander ce que nous détenons sur vous, et de le faire corriger ou supprimer. Contactez Joyce's Choice par téléphone, sur WhatsApp ou à la boutique.",
       },
