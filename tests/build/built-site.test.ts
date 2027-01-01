@@ -186,7 +186,11 @@ describe('built pages', () => {
 
   it.each(pages)('$path is complete', ({ path, html }) => {
     expect(all(html, /<h1[\s>]()/g)).toHaveLength(1);
-    expect(first(html, /rel="canonical" href="([^"]*)"/)).toMatch(/^https?:\/\//);
+    // Some browsers share this address in the place of the one on the screen. A guest would pass on a
+    // link without the invitation, so hidden pages have none.
+    const addresses = all(html, /(?:rel="canonical" href|property="og:url" content)="([^"]*)"/g);
+    expect(addresses).toHaveLength(isHidden({ html }) ? 0 : 2);
+    for (const address of addresses) expect(new URL(address).pathname).toBe(path);
     for (const image of all(html, /(<img\b[^>]*>)/g)) {
       // An empty description may be written as a bare "alt". Both mean "decoration only".
       expect(image).toMatch(/\salt(=|\s|>)/);

@@ -44,18 +44,26 @@ const toJson = (block: object) => JSON.stringify(block).replace(/</g, '\\u003c')
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{/*
+  A hidden page gives no address of its own. Some browsers share that one in the place of the one on the
+  screen, and an invitation would lose everything after its # sign.
+*/}
 {noindex ? (
   <meta name="robots" content="noindex" />
 ) : (
-  versions.map(({ lang, href }) => <link rel="alternate" hreflang={lang} href={href} />)
+  <>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    {versions.map(({ lang, href }) => (
+      <link rel="alternate" hreflang={lang} href={href} />
+    ))}
+  </>
 )}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:locale" content={t.locale.replace('-', '_')} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
 <meta property="og:image" content={address(image)} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content={THEME_COLOUR} />
