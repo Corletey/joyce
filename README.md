@@ -28,10 +28,15 @@ files, which makes installs and builds very slow and can break the tests.
 | `npm run build`                     | Builds the site into `dist/`                             |
 | `npm test`                          | Tests the shop rules and every built page (build first)  |
 | `npm run test:e2e`                  | Tests the site in a real browser (build first)           |
+| `npm run test:iphone`               | Tests searching and ordering as on an iPhone, see below  |
 | `npm run check`                     | Checks types                                             |
 | `npm run lint` and `npm run format` | Find code problems, tidy the layout                      |
 | `npm run check:translations`        | Fails if anything is missing in English or French        |
 | `npm run check:launch`              | Lists missing prices, missing photos and launch blockers |
+
+Every browser on an iPhone uses the engine of Safari. `npm run test:iphone` tests in that engine, and it needs
+`npx playwright install webkit` once. GitHub does not run it, so run it yourself before you publish a large
+change. Its version for Windows does not play our films. Look at those on a real iPhone.
 
 ## Common jobs
 
