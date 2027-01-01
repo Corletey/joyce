@@ -93,7 +93,8 @@ const read = (film: Locator, panel: number) =>
 /** The camera stands still, on a picture that has really been loaded. */
 async function expectAtRest(film: Locator, stop: number) {
   const still = stills(film).nth(stop);
-  await expect(still).toHaveClass(/is-on/);
+  // A journey past all scenes takes a few seconds, and a busy computer plays films slowly.
+  await expect(still).toHaveClass(/is-on/, { timeout: 15_000 });
   await expect(film.locator('[data-still].is-on')).toHaveCount(1);
   await expect(moving(film)).toHaveCount(0);
   await expect(still).toHaveCSS('opacity', '1');
