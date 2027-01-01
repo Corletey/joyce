@@ -71,7 +71,7 @@ describe('pictures', () => {
   });
 });
 
-describe('robots.txt', () => {
+describe('robots', () => {
   const groups = readFileSync(join(dist, 'robots.txt'), 'utf8')
     .toLowerCase()
     .split('\n\n')
@@ -93,6 +93,11 @@ describe('robots.txt', () => {
     for (const name of ['*', 'Googlebot', 'bingbot', 'facebookexternalhit', 'OAI-SearchBot']) {
       expect(isKeptOut(name), name).toBe(false);
     }
+  });
+
+  it('may show the shop in search results, at its free address too', () => {
+    // A rule for workers.dev would hide it. Cloudflare itself hides the test copies of branches.
+    expect(readFileSync(join(dist, '_headers'), 'utf8')).not.toMatch(/noindex/i);
   });
 });
 
