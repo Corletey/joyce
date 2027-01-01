@@ -27,7 +27,7 @@ import { daysAfter, openStatus } from '../../src/lib/hours.ts';
 import { formatPhone, isValidGhanaPhone } from '../../src/lib/phone.ts';
 import { dayName, pickupDays } from '../../src/lib/pickup.ts';
 import { pictureSizes } from '../../src/lib/pictures.ts';
-import { formatPrice, priceInSentence, priceLabel } from '../../src/lib/price.ts';
+import { formatPrice, priceInSentence, priceLabel, priceRange } from '../../src/lib/price.ts';
 import { matchesSearch } from '../../src/lib/search.ts';
 import { siteAddress } from '../../src/lib/site-address.ts';
 import { productData } from '../../src/lib/structured-data.ts';
@@ -126,6 +126,16 @@ describe('price', () => {
     expect(priceLabel([{ price: 125 }, { price: 22 }], en)).toBe('From GH₵22');
     expect(priceLabel([{ price: 35 }, { price: null }], en)).toBe('GH₵35');
     expect(priceLabel([{ price: null }], en)).toBe('Ask price');
+  });
+
+  it('has a cheapest and a dearest, which may be the same', () => {
+    const range = priceRange([{ price: 90 }, { price: null }, { price: 7.5 }, { price: 480 }]);
+    expect(range).toEqual({ cheapest: { price: 7.5 }, dearest: { price: 480 } });
+    expect(priceRange([{ price: 65 }])).toEqual({
+      cheapest: { price: 65 },
+      dearest: { price: 65 },
+    });
+    expect(priceRange([{ price: null }])).toBeUndefined();
   });
 
   it('has a small letter inside a sentence', () => {

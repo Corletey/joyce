@@ -1,0 +1,106 @@
+---
+/**
+ * The end of a shop section. It answers the question that people type into a search engine, such as "How
+ * much is a bottle of wine in Ghana?", with the prices of the day, and leads to posts that help to choose.
+ */
+import { SHOWN, site } from '@/constants';
+import { useLanguage } from '@/i18n';
+import { getPosts, postPath } from '@/lib/blog';
+import type { Category, Product } from '@/lib/catalogue';
+import { longDate } from '@/lib/dates';
+import { formatPrice, priceRange } from '@/lib/price';
+
+interface Props {
+  category: Category;
+  products: Product[];
+}
+const { category, products } = Astro.props;
+const { lang, t, link } = useLanguage(Astro.url);
+const sizes = products.flatMap(({ data: { name, options } }) =>
+  options.map((option) => ({
+    ...option,
+    goods: options.length > 1 ? `${name}, ${option.label}` : name,
+  })),
+);
+const say = (words: typeof t.shop.answer.singles, options: typeof sizes) => {
+  const range = priceRange(options);
+  if (!range) return [];
+  const [low, high] = [range.cheapest, range.dearest].map(({ price }) =>
+    formatPrice(price, t.formatLocale),
+  );
+  return [words(low!, range.cheapest.goods, high!, range.dearest.goods)];
+};
+const answer = [
+  ...say(
+    t.shop.answer.singles,
+    sizes.filter(({ pack }) => !pack),
+  ),
+  ...say(
+    t.shop.answer.packs,
+    sizes.filter(({ pack }) => pack),
+  ),
+  t.prices.checked(longDate(new Date(site.pricesChecked), t.formatLocale)),
+];
+const posts = (await getPosts(lang))
+  .filter((post) => post.data.products.some(({ id }) => products.some((sold) => sold.id === id)))
+  .slice(0, SHOWN.posts);
+---
+
+<div class="wrap section">
+  <section aria-labelledby="answer-title">
+    <h2 id="answer-title">{category.data.question}</h2>
+    <p>{answer.join(' ')}</p>
+    <p>
+      <a href={`${link('/prices/')}#${category.id}`}>{t.prices.see}</a>
+    </p>
+  </section>
+  {posts.length > 0 && (
+    <section aria-labelledby="posts-title">
+      <h2 id="posts-title">{t.shop.posts}</h2>
+      <ul>
+        {posts.map(({ slug, data }) => (
+          <li>
+            <a href={link(postPath(slug))}>{data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</div>
+
+<style>
+  div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-half)), 1fr));
+    gap: var(--space-xl) var(--column-gap);
+  }
+
+  h2 {
+    font-size: var(--text-subtitle);
+  }
+
+  p {
+    margin-top: var(--space-s);
+    font-size: var(--text-lead);
+  }
+
+  ul {
+    margin-top: var(--space-xs);
+  }
+
+  li {
+    border-bottom: var(--hairline) solid var(--line);
+  }
+
+  li a {
+    display: block;
+    padding-block: var(--space-xs);
+    font-size: var(--text-lead);
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    text-decoration: underline;
+  }
+</style>

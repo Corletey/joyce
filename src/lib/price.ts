@@ -21,6 +21,15 @@ export function lowestPrice(options: readonly Priced[]): number | null {
   return known.length > 0 ? Math.min(...known) : null;
 }
 
+/** The cheapest and the dearest, or nothing when no price is known. */
+export function priceRange<T extends Priced>(options: readonly T[]) {
+  const known = options.flatMap((option) =>
+    option.price === null ? [] : [{ ...option, price: option.price }],
+  );
+  const [cheapest, ...others] = known.sort((a, b) => a.price - b.price);
+  return cheapest && { cheapest, dearest: others.at(-1) ?? cheapest };
+}
+
 /** Text for a price sticker. "From" appears only when the known prices differ. */
 export function priceLabel(options: readonly Priced[], t: PriceWords): string {
   const lowest = lowestPrice(options);

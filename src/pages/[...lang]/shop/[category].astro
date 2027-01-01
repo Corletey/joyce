@@ -1,5 +1,6 @@
 ---
 import PageHead from '@/components/PageHead.astro';
+import SectionAnswer from '@/components/SectionAnswer.astro';
 import ShopBrowser from '@/components/ShopBrowser.astro';
 import { languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -18,7 +19,8 @@ export async function getStaticPaths() {
 interface Props {
   category: Category;
 }
-const { id, data } = Astro.props.category;
+const { category } = Astro.props;
+const { id, data } = category;
 const { lang, t, link } = useLanguage(Astro.url);
 const products = await getProducts(lang, id);
 const trail = [
@@ -34,4 +36,5 @@ const trail = [
 >
   <PageHead title={data.title} lead={data.description} />
   <ShopBrowser products={products} currentCategory={id} />
+  <SectionAnswer category={category} products={products} />
 </BaseLayout>
