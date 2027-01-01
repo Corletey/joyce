@@ -42,6 +42,25 @@ test('a customer can search, build a list and get a WhatsApp order', async ({ pa
   await expect(page.locator('[data-basket-lines] li')).toHaveCount(1);
 });
 
+test('the chosen day and hour can be read in full', async ({ page }) => {
+  for (const path of ['/shop/', '/fr/shop/']) {
+    await page.goto(path);
+    await saveList(page, [line('gordons-london-dry-gin')]);
+    await page.reload();
+    await page.locator('[data-basket-open]').click();
+    await expect(page.locator('[data-order]')).toBeVisible();
+    const cut = await page.locator('[data-order] select').evaluateAll((all) => {
+      const width = (box: Element) => box.getBoundingClientRect().width;
+      const selects = all as HTMLSelectElement[];
+      const shown = selects.map(width);
+      // Without a width of its own, a box becomes as wide as its longest choice.
+      for (const select of selects) select.style.width = 'auto';
+      return selects.filter((select, i) => width(select) > shown[i]! + 1).map(({ name }) => name);
+    });
+    expect(cut, path).toEqual([]);
+  }
+});
+
 test('a customer can ask the shop to find a rider', async ({ page }) => {
   await page.goto('/shop/');
   await saveList(page, [line('gordons-london-dry-gin')]);
