@@ -71,6 +71,7 @@ export const en = {
     findUs: 'Find us',
     call: (phone: string) => `Call ${phone}`,
     directions: 'Get directions',
+    prices: 'Price list',
     party: 'How many bottles',
     invitation: 'Make an invitation',
     labels: 'Souvenir labels',
@@ -246,6 +247,21 @@ export const en = {
     count: (count: number) => `${count} ${count === 1 ? 'product' : 'products'}`,
     nothing: 'Nothing matches that search. Try a shorter word, or',
     askShop: 'ask the shop',
+  },
+  /** Every price on one page, to read, to print and to send. */
+  prices: {
+    title: 'Drinks price list in Ghana cedis: wine, whisky, beer',
+    description:
+      "Every price at Joyce's Choice in Bomso, Kumasi, on one page: wine, whisky, beer, soft drinks, water, chocolate, kente and clothes, in Ghana cedis.",
+    heading: 'Price list',
+    lead: 'Every size and every price in Ghana cedis. Press "Add", and it goes on your list.',
+    checked: (day: string) => `Prices checked on ${day}.`,
+    see: 'See the price list',
+    goods: 'Goods',
+    size: 'Size',
+    price: 'Price',
+    add: 'Add',
+    print: 'Print it',
   },
   finder: {
     title: 'Find my drink: help choosing wine or spirits',
