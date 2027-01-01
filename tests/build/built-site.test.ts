@@ -96,8 +96,15 @@ describe('robots', () => {
   });
 
   it('may show the shop in search results, at its free address too', () => {
-    // A rule for workers.dev would hide it. Cloudflare itself hides the test copies of branches.
+    // A rule for pages.dev would hide it. Cloudflare itself hides the test copies of branches.
     expect(readFileSync(join(dist, '_headers'), 'utf8')).not.toMatch(/noindex/i);
+  });
+
+  it('on other sites cannot read our files by script', () => {
+    // Cloudflare Pages allows it for every file, unless this line takes the permission away.
+    expect(readFileSync(join(dist, '_headers'), 'utf8')).toContain(
+      '  ! Access-Control-Allow-Origin\n',
+    );
   });
 
   it('of Google find the code that says who owns the site, once there is one', () => {

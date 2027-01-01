@@ -18,10 +18,13 @@ const rules = readFileSync('public/_headers', 'utf8')
   .filter((block) => block.startsWith('/'))
   .map((block) => {
     const [address = '', ...lines] = block.trim().split(/\r?\n/);
-    const headers = lines.map((text) => {
-      const colon = text.indexOf(':');
-      return [text.slice(0, colon).trim(), text.slice(colon + 1).trim()];
-    });
+    // A line that starts with ! takes away a header that only Cloudflare adds.
+    const headers = lines
+      .filter((text) => !text.trim().startsWith('!'))
+      .map((text) => {
+        const colon = text.indexOf(':');
+        return [text.slice(0, colon).trim(), text.slice(colon + 1).trim()];
+      });
     return { start: address.replace('*', ''), headers };
   });
 const headersFor = (path: string) =>
