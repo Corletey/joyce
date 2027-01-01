@@ -48,12 +48,31 @@ Three switches decide where a product appears:
 | `featured` | It stands on the first shelf of the home page, "Popular"                     |
 | `isNew`    | It stands on the shelf "New in". Change it back to `false` after a few weeks |
 
+## Packs, and the party calculator
+
+The page "How many bottles do I need?" counts the bottles for a party, lets the visitor choose each kind,
+and puts them on the list. It offers every wine, whisky, spirit, soft drink and water in stock that has a
+price, so most new drinks appear there by themselves. Three things decide the rest:
+
+- A pack says what is in it, so that the calculator can count in packs. Here it holds 12 of the size
+  whose `id` is `bottle-330-ml`:
+
+  ```json
+  { "id": "pack-of-12", "price": 144, "pack": { "of": "bottle-330-ml", "count": 12 } }
+  ```
+
+- The calculator counts ordinary bottles. Add `"forParty": false` to a size that is much smaller or larger,
+  such as a 200 ml whisky, or that nobody serves to a crowd.
+- The product that stands first in each place is under `suggest` in `src/constants/limits.ts`. If it is sold
+  out, the cheapest one takes its place.
+
 ## Sold out, or no longer sold
 
 - Sold out for now: set `"inStock": false`. The page stays, without the button.
 - Gone for good: delete the file, its photo (clothes have three more in `src/assets/clothes/`), its words
-  and names in `src/i18n/`, its entry in `docs/image-sources.json` and any mention in
-  `src/content/posts/`. The checks name whatever you forget.
+  and names in `src/i18n/`, its entry in `docs/image-sources.json`, and any mention in
+  `src/content/posts/` or under `suggest` in `src/constants/limits.ts`. The checks name whatever you
+  forget.
 
 ## Closed on a holiday
 

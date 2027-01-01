@@ -11,7 +11,8 @@ This file follows [Keep a Changelog](https://keepachangelog.com) and the project
 - Kente woven by craftsmen in Morso, and thirteen pieces of clothing with three pictures each, their
   features and what to wear them with.
 - Shopping list that is sent to the shop by WhatsApp or text, with a name, a day and an hour. Customers
-  can collect, send a rider, or ask the shop to find one. Orders reach the shop in English.
+  can collect, send a rider, or ask the shop to find one. Orders reach the shop in English. One press
+  takes a whole line off the list.
 - Blog with six posts answering common questions.
 - Visit page with opening hours, landmarks, directions and a map drawn from OpenStreetMap, a page that
   explains how to order, and a page about the shop.
@@ -25,7 +26,9 @@ This file follows [Keep a Changelog](https://keepachangelog.com) and the project
 - A bottle that fills up while the first page of a visit loads.
 - Pages for a wrong address, for no connection and for a fault on the server, and a notice with other ways
   to reach the shop when a script fails.
-- "Find my drink", which suggests bottles from three answers, and a party drinks calculator.
+- "Find my drink", which suggests bottles from three answers.
+- A party drinks calculator. Visitors choose the bottles, see what they cost together and put them all on
+  their list with one press. It counts in full packs where the shop sells them.
 - Pictures in the size in which each screen shows them, films that load only when they are needed, and a
   test that stops a page from becoming heavy.
 - Hosting on Cloudflare Pages, at a free address with only the shop's name, and a guide to protecting the

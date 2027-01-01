@@ -35,6 +35,10 @@ use `constants`. Nothing in `lib` may import a component or a page.
 ## How an order works
 
 1. "Add to list" saves the product id, option id and quantity in the visitor's browser.
+   The party calculator puts many goods on the list at once. It sends a message that
+   `src/scripts/basket-panel.ts` listens for, so the list stays the only place that writes. Each line
+   remembers how many of it came from the calculator. A new answer then replaces the old one, also in a
+   later visit, and leaves alone what customers chose themselves.
 2. Opening the list fetches `/catalogue.json` (`/fr/catalogue.json` in French), a small file of current
    names and prices. Anything no longer sold is taken off the list, and the visitor is told.
 3. `src/lib/basket.ts` joins the two, and `src/lib/whatsapp.ts` writes the message. It is in English in
