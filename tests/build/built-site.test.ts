@@ -107,8 +107,19 @@ describe('robots', () => {
   });
 
   it('lets in the robots that bring customers', () => {
-    // Search engines, the link previews of WhatsApp and Facebook, and assistants that look up shops.
-    for (const name of ['*', 'Googlebot', 'bingbot', 'facebookexternalhit', 'OAI-SearchBot']) {
+    const searchEngines = ['*', 'Googlebot', 'Googlebot-Image', 'bingbot', 'Applebot'];
+    const linkPreviews = ['facebookexternalhit', 'WhatsApp', 'Twitterbot'];
+    // They look a shop up when somebody asks an assistant for one, and name it with a link.
+    const assistants = [
+      'OAI-SearchBot',
+      'ChatGPT-User',
+      'Claude-SearchBot',
+      'Claude-User',
+      'PerplexityBot',
+      'meta-webindexer',
+      'Amzn-SearchBot',
+    ];
+    for (const name of [...searchEngines, ...linkPreviews, ...assistants]) {
       expect(isKeptOut(name), name).toBe(false);
     }
   });
