@@ -156,6 +156,18 @@ test('at each stop a film shows the same picture as the still one', async ({ pag
       context.drawImage(small, 0, 0);
       return context.getImageData(0, 0, size, size).data;
     };
+    /** On a busy computer a film says that it is ready a moment before its picture can be read. */
+    const frame = async (film: HTMLVideoElement) => {
+      const patience = performance.now() + 5000;
+      for (;;) {
+        try {
+          return await dots(film);
+        } catch (error) {
+          if (performance.now() > patience) throw error;
+          await new Promise(requestAnimationFrame);
+        }
+      }
+    };
     const stillAt = async (place: Element) => {
       const img = place.querySelector('img')!;
       img.loading = 'eager';
@@ -173,9 +185,7 @@ test('at each stop a film shows the same picture as the still one', async ({ pag
       for (const [stop, place] of places.entries()) {
         film.currentTime = when(stop, film.duration);
         await happens(film, 'seeked');
-        // On a busy computer the picture itself comes a little later.
-        while (film.readyState < film.HAVE_CURRENT_DATA) await new Promise(requestAnimationFrame);
-        const [a, b] = [await dots(film), await stillAt(place)];
+        const [a, b] = [await frame(film), await stillAt(place)];
         // One value in four says how solid a dot is, and that is always the same.
         const sum = a.reduce((total, value, index) => total + Math.abs(value - b[index]!), 0);
         const difference = sum / (a.length * 0.75);

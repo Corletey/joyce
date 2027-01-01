@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { en } from '../../src/i18n/en.ts';
 import { fr } from '../../src/i18n/fr.ts';
-import { enter, holdBack } from './helpers.ts';
+import { enter, holdBack, openFully } from './helpers.ts';
 import { startHost } from './host.ts';
 
 /** What visitors see before a page is ready, and when something fails. */
@@ -40,7 +40,7 @@ test.describe('what a visitor does before our scripts have arrived', () => {
     // Nothing seems to happen, so people press again. They still want only one.
     await page.getByRole('button', { name: /Pack of 6/ }).dblclick();
     await page.getByRole('button', { name: /My list/ }).click();
-    letGo();
+    await letGo();
     await expect(page.locator('[data-basket-lines] li')).toHaveCount(1);
     await expect(page.locator('[data-line-quantity]')).toHaveText('1');
   });
@@ -50,7 +50,7 @@ test.describe('what a visitor does before our scripts have arrived', () => {
     await page.goto('/find-my-drink/?for=gift', { waitUntil: 'commit' });
     await page.getByRole('radio', { name: 'A party' }).check();
     await page.getByRole('button', { name: 'Show my drinks' }).click();
-    letGo();
+    await letGo();
     await expect(page.locator('[data-product]:visible')).toHaveCount(3);
     await expect(page.getByRole('radio', { name: 'A party' })).toBeChecked();
   });
@@ -59,7 +59,7 @@ test.describe('what a visitor does before our scripts have arrived', () => {
     const letGo = await holdBack(page, SCRIPTS);
     await page.goto('/shop/', { waitUntil: 'commit' });
     await page.getByRole('searchbox').fill('gordon');
-    letGo();
+    await letGo();
     await expect(page).toHaveURL(/\?q=gordon$/);
     await expect(page.getByRole('searchbox')).toHaveValue('gordon');
   });
@@ -68,7 +68,7 @@ test.describe('what a visitor does before our scripts have arrived', () => {
     const letGo = await holdBack(page, SCRIPTS);
     await page.goto('/how-many-bottles/?guests=80', { waitUntil: 'commit' });
     await page.getByLabel('Guests', { exact: true }).fill('100');
-    letGo();
+    await letGo();
     await expect(page.locator('[data-plan=wine]')).toHaveText('20');
   });
 });
@@ -121,7 +121,7 @@ test('the headers of the host block nothing that the site needs', async ({ page 
   page.on('pageerror', (error) => complaints.push(error.message));
   await enter(page);
   for (const path of ['/', '/shop/', '/products/pink-balloon-kaftan/', '/find-my-drink/']) {
-    await page.goto(`${host.address}${path}`, { waitUntil: 'networkidle' });
+    await openFully(page, `${host.address}${path}`);
   }
   await page.goto(host.address);
   // Films are played from the memory of the browser, which the rules have to allow.

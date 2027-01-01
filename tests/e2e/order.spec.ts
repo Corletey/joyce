@@ -145,7 +145,7 @@ test('a slow connection never looks like an empty list', async ({ page }) => {
   await page.getByRole('button', { name: /My list/ }).click();
   await expect(page.getByText('Loading your list.')).toBeVisible();
   await expect(page.getByText('Your list is empty.')).toBeHidden();
-  answer();
+  await answer();
   await expect(page.locator('[data-basket-lines] li')).toHaveCount(1);
   await expect(page.getByText('Loading your list.')).toBeHidden();
 });

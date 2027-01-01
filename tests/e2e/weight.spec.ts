@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { enter } from './helpers.ts';
+import { enter, openFully } from './helpers.ts';
 
 /**
  * What a page costs to download. Many visitors pay for every megabyte, and a heavy page is a slow one.
@@ -42,7 +42,7 @@ test('the first visit stays light', async ({ page, isMobile }) => {
 for (const [path, limit] of Object.entries(PICTURES)) {
   test(`${path} stays light`, async ({ page }) => {
     await enter(page);
-    await page.goto(path, { waitUntil: 'networkidle' });
+    await openFully(page, path);
     const list = await files(page);
     expect(weigh(list, /\.(webp|avif|png|jpg|svg)$/)).toBeLessThan(limit);
     expect(weigh(list, /\.woff2$/)).toBeLessThan(LETTERS);
@@ -54,7 +54,7 @@ for (const [path, limit] of Object.entries(PICTURES)) {
 test('every screen gets product pictures of the right size', async ({ page }) => {
   await enter(page);
   for (const path of ['/shop/', '/products/gordons-london-dry-gin/']) {
-    await page.goto(path, { waitUntil: 'networkidle' });
+    await openFully(page, path);
     const pictures = await page.locator('.shelf img').evaluateAll((all) =>
       (all as HTMLImageElement[])
         .filter((img) => img.complete && img.currentSrc)

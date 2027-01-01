@@ -12,15 +12,39 @@ export const enter = (page: Page) =>
     localStorage.setItem(visit, String(Date.now()));
   }, STORAGE);
 
-/** Holds files back, as a slow connection does, until the returned function is called. */
-export async function holdBack(page: Page, address: string | RegExp): Promise<() => void> {
+/**
+ * Holds files back, as a slow connection does, until the returned function is called. That one waits
+ * until our scripts have run, because a busy computer needs a moment for them.
+ */
+export async function holdBack(page: Page, address: string | RegExp) {
   let letGo = () => {};
   const held = new Promise<void>((resolve) => (letGo = resolve));
   await page.route(address, async (route) => {
     await held;
     await route.continue();
   });
-  return letGo;
+  return async () => {
+    letGo();
+    await page.waitForLoadState('domcontentloaded');
+  };
+}
+
+/**
+ * Opens a page and waits for the letters and for every picture on the first screen. A quiet connection
+ * says too little: a busy computer may not even have asked for the pictures yet.
+ */
+export async function openFully(page: Page, address: string) {
+  await page.goto(address, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => {
+    const near = [...document.images].filter((img) => {
+      // The place for it, because a picture that is still on its way can be zero wide.
+      const place = img.closest(':not(img, picture)')!;
+      const { width, top, bottom } = place.getBoundingClientRect();
+      return width > 0 && bottom > 0 && top < innerHeight;
+    });
+    const isReady = near.length > 0 && near.every((img) => img.complete);
+    return isReady && document.fonts.status === 'loaded';
+  });
 }
 
 export const line = (productId: string, optionId = 'bottle', quantity = 1): BasketLine => ({
