@@ -94,8 +94,7 @@ export const fr: Text = {
   price: { ask: 'Prix sur demande', from: 'Dès' },
   product: {
     add: 'Ajouter à ma liste',
-    added: 'Ajouté',
-    addedStatus: 'Ajouté à votre liste.',
+    onList: (count) => `${count} sur votre liste`,
     choices: (count) => `${count} choix`,
     outOfStock: 'En rupture',
     outOfStockLong: 'En rupture de stock pour le moment.',
