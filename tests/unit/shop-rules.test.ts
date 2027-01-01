@@ -243,6 +243,12 @@ describe('WhatsApp order', () => {
       'sms:+233244000111?&body=Black%20%26%20White',
     );
   });
+  it('can be sent when the limit cuts an emoji in two', () => {
+    const note = 'x'.repeat(ORDER_LIMITS.note - 1);
+    const text = orderMessage([], { ...details, note: `${note}🍾` });
+    expect(new URL(whatsappUrl('+233244000111', text)).searchParams.get('text')).toContain(note);
+    expect(smsUrl('+233244000111', text)).toContain(note);
+  });
   it('encodes the message safely', () => {
     const url = new URL(whatsappUrl('+233244000111', 'Black & White?\nYes'));
     expect(url.pathname).toBe('/233244000111');
