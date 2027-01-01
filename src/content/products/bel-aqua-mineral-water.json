@@ -28,6 +28,7 @@
       }
     }
   ],
+  "souvenir": true,
   "inStock": true,
   "featured": false,
   "image": {

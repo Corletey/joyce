@@ -79,6 +79,8 @@ const products = defineCollection({
         .default([]),
       /** Used by the drink finder. Leave out for anything that is not a drink. */
       tastes: z.array(z.enum(TASTES)).default([]),
+      /** Small things that hosts give to their guests. They stand on the shelf of the labels page. */
+      souvenir: z.boolean().default(false),
       inStock: z.boolean(),
       /** Shown under "Popular" on the home page. */
       featured: z.boolean(),
