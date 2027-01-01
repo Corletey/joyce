@@ -36,7 +36,7 @@ files, which makes installs and builds very slow and can break the tests.
 ## Common jobs
 
 - Change a price, add a product or write a blog post: [docs/content-guide.md](docs/content-guide.md)
-- Change the phone number or hours: `src/constants/business.ts`
+- Change the phone number, the hours or the days on which the shop is closed: `src/constants/business.ts`
 - Change the address: the same file, then the words about the area in `src/i18n/`
 - Change words on the page, in both languages: `src/i18n/en.ts` and `src/i18n/fr.ts`
 - Change a colour or size: `src/styles/tokens.css`

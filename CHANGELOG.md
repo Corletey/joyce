@@ -15,6 +15,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com) and the project
 - Blog with six posts answering common questions.
 - Visit page with opening hours, directions and a drawn map, a page that explains how to order, and a page
   about the shop.
+- Single days on which the shop is closed, such as a public holiday.
 - Age check, after which the shutter of the shop rolls up, and the health warnings required by the Ghana
   FDA.
 - French version of every page, product and blog post.

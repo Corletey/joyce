@@ -55,6 +55,18 @@ Three switches decide where a product appears:
   and names in `src/i18n/`, its entry in `docs/image-sources.json` and any mention in
   `src/content/posts/`. The checks name whatever you forget.
 
+## Closed on a holiday
+
+Open `src/constants/business.ts`, find `closedOn` and add the day, with the year first:
+
+```ts
+closedOn: ['2027-03-06', '2027-12-25'],
+```
+
+The site then says that the shop is closed on that day and when it opens again, and customers cannot choose
+the day to collect an order. Old dates do no harm. Add the same day under "Special hours" in the Google
+Business Profile, because Google Maps shows those.
+
 ## Add a photo
 
 Save it in `src/assets/products/` with the same name as the product, then add:
