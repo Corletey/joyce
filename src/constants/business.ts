@@ -24,6 +24,8 @@ export const site = {
    */
   hours: { days: [1, 2, 3, 4, 5, 6], opens: 9, closes: 20, closedOn: [] as string[] },
   timeZone: 'Africa/Accra',
+  /** The day on which somebody last compared every price here with the shop. The price list shows it. */
+  pricesChecked: '2027-01-01',
   /** Full profile links (Google Business Profile, Facebook, Instagram). Search engines use them. */
   profiles: [] as string[],
   /**

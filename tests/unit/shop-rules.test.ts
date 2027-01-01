@@ -108,6 +108,11 @@ describe('phone', () => {
 });
 
 describe('price', () => {
+  it('was compared with the shop on a day that has been', () => {
+    expect(new Date(site.pricesChecked).toISOString().slice(0, 10)).toBe(site.pricesChecked);
+    expect(new Date(site.pricesChecked).getTime()).toBeLessThanOrEqual(Date.now());
+  });
+
   it('formats cedis', () => {
     expect(formatPrice(1250, en.formatLocale)).toBe('GH₵1,250');
     expect(formatPrice(7.5, en.formatLocale)).toBe('GH₵7.50');
