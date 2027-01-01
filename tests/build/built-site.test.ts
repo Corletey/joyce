@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join, sep } from 'node:path';
+import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { site } from '../../src/constants/index.ts';
+import { SHARE_PICTURE, site } from '../../src/constants/index.ts';
 import { languageOf, LANGUAGES, localPath, plainPath, texts } from '../../src/i18n/index.ts';
 import { formatPrice } from '../../src/lib/price.ts';
 
@@ -140,6 +141,50 @@ describe('robots', () => {
     const home = pages.find(({ path }) => path === '/')!;
     const code = first(home.html, /name="google-site-verification" content="([^"]*)"/);
     expect(code).toBe(site.googleCheck);
+  });
+});
+
+describe('links that people share', () => {
+  const fact = (html: string, name: string) =>
+    first(html, new RegExp(`property="${name}" content="([^"]*)"`));
+  const pictureOf = ({ html }: { html: string }) => new URL(fact(html, 'og:image')).pathname;
+
+  it('come with a picture in the shape and size that WhatsApp accepts', async () => {
+    const { width, height, most } = SHARE_PICTURE;
+    const pictures = [...new Set(pages.map(pictureOf))];
+    expect(pictures.length).toBeGreaterThan(90);
+    const found = await Promise.all(
+      pictures.map(async (path) => {
+        const { size, ...shape } = await sharp(readFileSync(join(dist, path))).metadata();
+        return { path, format: shape.format, width: shape.width, height: shape.height, size };
+      }),
+    );
+    for (const { size, ...picture } of found) {
+      expect(picture).toEqual({ path: picture.path, format: 'jpeg', width, height });
+      expect(size! / 1000, picture.path).toBeLessThan(most);
+    }
+  });
+
+  it('show the goods that they lead to', () => {
+    for (const page of pages.filter(({ path }) => path.includes('/products/'))) {
+      const id = plainPath(page.path).split('/')[2]!;
+      const { image, category } = readJson(`src/content/products/${id}.json`);
+      expect(pictureOf(page)).toBe(
+        image ? `/share/products/${id}.jpg` : `/share/shop/${category}.jpg`,
+      );
+    }
+  });
+
+  it('tell social sites the price of goods and the day of a post', () => {
+    for (const { path, html } of pages) {
+      const kind = /^\/products\//.test(plainPath(path)) ? 'product' : 'website';
+      const isPost = /^\/blog\/./.test(plainPath(path));
+      expect(fact(html, 'og:type'), path).toBe(isPost ? 'article' : kind);
+      if (isPost) expect(new Date(fact(html, 'article:published_time')).getTime()).not.toBeNaN();
+      if (fact(html, 'product:price:amount')) {
+        expect(fact(html, 'product:price:currency'), path).toBe(site.currency);
+      }
+    }
   });
 });
 
