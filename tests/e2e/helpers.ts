@@ -12,6 +12,17 @@ export const enter = (page: Page) =>
     localStorage.setItem(visit, String(Date.now()));
   }, STORAGE);
 
+/** Holds files back, as a slow connection does, until the returned function is called. */
+export async function holdBack(page: Page, address: string | RegExp): Promise<() => void> {
+  let letGo = () => {};
+  const held = new Promise<void>((resolve) => (letGo = resolve));
+  await page.route(address, async (route) => {
+    await held;
+    await route.continue();
+  });
+  return letGo;
+}
+
 export const line = (productId: string, optionId = 'bottle', quantity = 1): BasketLine => ({
   productId,
   optionId,

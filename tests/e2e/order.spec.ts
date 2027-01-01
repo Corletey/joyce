@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { catchOrder, enter, line, saveList } from './helpers.ts';
+import { catchOrder, enter, holdBack, line, saveList } from './helpers.ts';
 
 test.beforeEach(({ page }) => enter(page));
 
@@ -138,12 +138,7 @@ test('the list forgets what is no longer sold, and says so', async ({ page }) =>
 });
 
 test('a slow connection never looks like an empty list', async ({ page }) => {
-  let answer = () => {};
-  const held = new Promise<void>((resolve) => (answer = resolve));
-  await page.route('**/catalogue.json', async (route) => {
-    await held;
-    await route.continue();
-  });
+  const answer = await holdBack(page, '**/catalogue.json');
   await page.goto('/shop/');
   await saveList(page, [line('gordons-london-dry-gin')]);
   await page.reload();

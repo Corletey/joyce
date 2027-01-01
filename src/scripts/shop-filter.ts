@@ -53,7 +53,8 @@ if (form && grid) {
     history.replaceState(null, '', url);
   };
 
-  search.value = new URLSearchParams(location.search).get('q') ?? '';
+  // What somebody has typed before this script arrived stays.
+  search.value ||= new URLSearchParams(location.search).get('q') ?? '';
   form.addEventListener('input', apply);
   form.addEventListener('submit', (event) => {
     event.preventDefault();

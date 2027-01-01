@@ -74,6 +74,7 @@ The shop front, the bottles on the counter and the crates are 3D scenes, rendere
 | Moment                               | What the visitor sees                                | Where                                     |
 | ------------------------------------ | ---------------------------------------------------- | ----------------------------------------- |
 | The first page of a visit is loading | Our bottle fills up, for 1.3 to 3.5 seconds          | `Arrival.astro`, `first.js`, `arrival.ts` |
+| A button is pressed too early        | It works as soon as our scripts have arrived         | `first.js`                                |
 | One of our scripts fails             | A notice with the button "Load again" and our number | `Trouble.astro`, `first.js`               |
 | The address does not exist           | An empty place on the shelf, and a search box        | `src/pages/404.astro`                     |
 | There is no internet connection      | The closed shutter, with the phone number and hours  | `offline.astro`, `service-worker.js`      |
