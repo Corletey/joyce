@@ -14,5 +14,15 @@
   ],
   "inStock": true,
   "featured": false,
-  "isNew": true
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/everpure-sachet-water.webp",
+    "kind": "photo",
+    "credit": {
+      "name": "Rachel Strohm",
+      "source": "https://www.flickr.com/photos/43223287@N05/6041747801",
+      "licence": "CC BY-ND 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nd/2.0/"
+    }
+  }
 }

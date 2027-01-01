@@ -87,6 +87,10 @@
     "source": "The shop's own photo",
     "rights": "Owned by the shop"
   },
+  "everpure-sachet-water": {
+    "source": "https://www.flickr.com/photos/43223287@N05/6041747801",
+    "rights": "CC BY-ND 2.0 (Rachel Strohm). The product page must show the credit. Cropping and editing are not allowed"
+  },
   "fanta-lemon": {
     "source": "https://tezeon.com/products/fanta-lemon-pet-300ml",
     "rights": "Third-party product photo, permission not yet obtained"
@@ -299,6 +303,10 @@
     "source": "https://thebottleclub.com/products/smirnoff-red-label-vodka-70cl",
     "rights": "Third-party product photo, permission not yet obtained"
   },
+  "special-ice-sachet-water": {
+    "source": "https://specialicelimited.com/",
+    "rights": "Maker's product photo, permission not yet obtained. Enlarged, and the small words were set again"
+  },
   "sprite": {
     "source": "https://www.coca-cola.com/gb/en/brands/sprite",
     "rights": "Maker's product photo, permission not yet obtained"
@@ -314,5 +322,9 @@
   "vaseline-lip-therapy-aloe": {
     "source": "https://groceries.morrisons.com/products/vaseline-lip-therapy-with-aloe-vera/100755689",
     "rights": "Third-party product photo, permission not yet obtained"
+  },
+  "voltic-cool-pac-sachet-water": {
+    "source": "https://capecoastmall.com/product/voltic-cool-pack-sachet-water-500ml-pack-of-30/",
+    "rights": "Third-party product photo, permission not yet obtained. Enlarged"
   }
 }

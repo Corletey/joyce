@@ -14,5 +14,9 @@
   ],
   "inStock": true,
   "featured": false,
-  "isNew": true
+  "isNew": true,
+  "image": {
+    "src": "../../assets/products/special-ice-sachet-water.webp",
+    "kind": "cutout"
+  }
 }
