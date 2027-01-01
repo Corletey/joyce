@@ -18,8 +18,11 @@ export const site = {
     digital: 'AO-K193-9745',
   },
   geo: { latitude: 6.687031, longitude: -1.585639 },
-  /** Days use 0 for Sunday to 6 for Saturday, as JavaScript does. Hours are 24-hour. */
-  hours: { days: [1, 2, 3, 4, 5, 6], opens: 9, closes: 20 },
+  /**
+   * Days use 0 for Sunday to 6 for Saturday, as JavaScript does. Hours are 24-hour. `closedOn` lists
+   * single days on which the shop stays shut, such as '2027-03-06'. The year comes first.
+   */
+  hours: { days: [1, 2, 3, 4, 5, 6], opens: 9, closes: 20, closedOn: [] as string[] },
   timeZone: 'Africa/Accra',
   /** Full profile links (Google Business Profile, Facebook, Instagram). Search engines use them. */
   profiles: [] as string[],

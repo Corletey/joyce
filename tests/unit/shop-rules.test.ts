@@ -21,7 +21,7 @@ import { en } from '../../src/i18n/en.ts';
 import { fr } from '../../src/i18n/fr.ts';
 import { languageOf, localPath, plainPath } from '../../src/i18n/languages.ts';
 import { panelAt, speedFor, stopAt } from '../../src/lib/film.ts';
-import { openStatus } from '../../src/lib/hours.ts';
+import { daysAfter, openStatus } from '../../src/lib/hours.ts';
 import { formatPhone, isValidGhanaPhone } from '../../src/lib/phone.ts';
 import { dayName, pickupDays } from '../../src/lib/pickup.ts';
 import { pictureSizes } from '../../src/lib/pictures.ts';
@@ -190,7 +190,8 @@ describe('search', () => {
 
 describe('opening hours', () => {
   const hours = { days: [1, 2, 3, 4, 5, 6], opens: 9, closes: 20 };
-  const at = (time: string) => openStatus(new Date(time), hours, 'Africa/Accra', en.hours);
+  const at = (time: string, closedOn: string[] = []) =>
+    openStatus(new Date(time), { ...hours, closedOn }, 'Africa/Accra', en.hours);
   it.each([
     ['2026-12-28T08:59:00Z', false, 'Closed now, opens 9am today'],
     ['2026-12-28T09:00:00Z', true, 'Open now, until 8pm'],
@@ -200,10 +201,24 @@ describe('opening hours', () => {
   ])('%s', (time, open, text) => {
     expect(at(time)).toEqual({ open, text });
   });
+  it('leave out single days on which the shop is closed', () => {
+    const holiday = ['2027-01-01'];
+    const closed = (text: string) => ({ open: false, text });
+    expect(at('2026-12-31T21:00:00Z', holiday)).toEqual(closed('Closed now, opens 9am Saturday'));
+    expect(at('2027-01-01T12:00:00Z', holiday)).toEqual(closed('Closed now, opens 9am tomorrow'));
+    expect(at('2027-01-02T12:00:00Z', holiday).open).toBe(true);
+  });
+  it('do not name a weekday when the shop is closed for longer than a week', () => {
+    const longBreak = Array.from({ length: 10 }, (_, day) => daysAfter('2027-01-01', day));
+    expect(at('2026-12-31T21:00:00Z', longBreak).text).toBe('Closed');
+  });
+  it('have closed days that exist and are written with the year first', () => {
+    for (const date of site.hours.closedOn) expect(daysAfter(date, 0)).toBe(date);
+  });
 });
 
 describe('days and hours to collect an order', () => {
-  const hours = { days: [1, 2, 3, 4, 5, 6], opens: 9, closes: 20 };
+  const hours = { days: [1, 2, 3, 4, 5, 6], opens: 9, closes: 20, closedOn: ['2027-01-06'] };
   const at = (time: string, zone = 'Africa/Accra') => pickupDays(new Date(time), hours, zone);
 
   it('starts with the next full hour of today', () => {
@@ -220,6 +235,11 @@ describe('days and hours to collect an order', () => {
     expect(days).toHaveLength(PICKUP.days);
     expect(days[0]).toMatchObject({ date: '2027-01-04', ahead: 2 });
     expect(days.map(({ date }) => new Date(date).getUTCDay())).not.toContain(0);
+  });
+  it('leaves out single days on which the shop is closed, and offers a later one instead', () => {
+    const dates = at('2027-01-04T10:00:00Z').map(({ date }) => date);
+    expect(dates).not.toContain('2027-01-06');
+    expect(dates).toHaveLength(PICKUP.days);
   });
   it("uses the shop's clock, wherever the visitor is", () => {
     // Half past eleven at night in Accra on Thursday is already Friday in Paris.

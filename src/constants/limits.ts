@@ -2,8 +2,11 @@
 export const MAX_QUANTITY = 99;
 export const ORDER_LIMITS = { name: 60, where: 120, note: 200 } as const;
 
-/** How many days ahead a customer can choose to collect an order. Closed days do not count. */
-export const PICKUP = { days: 7 } as const;
+/**
+ * How many days a customer can choose from to collect an order. Closed days do not count. If the shop
+ * takes a long break, we look for open days no further than this many days ahead.
+ */
+export const PICKUP = { days: 7, within: 60 } as const;
 
 /** How long a button says "Added", in milliseconds. */
 export const ADDED_MESSAGE_MS = 1500;

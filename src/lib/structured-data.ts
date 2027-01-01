@@ -33,12 +33,22 @@ export function shopData(baseUrl: URL, t: Text) {
     },
     geo: { '@type': 'GeoCoordinates', ...site.geo },
     hasMap: directionsUrl,
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: site.hours.days.map((day) => WEEKDAYS[day]),
-      opens: twoDigits(site.hours.opens),
-      closes: twoDigits(site.hours.closes),
-    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: site.hours.days.map((day) => WEEKDAYS[day]),
+        opens: twoDigits(site.hours.opens),
+        closes: twoDigits(site.hours.closes),
+      },
+      // Search engines read "from midnight to midnight" as closed all day.
+      ...site.hours.closedOn.map((date) => ({
+        '@type': 'OpeningHoursSpecification',
+        validFrom: date,
+        validThrough: date,
+        opens: twoDigits(0),
+        closes: twoDigits(0),
+      })),
+    ],
     ...(site.profiles.length > 0 && { sameAs: site.profiles }),
   };
 }
