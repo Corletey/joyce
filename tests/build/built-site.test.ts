@@ -71,6 +71,21 @@ describe('pictures', () => {
   });
 });
 
+/**
+ * Safari follows two hints more literally than Chrome, and our browser tests run in Chrome. With the
+ * first, the pictures of a shelf start to load when the shelf is already on the screen. With the
+ * second, a film may never get ready.
+ */
+it('no page keeps pictures or films from an iPhone', () => {
+  const styles = readdirSync(join(dist, '_astro'))
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => readFileSync(join(dist, '_astro', file), 'utf8'));
+  const code = [...styles, ...pages.map(({ html }) => html)];
+  expect(styles.length).toBeGreaterThan(0);
+  expect(code.filter((text) => text.includes('content-visibility'))).toEqual([]);
+  expect(code.filter((text) => text.includes('preload="none"'))).toEqual([]);
+});
+
 describe('robots', () => {
   const groups = readFileSync(join(dist, 'robots.txt'), 'utf8')
     .toLowerCase()

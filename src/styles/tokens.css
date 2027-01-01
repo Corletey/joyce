@@ -102,8 +102,6 @@
   /* Lower ones: beside a text that is being read, and with nothing on it but a sign */
   --shelf-beside: clamp(8.5rem, 28svh, 16rem);
   --shelf-low: 11rem;
-  /* The usual height of what is under a bottle: the board, the name, the taste and the button */
-  --under-shelf: 13rem;
   --ledge: 0.9rem;
   --board: 1.75rem;
   --places: 2;
