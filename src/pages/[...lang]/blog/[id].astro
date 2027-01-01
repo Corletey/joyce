@@ -4,11 +4,12 @@ import PageHead from '@/components/PageHead.astro';
 import PostList from '@/components/PostList.astro';
 import ProductGrid from '@/components/ProductGrid.astro';
 import Scene from '@/components/Scene.astro';
-import { SHOWN, site } from '@/constants';
+import { SHOWN } from '@/constants';
 import { languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPosts, postPath, type Post } from '@/lib/blog';
 import { getProducts } from '@/lib/catalogue';
+import { longDate } from '@/lib/dates';
 import { breadcrumbData, postData } from '@/lib/structured-data';
 
 export async function getStaticPaths() {
@@ -48,9 +49,7 @@ const trail = [
     <PageHead title={data.title} long>
       <p>
         {data.updated ? t.blog.updated : t.blog.published}{' '}
-        <time datetime={shown.toISOString().slice(0, 10)}>
-          {shown.toLocaleDateString(t.formatLocale, { dateStyle: 'long', timeZone: site.timeZone })}
-        </time>
+        <time datetime={shown.toISOString().slice(0, 10)}>{longDate(shown, t.formatLocale)}</time>
       </p>
       <Scene slot="picture" name={data.scene} sizes="(min-width: 62rem) 42vw, 100vw" priority />
     </PageHead>
