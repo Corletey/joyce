@@ -1,8 +1,22 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page, type Request } from '@playwright/test';
 import { enter } from './helpers.ts';
 
 /** The films made in studio/: the shutter that opens the shop, and the two on the home page. */
 const FILMS = '**/*.mp4';
+
+/** Writes down the name of every film that the page asks for, such as "walk-in-back", or that it cancels. */
+function filmsAskedFor(page: Page) {
+  const asked: string[] = [];
+  const cancelled: string[] = [];
+  const write = (list: string[]) => (request: Request) => {
+    if (!request.url().endsWith('.mp4')) return;
+    const [, name] = /([a-z-]+)-(?:wide|tall)\.[^/]+$/.exec(request.url()) ?? [];
+    list.push(name ?? request.url());
+  };
+  page.on('request', write(asked));
+  page.on('requestfailed', write(cancelled));
+  return { asked, cancelled };
+}
 
 test.describe('the shutter', () => {
   test('rolls up when the visitor is 18 or older', async ({ page }) => {
@@ -259,23 +273,19 @@ test('nothing of the last scene shows through when a film leaves', async ({ page
 });
 
 test('no film is downloaded before it is needed', async ({ page }) => {
-  const films: string[] = [];
-  page.on('request', (request) => {
-    const [, name] = /([a-z-]+)-(?:wide|tall)\.[^/]+\.mp4$/.exec(request.url()) ?? [];
-    if (name) films.push(name);
-  });
+  const { asked } = filmsAskedFor(page);
   await page.goto('/', { waitUntil: 'networkidle' });
   await expect(page.locator('#age-gate')).toBeVisible();
-  await expect.poll(() => films).toEqual(['shutter']);
+  await expect.poll(() => asked).toEqual(['shutter']);
 
   // The question is answered, so the visitor will see the shop.
   await page.locator('[data-age-yes]').click();
   await expect(page.locator('#age-gate')).toBeHidden();
-  await expect.poll(() => films).toEqual(['shutter', 'walk-in']);
+  await expect.poll(() => asked).toEqual(['shutter', 'walk-in']);
 
   // The way back is only needed once the camera has left the street.
   await read(page.locator('[data-film]').first(), 1);
-  await expect.poll(() => films).toContain('walk-in-back');
+  await expect.poll(() => asked).toContain('walk-in-back');
 });
 
 const connection = (page: Page, value: object) =>
@@ -289,16 +299,13 @@ for (const [who, prepare] of [
   ['on a very slow connection', (page: Page) => connection(page, { effectiveType: '2g' })],
 ] as const) {
   test(`visitors ${who} get still pictures and download no film`, async ({ page }) => {
-    const films: string[] = [];
-    page.on('request', (request) => {
-      if (request.url().endsWith('.mp4')) films.push(request.url());
-    });
+    const { asked } = filmsAskedFor(page);
     await prepare(page);
     await page.goto('/');
     await page.locator('[data-age-yes]').click();
     await expect(page.locator('#age-gate')).toBeHidden();
     await visitScenes(page);
-    expect(films).toEqual([]);
+    expect(asked).toEqual([]);
   });
 }
 
@@ -312,8 +319,24 @@ test('a film that does not arrive leaves the still pictures', async ({ page }) =
   await expect(page.locator('[data-trouble]')).toBeHidden();
 });
 
+test('a phone in low power mode downloads one film and no more', async ({ page }) => {
+  const { asked, cancelled } = filmsAskedFor(page);
+  await page.addInitScript(() => {
+    HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('', 'NotAllowedError'));
+  });
+  await page.route(/(?:walk-in-back|counter).*\.mp4$/, () => {
+    // Still on their way when the phone refuses the first one.
+  });
+  await enter(page);
+  await page.goto('/');
+  await expectLoaded(page.locator('[data-film] video').first());
+  await visitScenes(page);
+  await expect.poll(() => asked.filter((film) => !cancelled.includes(film))).toEqual(['walk-in']);
+});
+
 test.describe('a phone that says it can play a film and then does not', () => {
-  test('still lets the visitor in, and shows the still pictures', async ({ page }) => {
+  test('still lets the visitor in, and asks for no other film', async ({ page }) => {
+    const { asked } = filmsAskedFor(page);
     await page.addInitScript(() => {
       HTMLMediaElement.prototype.play = () => new Promise(() => undefined);
     });
@@ -323,6 +346,7 @@ test.describe('a phone that says it can play a film and then does not', () => {
     await page.locator('[data-age-yes]').click();
     await expect(gate).toBeHidden();
     await visitScenes(page);
+    expect(asked).toEqual(['shutter', 'walk-in']);
   });
 
   test('goes on to the next scene when it stops a film half way', async ({ page }) => {

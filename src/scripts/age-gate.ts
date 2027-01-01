@@ -1,6 +1,6 @@
 import { FILM, STORAGE } from '../constants';
 import { arrived } from './arrival';
-import { filmsAllowed, loadFilm, startFilm } from './film-player';
+import { filmsAllowed, giveUpFilms, loadFilm, startFilm } from './film-player';
 import { readStored, writeStored } from './storage';
 
 const KEY = STORAGE.adult;
@@ -62,7 +62,7 @@ if (gate && readStored(KEY) !== 'yes') {
   const enter = async () => {
     // The page makes room for its scroll bar now. At the end the bar would push everything aside.
     page.style.scrollbarGutter = 'stable';
-    if (ready) await rollUp().catch(() => undefined);
+    if (ready) await rollUp().catch(giveUpFilms);
     settle();
     gate.classList.add('is-open');
     await stopped(gate);

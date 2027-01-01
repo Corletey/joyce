@@ -4,14 +4,21 @@ import { speedFor, standingFor, stopAt } from '../lib/film';
 const connection = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } })
   .connection;
 
+/** Cancels the films that are on their way, and every later one. */
+const films = new AbortController();
+
 /**
  * People who prefer less motion, save data or have a very slow connection keep the still pictures
- * and never download a film.
+ * and never download a film. After one film that does not play, nobody pays for another.
  */
 export const filmsAllowed = () =>
+  !films.signal.aborted &&
   !matchMedia('(prefers-reduced-motion: reduce)').matches &&
   !connection?.saveData &&
   !/2g/.test(connection?.effectiveType ?? '');
+
+/** For a phone that does not play a film, such as one in low power mode. Lasts until the next page. */
+export const giveUpFilms = () => films.abort();
 
 const happens = (target: EventTarget, name: string) =>
   new Promise((done) => target.addEventListener(name, done, { once: true }));
@@ -45,7 +52,7 @@ export async function loadFilm(
 ): Promise<void> {
   const { wide, tall } = video.dataset;
   const address = (matchMedia('(max-aspect-ratio: 1/1)').matches ? tall : wide)!;
-  const response = await fetch(address, { priority });
+  const response = await fetch(address, { priority, signal: films.signal });
   if (!response.ok) throw new Error(`Film request failed: ${response.status}`);
   video.src = URL.createObjectURL(await response.blob());
   await Promise.race([
@@ -143,11 +150,11 @@ export function createCamera(stage: HTMLElement) {
     while (at !== goal) {
       const video = goal > at ? ahead! : back!;
       try {
-        at = ready.has(video) && inView() ? await play(video) : goal;
+        at = ready.has(video) && filmsAllowed() && inView() ? await play(video) : goal;
       } catch {
         // For example a phone in low power mode, which refuses to play anything.
         video.pause();
-        ready.clear();
+        giveUpFilms();
         at = goal;
       }
       if (at === goal) await rest(at);
