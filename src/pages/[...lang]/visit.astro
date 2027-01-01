@@ -4,6 +4,7 @@ import MapSketch from '@/components/MapSketch.astro';
 import VisitDetails from '@/components/VisitDetails.astro';
 import { languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { scenePicture } from '@/lib/share-path';
 import { shopData } from '@/lib/structured-data';
 
 export const getStaticPaths = languagePaths;
@@ -13,6 +14,7 @@ const { t } = useLanguage(Astro.url);
 <BaseLayout
   title={t.visit.title}
   description={t.visit.description}
+  image={scenePicture('open')}
   data={[shopData(Astro.site!, t)]}
 >
   <AtDusk labelledby="visit-title" priority>

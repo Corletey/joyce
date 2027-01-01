@@ -10,6 +10,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPosts, postPath, type Post } from '@/lib/blog';
 import { getProducts } from '@/lib/catalogue';
 import { longDate } from '@/lib/dates';
+import { scenePicture } from '@/lib/share-path';
 import { breadcrumbData, postData } from '@/lib/structured-data';
 
 export async function getStaticPaths() {
@@ -34,6 +35,12 @@ const products = data.products.flatMap(({ id }) => all.find((product) => product
 const more = (await getPosts(lang)).filter(({ slug }) => slug !== post.slug).slice(0, SHOWN.posts);
 const path = link(postPath(post.slug));
 const shown = data.updated ?? data.published;
+const image = scenePicture(data.scene);
+const facts = {
+  'og:type': 'article',
+  'article:published_time': data.published.toISOString(),
+  'article:modified_time': shown.toISOString(),
+};
 const trail = [
   { name: t.nav.blog, path: link('/blog/') },
   { name: data.title, path },
@@ -43,7 +50,9 @@ const trail = [
 <BaseLayout
   title={data.seoTitle}
   description={data.description}
-  data={[postData(Astro.site!, path, lang, data), breadcrumbData(Astro.site!, trail)]}
+  image={image}
+  facts={facts}
+  data={[postData(Astro.site!, path, lang, data, image), breadcrumbData(Astro.site!, trail)]}
 >
   <article>
     <PageHead title={data.title} long>

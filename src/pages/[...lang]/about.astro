@@ -12,6 +12,7 @@ import VisitDetails from '@/components/VisitDetails.astro';
 import { languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { categoryPath, getCategories, getProducts } from '@/lib/catalogue';
+import { scenePicture } from '@/lib/share-path';
 import { shopData } from '@/lib/structured-data';
 
 export const getStaticPaths = languagePaths;
@@ -31,7 +32,12 @@ const photos = [
 ];
 ---
 
-<BaseLayout title={text.title} description={text.description} data={[shopData(Astro.site!, t)]}>
+<BaseLayout
+  title={text.title}
+  description={text.description}
+  image={scenePicture('inside')}
+  data={[shopData(Astro.site!, t)]}
+>
   <PageHead title={text.heading} lead={text.lead}>
     <Image
       slot="picture"

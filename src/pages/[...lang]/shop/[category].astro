@@ -5,6 +5,7 @@ import ShopBrowser from '@/components/ShopBrowser.astro';
 import { languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { categoryPath, getCategories, getProducts, type Category } from '@/lib/catalogue';
+import { sectionPicture } from '@/lib/share-path';
 import { breadcrumbData } from '@/lib/structured-data';
 
 export async function getStaticPaths() {
@@ -32,6 +33,8 @@ const trail = [
 <BaseLayout
   title={data.seoTitle}
   description={data.description}
+  image={sectionPicture(id)}
+  imageAlt={t.shared.window(data.title)}
   data={[breadcrumbData(Astro.site!, trail)]}
 >
   <PageHead title={data.title} lead={data.description} />

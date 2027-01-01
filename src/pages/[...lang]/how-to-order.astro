@@ -6,13 +6,14 @@ import { languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { formatPhone } from '@/lib/phone';
 import { sceneStyle } from '@/lib/scenes';
+import { scenePicture } from '@/lib/share-path';
 
 export const getStaticPaths = languagePaths;
 const { t, link } = useLanguage(Astro.url);
 const text = t.ordering;
 ---
 
-<BaseLayout title={text.title} description={text.description}>
+<BaseLayout title={text.title} description={text.description} image={scenePicture('open')}>
   <PageHead title={text.heading} lead={text.lead}>
     <Scene slot="picture" name="open" sizes="(min-width: 62rem) 42vw, 100vw" priority />
   </PageHead>

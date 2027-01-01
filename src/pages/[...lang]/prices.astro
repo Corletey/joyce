@@ -8,6 +8,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { categoryPath, getCategories, getProducts } from '@/lib/catalogue';
 import { longDate } from '@/lib/dates';
 import { formatPhone } from '@/lib/phone';
+import { shopPicture } from '@/lib/share-path';
 import { breadcrumbData } from '@/lib/structured-data';
 
 export const getStaticPaths = languagePaths;
@@ -36,6 +37,8 @@ const trail = [
 <BaseLayout
   title={text.title}
   description={text.description}
+  image={shopPicture}
+  imageAlt={t.shared.window(t.planning.bottles)}
   data={[breadcrumbData(Astro.site!, trail)]}
 >
   <PageHead title={text.heading}>

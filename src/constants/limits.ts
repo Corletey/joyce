@@ -23,8 +23,14 @@ export const SHOWN = {
   halfShelf: 4,
 } as const;
 
-/** Pixels across, for search engines and shared links. WhatsApp shows no picture if the file is big. */
-export const SHARED_PICTURE = { width: 800 } as const;
+/** Pixels across, for the photographs that search engines show beside a product. */
+export const SEARCH_PICTURE = { width: 800 } as const;
+
+/**
+ * The picture beside a link that somebody shares. This is the shape that WhatsApp, Facebook and X ask for.
+ * WhatsApp shows no picture if the file is heavy: a test allows "most" kilobytes.
+ */
+export const SHARE_PICTURE = { width: 1200, height: 630, quality: 80, most: 250 } as const;
 
 /**
  * The room for a picture on a shelf, in rem: --shelf-card and --shelf-product in the design tokens

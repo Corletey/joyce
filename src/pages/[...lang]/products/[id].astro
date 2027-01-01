@@ -5,7 +5,7 @@ import HealthWarnings from '@/components/HealthWarnings.astro';
 import PriceSticker from '@/components/PriceSticker.astro';
 import ProductGrid from '@/components/ProductGrid.astro';
 import ProductPicture from '@/components/ProductPicture.astro';
-import { SHARED_PICTURE, SHOWN, site } from '@/constants';
+import { SEARCH_PICTURE, SHOWN, site } from '@/constants';
 import { languagePaths, shopMessages, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
@@ -16,6 +16,7 @@ import {
   type Product,
 } from '@/lib/catalogue';
 import { formatPrice, lowestPrice, priceInSentence, priceLabel } from '@/lib/price';
+import { productPicture } from '@/lib/share-path';
 import { breadcrumbData, productData } from '@/lib/structured-data';
 import { whatsappUrl } from '@/lib/whatsapp';
 
@@ -40,12 +41,12 @@ const shelf = link(categoryPath(category.id));
 const related = (await getProducts(lang, category.id))
   .filter(({ id }) => id !== product.id)
   .slice(0, SHOWN.relatedProducts);
-// For search engines and for links that people share. Clothes on a shelf have no background, which
-// other sites show as black, so for those it is the gallery.
+// For search engines. Clothes on a shelf have no background, which other sites show as black, so for
+// those it is the gallery.
 const pictures = data.gallery.length > 0 ? data.gallery : data.image ? [data.image] : [];
 const images = await Promise.all(
   pictures.map(async ({ src }) => {
-    const width = Math.min(src.width, SHARED_PICTURE.width);
+    const width = Math.min(src.width, SEARCH_PICTURE.width);
     return (await getImage({ src, width, format: 'jpeg' })).src;
   }),
 );
@@ -56,6 +57,14 @@ const trail = [
   { name: data.name, path },
 ];
 const priceText = price === null ? t.product.askForPrice : priceLabel(data.options, t);
+const facts = {
+  'og:type': 'product',
+  'product:availability': data.inStock ? 'in stock' : 'out of stock',
+  ...(price !== null && {
+    'product:price:amount': String(price),
+    'product:price:currency': site.currency,
+  }),
+};
 const credit = data.image?.credit;
 const notes = [
   { title: t.product.taste, text: data.taste },
@@ -72,7 +81,9 @@ const notes = [
       : t.product.titleWithPrice(data.name, priceInSentence(data.options, t))
   }
   description={t.product.description(data.name, priceText, data.summary)}
-  image={images[0]}
+  image={productPicture(product)}
+  imageAlt={t.shared.window(data.name)}
+  facts={facts}
   data={[productData(Astro.site!, path, data, images), breadcrumbData(Astro.site!, trail)]}
 >
   <nav class="wrap" aria-label={t.nav.breadcrumb}>

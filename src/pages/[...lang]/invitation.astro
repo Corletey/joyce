@@ -20,7 +20,7 @@ const programme = Object.entries(first.programme);
 const lines = Array.from({ length: INVITATION.lines }, (_, index) => programme[index] ?? ['', '']);
 ---
 
-<BaseLayout title={text.title} description={text.description}>
+<BaseLayout title={text.title} description={text.description} image="/invited.jpg">
   <PageHead title={text.heading} lead={text.lead}>
     <Scene slot="picture" name="wedding" sizes="(min-width: 62rem) 42vw, 100vw" priority />
   </PageHead>

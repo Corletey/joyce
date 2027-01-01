@@ -4,13 +4,19 @@ import ShopBrowser from '@/components/ShopBrowser.astro';
 import { languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProducts } from '@/lib/catalogue';
+import { shopPicture } from '@/lib/share-path';
 
 export const getStaticPaths = languagePaths;
 const { lang, t, link } = useLanguage(Astro.url);
 const products = await getProducts(lang);
 ---
 
-<BaseLayout title={t.shop.title} description={t.shop.description}>
+<BaseLayout
+  title={t.shop.title}
+  description={t.shop.description}
+  image={shopPicture}
+  imageAlt={t.shared.window(t.planning.bottles)}
+>
   <PageHead title={t.shop.heading} lead={t.shop.lead}>
     <p>
       <a href={link('/prices/')}>{t.prices.see}</a>

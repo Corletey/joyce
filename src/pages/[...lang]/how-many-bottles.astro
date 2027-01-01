@@ -9,6 +9,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { postPath } from '@/lib/blog';
 import { categoryPath, getProducts } from '@/lib/catalogue';
 import { PARTY_KINDS, planParty } from '@/lib/party';
+import { scenePicture } from '@/lib/share-path';
 
 export const getStaticPaths = languagePaths;
 const { lang, t, link } = useLanguage(Astro.url);
@@ -35,7 +36,7 @@ const columns = ['wine', 'soft', 'water'] as const;
 const capitalise = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 ---
 
-<BaseLayout title={text.title} description={text.description}>
+<BaseLayout title={text.title} description={text.description} image={scenePicture('party')}>
   <PageHead title={text.heading} lead={text.lead}>
     <Scene slot="picture" name="party" sizes="(min-width: 62rem) 42vw, 100vw" priority />
   </PageHead>

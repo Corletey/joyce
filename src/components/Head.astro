@@ -2,16 +2,28 @@
 /** What search engines, other apps and the browser need to know about a page. Both layouts use it. */
 import displayFont from '@fontsource/protest-strike/files/protest-strike-latin-400-normal.woff2?url';
 import textFont from '@fontsource-variable/signika/files/signika-latin-wght-normal.woff2?url';
-import { ARRIVAL, site, STORAGE, THEME_COLOUR } from '@/constants';
-import { DEFAULT_LANGUAGE, LANGUAGES, localPath, plainPath, useLanguage } from '@/i18n';
+import { ARRIVAL, SHARE_PICTURE, site, STORAGE, THEME_COLOUR } from '@/constants';
+import {
+  DEFAULT_LANGUAGE,
+  LANGUAGES,
+  localPath,
+  plainPath,
+  texts,
+  useLanguage,
+  type Language,
+} from '@/i18n';
 import first from '@/scripts/first.js?url';
 
 export interface Props {
   /** Shown in search results. The shop name is added unless it is already there. */
   title: string;
   description: string;
-  /** Image for link previews on WhatsApp and social sites. */
+  /** The picture beside a link on WhatsApp and social sites. All of them have the same shape. */
   image?: string;
+  /** Says what the picture shows. */
+  imageAlt?: string;
+  /** Further facts for social sites by the name of the property, such as the price of a product. */
+  facts?: Record<string, string>;
   /** Structured data blocks. Empty ones are skipped. */
   data?: (object | null)[];
   noindex?: boolean;
@@ -22,11 +34,13 @@ const {
   title,
   description,
   image = '/og.jpg',
+  imageAlt,
+  facts = {},
   data = [],
   noindex = false,
   arrival = true,
 } = Astro.props;
-const { t } = useLanguage(Astro.url);
+const { lang } = useLanguage(Astro.url);
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const address = (path: string) => new URL(path, Astro.site).href;
 const canonical = address(Astro.url.pathname);
@@ -36,6 +50,20 @@ const versions = [
   ...LANGUAGES.map((lang) => ({ lang: lang as string, href: address(localPath(lang, plain)) })),
   { lang: 'x-default', href: address(localPath(DEFAULT_LANGUAGE, plain)) },
 ];
+// Social sites write a language with its country, such as fr_FR.
+const socialLocale = (language: Language) => texts[language].formatLocale.replace('-', '_');
+const social = {
+  'og:type': 'website',
+  'og:site_name': site.name,
+  'og:locale': socialLocale(lang),
+  'og:title': fullTitle,
+  'og:description': description,
+  'og:image': address(image),
+  'og:image:width': String(SHARE_PICTURE.width),
+  'og:image:height': String(SHARE_PICTURE.height),
+  ...(imageAlt && { 'og:image:alt': imageAlt }),
+  ...facts,
+};
 // Stops text such as "</script>" in product data from ending the block early.
 const toJson = (block: object) => JSON.stringify(block).replace(/</g, '\\u003c');
 ---
@@ -52,6 +80,8 @@ const toJson = (block: object) => JSON.stringify(block).replace(/</g, '\\u003c')
   <meta name="robots" content="noindex" />
 ) : (
   <>
+    {/* Lets Google show a large picture beside the result. */}
+    <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href={canonical} />
     <meta property="og:url" content={canonical} />
     {versions.map(({ lang, href }) => (
@@ -59,12 +89,12 @@ const toJson = (block: object) => JSON.stringify(block).replace(/</g, '\\u003c')
     ))}
   </>
 )}
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content={site.name} />
-<meta property="og:locale" content={t.locale.replace('-', '_')} />
-<meta property="og:title" content={fullTitle} />
-<meta property="og:description" content={description} />
-<meta property="og:image" content={address(image)} />
+{Object.entries(social).map(([property, content]) => (
+  <meta property={property} content={content} />
+))}
+{LANGUAGES.filter((other) => other !== lang).map((other) => (
+  <meta property="og:locale:alternate" content={socialLocale(other)} />
+))}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content={THEME_COLOUR} />
 {site.googleCheck && <meta name="google-site-verification" content={site.googleCheck} />}

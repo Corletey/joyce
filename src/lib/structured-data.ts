@@ -71,6 +71,7 @@ export function postData(
   path: string,
   lang: Language,
   post: { title: string; description: string; published: Date; updated?: Date },
+  image: string,
 ) {
   const shop = { '@type': 'Organization', name: site.name, url: baseUrl.href };
   return {
@@ -79,7 +80,7 @@ export function postData(
     headline: post.title,
     description: post.description,
     inLanguage: lang,
-    image: new URL('/og.jpg', baseUrl).href,
+    image: new URL(image, baseUrl).href,
     datePublished: post.published.toISOString(),
     dateModified: (post.updated ?? post.published).toISOString(),
     author: shop,
@@ -116,7 +117,7 @@ export function productData(
             priceCurrency: site.currency,
             availability: `https://schema.org/${product.inStock ? 'InStock' : 'OutOfStock'}`,
             url,
-            seller: { '@id': new URL('/#shop', baseUrl).href },
+            seller: { '@type': 'Organization', name: site.name, url: baseUrl.href },
           },
         ],
   );

@@ -11,6 +11,7 @@ import { languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProducts } from '@/lib/catalogue';
 import { LABEL_LOOKS, LABEL_SHAPES, placesOnSheet, SOUVENIRS, souvenirsFor } from '@/lib/labels';
+import { scenePicture } from '@/lib/share-path';
 
 export const getStaticPaths = languagePaths;
 const { lang, t } = useLanguage(Astro.url);
@@ -29,7 +30,7 @@ const places = SOUVENIRS.map(({ id, category }) => ({
 }));
 ---
 
-<BaseLayout title={text.title} description={text.description}>
+<BaseLayout title={text.title} description={text.description} image={scenePicture('gift')}>
   <PageHead title={text.heading} lead={text.lead}>
     <Scene slot="picture" name="gift" sizes="(min-width: 62rem) 42vw, 100vw" priority />
   </PageHead>

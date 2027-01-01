@@ -9,6 +9,7 @@ import { getProducts } from '@/lib/catalogue';
 import { BUDGETS, OCCASIONS } from '@/lib/drink-finder';
 import { formatPrice } from '@/lib/price';
 import { scene } from '@/lib/scenes';
+import { scenePicture } from '@/lib/share-path';
 import { TASTES } from '@/lib/tastes';
 
 export const getStaticPaths = languagePaths;
@@ -20,7 +21,7 @@ const candidates = (await getProducts(lang)).filter(
 const capitalise = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 ---
 
-<BaseLayout title={text.title} description={text.description}>
+<BaseLayout title={text.title} description={text.description} image={scenePicture('home')}>
   <PageHead title={t.nav.finder} lead={text.lead}>
     <Scene slot="picture" name="inside" sizes="(min-width: 62rem) 42vw, 100vw" priority />
   </PageHead>
