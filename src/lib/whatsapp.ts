@@ -5,7 +5,10 @@ import { basketTotal, type ResolvedLine } from './basket.ts';
 import { dayName } from './pickup.ts';
 import { formatPrice } from './price.ts';
 
-/** Builds a link that opens WhatsApp with the message already typed. The customer presses send. */
+/**
+ * Builds a link that opens WhatsApp with the message already typed. The customer presses send.
+ * Without a number WhatsApp asks who should get the message.
+ */
 export function whatsappUrl(phone: string, message: string): string {
   return `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
 }

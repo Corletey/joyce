@@ -4,6 +4,7 @@ import PageHead from '@/components/PageHead.astro';
 import PostList from '@/components/PostList.astro';
 import ProductGrid from '@/components/ProductGrid.astro';
 import Scene from '@/components/Scene.astro';
+import ShareLink from '@/components/ShareLink.astro';
 import { SHOWN } from '@/constants';
 import { languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -67,6 +68,9 @@ const trail = [
         <div class="prose">
           <Content />
         </div>
+        <p class="share">
+          <ShareLink class="button button--leaf" title={data.title} />
+        </p>
         {data.sources.length > 0 && (
           <section class="sources" aria-labelledby="sources-title">
             <h2 id="sources-title">{t.blog.sources}</h2>
@@ -163,8 +167,12 @@ const trail = [
     }
   }
 
+  .share,
   .sources {
     margin-top: var(--space-xl);
+  }
+
+  .sources {
     color: var(--ink-soft);
     font-size: var(--text-small);
   }

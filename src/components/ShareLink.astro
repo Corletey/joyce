@@ -1,0 +1,24 @@
+---
+/** Opens WhatsApp with a link to this page. People choose there who gets it. */
+import { useLanguage } from '@/i18n';
+import { whatsappUrl } from '@/lib/whatsapp';
+
+interface Props {
+  /** What the message says before the address of the page. */
+  title: string;
+  class?: string;
+}
+
+const { title, ...rest } = Astro.props;
+const { t } = useLanguage(Astro.url);
+const address = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<a
+  {...rest}
+  href={whatsappUrl('', t.shared.message(title, address))}
+  target="_blank"
+  rel="noopener"
+>
+  {t.shared.send}
+</a>

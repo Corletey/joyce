@@ -2,6 +2,7 @@
 import HealthWarnings from '@/components/HealthWarnings.astro';
 import PageHead from '@/components/PageHead.astro';
 import PriceTable from '@/components/PriceTable.astro';
+import ShareLink from '@/components/ShareLink.astro';
 import { site } from '@/constants';
 import { languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -53,9 +54,12 @@ const trail = [
       {site.name}, {site.address.area}, {site.address.city}. {formatPhone(site.phone)}.{' '}
       {t.hours.label}.
     </p>
-    <button class="button button--white" type="button" data-print>
-      {text.print}
-    </button>
+    <div class="actions">
+      <button class="button button--white" type="button" data-print>
+        {text.print}
+      </button>
+      <ShareLink class="button button--leaf" title={t.shared.prices} />
+    </div>
   </PageHead>
   <div class="band contents">
     <div class="wrap">
@@ -88,7 +92,10 @@ const trail = [
 </BaseLayout>
 
 <style>
-  .button {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
     margin-top: var(--space-m);
   }
 
@@ -147,7 +154,7 @@ const trail = [
 
     .how,
     .contents,
-    .button {
+    .actions {
       display: none;
     }
 

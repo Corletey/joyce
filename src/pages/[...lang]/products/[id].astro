@@ -5,6 +5,7 @@ import HealthWarnings from '@/components/HealthWarnings.astro';
 import PriceSticker from '@/components/PriceSticker.astro';
 import ProductGrid from '@/components/ProductGrid.astro';
 import ProductPicture from '@/components/ProductPicture.astro';
+import ShareLink from '@/components/ShareLink.astro';
 import { SEARCH_PICTURE, SHOWN, site } from '@/constants';
 import { languagePaths, shopMessages, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -140,13 +141,16 @@ const notes = [
       ) : (
         <p class="options">{t.product.outOfStockLong}</p>
       )}
-      <a
-        href={whatsappUrl(site.phone, shopMessages.question(data.shopName))}
-        target="_blank"
-        rel="noopener"
-      >
-        {t.product.ask}
-      </a>
+      <p class="contact">
+        <a
+          href={whatsappUrl(site.phone, shopMessages.question(data.shopName))}
+          target="_blank"
+          rel="noopener"
+        >
+          {t.product.ask}
+        </a>
+        <ShareLink title={t.shared.product(data.name)} />
+      </p>
       {credit && (
         <p class="credit">
           {t.product.photoBy} <a href={credit.source}>{credit.name}</a>,{' '}
@@ -275,6 +279,12 @@ const notes = [
   .options .button {
     flex: none;
     min-width: var(--label);
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
   }
 
   .credit {
