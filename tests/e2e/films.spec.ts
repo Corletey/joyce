@@ -117,6 +117,81 @@ test('the camera travels from stop to stop and back, and always ends on a sharp 
   }
 });
 
+/**
+ * How much the colours of a film may differ from the still picture that takes its place, out of 255. The
+ * same picture scores about 5. Black edges or another camera position score far more.
+ */
+const ALIKE = 8;
+
+test('at each stop a film shows the same picture as the still one', async ({ page }) => {
+  await enter(page);
+  await page.goto('/');
+  const different = await page.evaluate(async (limit) => {
+    const shape = matchMedia('(max-aspect-ratio: 1/1)').matches ? 'tall' : 'wide';
+    const happens = (target: EventTarget, name: string) =>
+      new Promise((done) => target.addEventListener(name, done, { once: true }));
+    /** A picture reduced to a few dots, so that grain and small details do not count. */
+    const dots = async (source: ImageBitmapSource) => {
+      const size = 32;
+      const small = await createImageBitmap(source, {
+        resizeWidth: size,
+        resizeHeight: size,
+        resizeQuality: 'high',
+      });
+      const context = new OffscreenCanvas(size, size).getContext('2d')!;
+      context.drawImage(small, 0, 0);
+      return context.getImageData(0, 0, size, size).data;
+    };
+    const stillAt = async (place: Element) => {
+      const img = place.querySelector('img')!;
+      img.loading = 'eager';
+      await img.decode();
+      return dots(img);
+    };
+    const found: string[] = [];
+    const compare = async (
+      address: string,
+      places: Element[],
+      when: (stop: number, duration: number) => number,
+    ) => {
+      const film = Object.assign(document.createElement('video'), { muted: true, src: address });
+      await happens(film, 'loadeddata');
+      for (const [stop, place] of places.entries()) {
+        film.currentTime = when(stop, film.duration);
+        await happens(film, 'seeked');
+        const [a, b] = [await dots(film), await stillAt(place)];
+        // One value in four says how solid a dot is, and that is always the same.
+        const sum = a.reduce((total, value, index) => total + Math.abs(value - b[index]!), 0);
+        const difference = sum / (a.length * 0.75);
+        if (difference > limit)
+          found.push(`${address.split('/').pop()}, stop ${stop + 1}: ${difference.toFixed(1)}`);
+      }
+    };
+
+    const films = [...document.querySelectorAll('[data-film]')];
+    for (const film of films) {
+      const places = [...film.querySelectorAll('[data-still]')];
+      const stops: number[] = JSON.parse(
+        film.querySelector<HTMLElement>('[data-stage]')!.dataset.stops!,
+      );
+      const [ahead, back] = [...film.querySelectorAll('video')].map(
+        (video) => video.dataset[shape]!,
+      );
+      await compare(ahead!, places, (stop) => stops[stop]!);
+      await compare(back!, places, (stop, duration) => duration - stops[stop]!);
+    }
+    // The shutter starts on the closed shop and ends on the first picture of the home page.
+    const gate = document.querySelector('#age-gate')!;
+    await compare(
+      gate.querySelector('video')!.dataset[shape]!,
+      [gate, films[0]!.querySelector('[data-still]')!],
+      (stop, duration) => stop * duration,
+    );
+    return found;
+  }, ALIKE);
+  expect(different).toEqual([]);
+});
+
 test('nothing of the last scene shows through when a film leaves', async ({ page }) => {
   await enter(page);
   await page.goto('/');
