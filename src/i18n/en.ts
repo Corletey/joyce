@@ -112,10 +112,13 @@ export const en = {
     wear: 'How to wear it',
     ask: 'Ask about this on WhatsApp',
     more: (category: string) => `More from ${category.toLowerCase()}`,
-    title: (name: string) => `${name} in Kumasi`,
-    titleWithPrice: (name: string) => `${name} price in Kumasi`,
+    /** For search engines. People in Ghana type the name of a thing, then "price in Ghana". */
+    title: (name: string) => `${name} in Kumasi, Ghana`,
+    titleWithPrice: (name: string, price: string) => `${name} price in Ghana: ${price}`,
     askForPrice: 'Ask for the price',
-    metaEnd: "at Joyce's Choice, Bomso, Kumasi.",
+    description: (name: string, price: string, summary: string) =>
+      `${name}: ${price} at Joyce's Choice, Bomso, Kumasi. ${summary}`,
+    prices: (count: number) => `Our ${count === 1 ? 'price' : 'prices'} in Ghana cedis`,
   },
   /** The signs that fill the last places on a shelf. */
   signs: {
@@ -180,7 +183,7 @@ export const en = {
     removed: (name: string) => `Removed: ${name}.`,
   },
   home: {
-    title: "Joyce's Choice | Wine and spirits shop in Bomso, Kumasi",
+    title: "Wine and spirits shop in Bomso, Kumasi | Joyce's Choice",
     heading: 'Wine and spirits, close to home in Kumasi',
     lead: 'See every price, make your list, and pick it up in Sissanso, Bomso.',
     browse: 'Browse the shop',
@@ -226,7 +229,7 @@ export const en = {
     ordering: 'See how ordering works',
   },
   shop: {
-    title: 'Shop drinks and prices in Kumasi',
+    title: 'Order drinks online in Kumasi: wine, whisky, beer, malt',
     description:
       "Wine, whisky, spirits, beer, soft drinks, snacks, kente and clothes at Joyce's Choice in Bomso, Kumasi. See prices in cedis and send us your list.",
     heading: 'The whole shop',

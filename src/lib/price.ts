@@ -4,6 +4,7 @@ import type { Text } from '../i18n/en.ts';
 export interface Priced {
   price: number | null;
 }
+type PriceWords = Pick<Text, 'price' | 'formatLocale'>;
 
 /**
  * Shows whole cedis without decimals: GH₵90, GH₵1,250, GH₵7.50. The locale matters: French uses the
@@ -21,12 +22,14 @@ export function lowestPrice(options: readonly Priced[]): number | null {
 }
 
 /** Text for a price sticker. "From" appears only when the known prices differ. */
-export function priceLabel(
-  options: readonly Priced[],
-  t: Pick<Text, 'price' | 'formatLocale'>,
-): string {
+export function priceLabel(options: readonly Priced[], t: PriceWords): string {
   const lowest = lowestPrice(options);
   if (lowest === null) return t.price.ask;
   const varies = options.some((option) => option.price !== null && option.price !== lowest);
   return `${varies ? `${t.price.from} ` : ''}${formatPrice(lowest, t.formatLocale)}`;
+}
+
+/** The same in the middle of a sentence: "from GH₵75". */
+export function priceInSentence(options: readonly Priced[], t: PriceWords): string {
+  return priceLabel(options, t).replace(t.price.from, t.price.from.toLowerCase());
 }

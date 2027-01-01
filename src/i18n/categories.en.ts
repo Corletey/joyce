@@ -2,73 +2,73 @@
 export const categories = {
   wine: {
     title: 'Wine',
-    seoTitle: 'Wine in Kumasi: red, white and sweet',
+    seoTitle: 'Wine prices in Ghana cedis: red, white and sweet',
     description:
-      "Red, white, sweet and fruit-flavoured wines at Joyce's Choice in Bomso, Kumasi. See prices in cedis and send us your list.",
+      'Red, white, sweet and fruit-flavoured wine, with every price in Ghana cedis. Choose yours and send us your list: we are in Bomso, Kumasi.',
   },
   'alcohol-free-wine': {
-    title: 'Alcohol-free wine',
-    seoTitle: 'Alcohol-free and communion wine in Kumasi',
+    title: 'Non-alcoholic wine',
+    seoTitle: 'Non-alcoholic and communion wine prices in Ghana',
     description:
-      "Festival alcohol-free wine and San Simon communion wine at Joyce's Choice in Bomso, Kumasi. See prices in cedis and send us your list.",
+      'Festival non-alcoholic wine and San Simon communion wine, with prices in Ghana cedis. Send us your list: we are in Bomso, Kumasi.',
   },
   whisky: {
     title: 'Whisky',
-    seoTitle: 'Whisky prices in Kumasi',
+    seoTitle: 'Whisky prices in Ghana cedis, from Legend to Black Label',
     description:
-      "Johnnie Walker, Jack Daniel's, Black & White and more at Joyce's Choice, Kumasi. See prices in cedis and send us your list.",
+      "Johnnie Walker, Jack Daniel's, Black & White, Legend and more, with prices in Ghana cedis. Send us your list: we are in Bomso, Kumasi.",
   },
   spirits: {
     title: 'Spirits and liqueurs',
-    seoTitle: 'Baileys, Amarula, vodka, gin and rum in Kumasi',
+    seoTitle: 'Baileys, Amarula, vodka, gin and rum prices in Ghana',
     description:
-      "Baileys, Amarula, Smirnoff, Gordon's, Captain Morgan and Adega Velha at Joyce's Choice, Kumasi. See prices in cedis and send us your list.",
+      "Baileys, Amarula, Smirnoff, Gordon's, Captain Morgan and Adega Velha, with prices in Ghana cedis, at Joyce's Choice in Bomso, Kumasi.",
   },
   bitters: {
     title: 'Bitters',
-    seoTitle: 'Bitters in Kumasi: Orijin, Joy Dadi',
+    seoTitle: 'Bitters prices in Ghana cedis: Orijin and Joy Dadi',
     description:
-      "Orijin, Joy Dadi, Joy One Tym and Hi-Spid at Joyce's Choice in Bomso, Kumasi. See prices in cedis and send us your list.",
+      'Orijin, Joy Dadi, Joy One Tym and Hi-Spid, with prices in Ghana cedis. Send us your list: we are in Bomso, Kumasi.',
   },
   'beer-cider': {
     title: 'Beer, cider and mixes',
-    seoTitle: 'Beer, cider and mixed drinks in Kumasi',
+    seoTitle: 'Beer prices in Ghana cedis: Club, Guinness, Heineken',
     description:
-      "Guinness, Club, Heineken, Hunter's Gold, Bel Ice and more at Joyce's Choice in Bomso, Kumasi. Send us your list.",
+      "Club, Guinness, Heineken, Hunter's Gold, Bel Ice and more, by the bottle or the box, with prices in Ghana cedis. We are in Bomso, Kumasi.",
   },
   'soft-drinks': {
     title: 'Soft drinks',
-    seoTitle: 'Soft drinks, malt and juice in Kumasi',
+    seoTitle: 'Soft drinks prices in Ghana cedis: Coca-Cola and malt',
     description:
-      "Coca-Cola, Fanta, Sprite, Malta Guinness, Alvaro and juice at Joyce's Choice in Bomso, Kumasi. Send us your list.",
+      'Coca-Cola, Fanta, Sprite, Malta Guinness, Alvaro and juice, by the bottle, can or pack, with prices in Ghana cedis. We are in Bomso, Kumasi.',
   },
   water: {
     title: 'Water',
-    seoTitle: 'Bottled and sachet water in Kumasi',
+    seoTitle: 'Bottled and sachet water prices in Ghana cedis',
     description:
-      "Bel-Aqua, Perla, Awake, Mobile, Voltic Cool Pac, Special Ice, Pasky and Everpure water at Joyce's Choice in Bomso, Kumasi. Bottles, sachets and bags.",
+      'Bel-Aqua, Perla, Awake, Voltic Cool Pac, Mobile, Special Ice, Pasky and Everpure water in Bomso, Kumasi. Prices for bottles, packs, sachets and bags.',
   },
   'snacks-pantry': {
     title: 'Snacks and pantry',
-    seoTitle: 'Wafers, chocolate and snacks in Kumasi',
+    seoTitle: 'Golden Tree chocolate, wafers and Pringles prices in Ghana',
     description:
-      "Lago wafers, Golden Tree chocolate, Pringles, coffee and creamer at Joyce's Choice in Bomso, Kumasi.",
+      "Golden Tree chocolate, Lago wafers, Pringles, coffee and creamer, with prices in Ghana cedis, at Joyce's Choice in Bomso, Kumasi.",
   },
   toiletries: {
     title: 'Soap, care and home',
-    seoTitle: 'Soap, lip care and insect spray in Kumasi',
+    seoTitle: 'Soap, lip balm and insect spray prices in Ghana',
     description:
-      "Lux, Lifebuoy and Sunlight soap, Vaseline lip balm and Holy insect spray at Joyce's Choice in Bomso, Kumasi. Send us your list.",
+      'Lux, Lifebuoy and Sunlight soap, Vaseline lip balm and Holy insect spray, with prices in Ghana cedis. Send us your list: we are in Bomso, Kumasi.',
   },
   'kente-cloth': {
     title: 'Kente cloth',
-    seoTitle: 'Handwoven kente cloth and prices in Kumasi',
+    seoTitle: 'Kente prices in Kumasi, Ghana: plain, patterned, ombre',
     description:
-      "Kente woven by hand in Morso: plain, patterned and ombre, at Joyce's Choice in Bomso, Kumasi. See prices in cedis and ask us for today's colours.",
+      "Kente woven by hand in Morso: plain, patterned and ombre, with prices in Ghana cedis. Ask us for today's colours: we are in Bomso, Kumasi.",
   },
   clothes: {
     title: 'Clothes',
-    seoTitle: 'Dresses, kaftans and sets in Kumasi',
+    seoTitle: 'Dresses, kaftans and sets in Kumasi, with prices',
     description:
       "Dresses, kaftans with a scarf, a cotton shirt, chinos and sets at Joyce's Choice in Bomso, Kumasi. See prices in cedis and ask us about your size.",
   },

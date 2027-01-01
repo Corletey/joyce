@@ -15,7 +15,7 @@ import {
   productPath,
   type Product,
 } from '@/lib/catalogue';
-import { formatPrice, lowestPrice, priceLabel } from '@/lib/price';
+import { formatPrice, lowestPrice, priceInSentence, priceLabel } from '@/lib/price';
 import { breadcrumbData, productData } from '@/lib/structured-data';
 import { whatsappUrl } from '@/lib/whatsapp';
 
@@ -66,8 +66,12 @@ const notes = [
 ---
 
 <BaseLayout
-  title={price === null ? t.product.title(data.name) : t.product.titleWithPrice(data.name)}
-  description={`${data.name}. ${data.summary} ${priceText} ${t.product.metaEnd}`}
+  title={
+    price === null
+      ? t.product.title(data.name)
+      : t.product.titleWithPrice(data.name, priceInSentence(data.options, t))
+  }
+  description={t.product.description(data.name, priceText, data.summary)}
   image={images[0]}
   data={[productData(Astro.site!, path, data, images), breadcrumbData(Astro.site!, trail)]}
 >
@@ -94,27 +98,34 @@ const notes = [
       <h1>{data.name}</h1>
       <p class="summary">{data.summary}</p>
       {data.inStock ? (
-        <ul class="options">
-          {data.options.map((option) => (
-            <li>
-              <span>
-                {option.label}{' '}
-                <span class="amount">
-                  {option.price === null ? t.price.ask : formatPrice(option.price, t.formatLocale)}
+        <>
+          <p class="currency" id="prices-title">
+            {t.product.prices(data.options.length)}
+          </p>
+          <ul class="options" aria-labelledby="prices-title">
+            {data.options.map((option) => (
+              <li>
+                <span>
+                  {option.label}{' '}
+                  <span class="amount">
+                    {option.price === null
+                      ? t.price.ask
+                      : formatPrice(option.price, t.formatLocale)}
+                  </span>
                 </span>
-              </span>
-              <button
-                class="button"
-                type="button"
-                data-add={product.id}
-                data-option={option.id}
-                aria-label={`${t.product.add}: ${data.name}, ${option.label}`}
-              >
-                {t.product.add}
-              </button>
-            </li>
-          ))}
-        </ul>
+                <button
+                  class="button"
+                  type="button"
+                  data-add={product.id}
+                  data-option={option.id}
+                  aria-label={`${t.product.add}: ${data.name}, ${option.label}`}
+                >
+                  {t.product.add}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
       ) : (
         <p class="options">{t.product.outOfStockLong}</p>
       )}
@@ -215,6 +226,16 @@ const notes = [
 
   .options {
     margin-block: var(--space-m);
+  }
+
+  .currency {
+    margin-top: var(--space-m);
+    color: var(--words-soft);
+    font-size: var(--text-small);
+  }
+
+  .currency + .options {
+    margin-top: 0;
   }
 
   /* Long flavour names push the button to its own line on small phones. */
