@@ -8,14 +8,16 @@ import PostList from '@/components/PostList.astro';
 import VisitDetails from '@/components/VisitDetails.astro';
 import WallMenu from '@/components/WallMenu.astro';
 import { SHOWN } from '@/constants';
-import { languagePaths, useLanguage } from '@/i18n';
+import { DEFAULT_LANGUAGE, languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPosts } from '@/lib/blog';
 import { getProducts } from '@/lib/catalogue';
-import { shopData } from '@/lib/structured-data';
+import { shopData, siteData } from '@/lib/structured-data';
 
 export const getStaticPaths = languagePaths;
 const { lang, t, link } = useLanguage(Astro.url);
+// Search engines read the name of the site on its first page only, not in the folder of a language.
+const isFirst = lang === DEFAULT_LANGUAGE;
 const text = t.home;
 const products = await getProducts(lang);
 const posts = (await getPosts(lang)).slice(0, SHOWN.posts);
@@ -33,7 +35,12 @@ const rows = [
 ] as const;
 ---
 
-<BaseLayout title={text.title} description={t.description} data={[shopData(Astro.site!, t)]}>
+<BaseLayout
+  title={text.title}
+  description={t.description}
+  imageAlt={t.shared.front}
+  data={[shopData(Astro.site!, t), isFirst ? siteData(Astro.site!) : null]}
+>
   <Opening />
 
   <BottleSlider

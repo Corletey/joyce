@@ -1,8 +1,12 @@
 /** Facts about the business that may change. Words shown on screen live in src/i18n instead. */
 export const site = {
   name: "Joyce's Choice",
+  /** Other ways to write it, for search engines. */
+  otherNames: ["Joyce's Choice Wine & Spirits", 'Joyces Choice'],
   currency: 'GHS',
   currencySymbol: 'GH₵',
+  /** For search engines, in their language, which is English. */
+  payment: 'Mobile money, cash',
   /**
    * International format: +233 followed by nine digits.
    * `npm run build:production` refuses to run if the number is not valid.

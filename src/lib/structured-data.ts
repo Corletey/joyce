@@ -23,6 +23,7 @@ export function shopData(baseUrl: URL, t: Text) {
     // A wrong number in search results is worse than none.
     ...(isValidGhanaPhone(site.phone) && { telephone: site.phone }),
     currenciesAccepted: site.currency,
+    paymentAccepted: site.payment,
     address: {
       '@type': 'PostalAddress',
       streetAddress: `${site.address.area}. ${t.streets}`,
@@ -50,6 +51,17 @@ export function shopData(baseUrl: URL, t: Text) {
       })),
     ],
     ...(site.profiles.length > 0 && { sameAs: site.profiles }),
+  };
+}
+
+/** The name that search engines show above the address of the site. */
+export function siteData(baseUrl: URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    alternateName: [...site.otherNames, baseUrl.hostname],
+    url: baseUrl.href,
   };
 }
 
