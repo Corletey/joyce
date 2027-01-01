@@ -1,0 +1,22 @@
+---
+/** A question with its field, a note, and the words that appear when the answer cannot be right. */
+interface Props {
+  /** The name of the field. The field points to "<name>-note" and "<name>-mistake". */
+  name: string;
+  label: string;
+  mistake: string;
+  note?: string;
+}
+const { name, label, mistake, note } = Astro.props;
+---
+
+<div>
+  <label>
+    {label}
+    <slot />
+  </label>
+  {note && <p id={`${name}-note`}>{note}</p>}
+  <p class="mistake" id={`${name}-mistake`} data-mistake={name} hidden>
+    {mistake}
+  </p>
+</div>
