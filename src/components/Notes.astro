@@ -1,0 +1,39 @@
+---
+/** A few short notes side by side, each under a line of its own. */
+interface Props {
+  /** Read aloud in front of them. */
+  label: string;
+  notes: readonly { title: string; text: string }[];
+}
+const { label, notes } = Astro.props;
+---
+
+<section class="wrap section" aria-label={label}>
+  {notes.map(({ title, text }) => (
+    <div>
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </div>
+  ))}
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-fact)), 1fr));
+    gap: var(--space-xl) var(--space-l);
+  }
+
+  div {
+    padding-top: var(--space-s);
+    border-top: var(--stroke) solid var(--ink);
+  }
+
+  h3 {
+    font: 400 var(--text-subtitle) / 1.15 var(--font-display);
+  }
+
+  p {
+    margin-top: var(--space-xs);
+  }
+</style>
