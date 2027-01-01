@@ -222,7 +222,7 @@ export const en = {
     description:
       "Wine, whisky, spirits, beer, soft drinks, snacks, kente and clothes at Joyce's Choice in Bomso, Kumasi. See prices in cedis and send us your list.",
     heading: 'The whole shop',
-    lead: 'Prices are in Ghana cedis. Where you see "Ask price", send us a message.',
+    lead: 'All prices are in Ghana cedis. Add what you like to your list, then send it to us.',
     categories: 'Categories',
     everything: 'Everything',
     search: 'Search',
@@ -325,10 +325,6 @@ export const en = {
         answer:
           'Use the phone number shown on this site. You pay the shop directly, never on this site. We will never ask for your mobile money PIN, a code sent to your phone or your card details. If somebody does, it is a scam: stop, and call us.',
       },
-      {
-        ask: 'Why do some products say "Ask price"?',
-        answer: 'We are still adding those prices. Message or call us and we will tell you.',
-      },
     ],
   },
   ordering: {
@@ -340,7 +336,7 @@ export const en = {
     steps: [
       {
         title: 'Find your bottles',
-        text: 'Look along the shelves. The prices are on the board, and where one is missing you can ask us.',
+        text: 'Look along the shelves, or search for a name. The price is on the board under each one.',
       },
       {
         title: 'Make your list',
