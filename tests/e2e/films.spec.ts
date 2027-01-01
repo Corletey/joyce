@@ -20,6 +20,43 @@ test.describe('the shutter', () => {
     await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden');
   });
 
+  for (const film of ['with', 'without']) {
+    test(`ends where the first picture of the home page is, ${film} the film`, async ({ page }) => {
+      if (film === 'without') await page.route(FILMS, (route) => route.abort());
+      await page.goto('/', { waitUntil: 'networkidle' });
+      if (film === 'with') {
+        const video = page.locator('#age-gate video');
+        await expectLoaded(video);
+        // As on a slow phone, where the film is over before the picture has reached its place.
+        await video.evaluate((v: HTMLVideoElement) => (v.currentTime = v.duration - 0.1));
+      }
+      await expect(page.locator('[data-age-yes]')).toBeVisible();
+      // The place of both pictures at the moment in which the gate starts to fade.
+      const [gate, home] = await page.evaluate(
+        () =>
+          new Promise<string[]>((done) => {
+            const dialog = document.querySelector('#age-gate')!;
+            const placeOf = (img: Element) => {
+              const { x, y, width, height } = img.getBoundingClientRect();
+              const size = [x, y, width, height].map(Math.round).join(' ');
+              return `${size}, ${getComputedStyle(img).objectPosition}`;
+            };
+            new MutationObserver((_, observer) => {
+              if (!dialog.matches('.is-open')) return;
+              observer.disconnect();
+              done(
+                ['#age-gate img', '[data-stage] img'].map((s) =>
+                  placeOf(document.querySelector(s)!),
+                ),
+              );
+            }).observe(dialog, { attributeFilter: ['class'] });
+            document.querySelector<HTMLElement>('[data-age-yes]')!.click();
+          }),
+      );
+      expect(gate).toBe(home);
+    });
+  }
+
   test('never makes a visitor wait', async ({ page }) => {
     await page.route(FILMS, () => {
       // No answer, as on a connection that has stopped.

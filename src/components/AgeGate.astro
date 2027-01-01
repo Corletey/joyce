@@ -13,15 +13,17 @@ const { wide, tall } = film('shutter');
 ---
 
 <dialog id="age-gate" aria-labelledby="age-title">
-  <Scene name="closed" />
-  <video
-    data-wide={wide}
-    data-tall={tall}
-    muted
-    playsinline
-    preload="none"
-    aria-hidden="true"
-  ></video>
+  <div class="view" data-age-view>
+    <Scene name="closed" />
+    <video
+      data-wide={wide}
+      data-tall={tall}
+      muted
+      playsinline
+      preload="none"
+      aria-hidden="true"
+    ></video>
+  </div>
   <div class="sign">
     <div data-age-question>
       <h2 id="age-title">{t.age.question}</h2>
@@ -68,6 +70,18 @@ const { wide, tall } = film('shutter');
     }
   }
 
+  /* Browsers dim the page behind a dialog. It would turn brighter with a jump when the gate closes. */
+  dialog::backdrop {
+    background: none;
+  }
+
+  .view {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100%;
+    overflow: hidden;
+  }
+
   video {
     position: absolute;
     inset: 0;
@@ -102,6 +116,22 @@ const { wide, tall } = film('shutter');
 
   .is-opening video {
     opacity: 1;
+  }
+
+  /* On the home page the picture moves down while the shutter rolls up, and the header appears. */
+  .is-opening,
+  .is-open {
+    background: none;
+  }
+
+  .is-opening .view {
+    transition:
+      top var(--slow) var(--glide),
+      height var(--slow) var(--glide);
+  }
+
+  .is-opening video {
+    transition: object-position var(--slow) var(--glide);
   }
 
   .is-opening .sign {
