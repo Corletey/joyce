@@ -168,6 +168,8 @@ export const en = {
     english: 'Your message is written in English, because the shop works in English.',
     addOne: (name: string) => `Add one: ${name}`,
     removeOne: (name: string) => `Remove one: ${name}`,
+    remove: 'Remove',
+    removeAll: (name: string) => `Remove: ${name}`,
     /** Read aloud after a change, for people who cannot see the list. */
     changed: (name: string, quantity: number, total: string) =>
       `${name}: ${quantity}. Total ${total}.`,
