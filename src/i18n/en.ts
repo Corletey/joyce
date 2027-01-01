@@ -247,6 +247,19 @@ export const en = {
     count: (count: number) => `${count} ${count === 1 ? 'product' : 'products'}`,
     nothing: 'Nothing matches that search. Try a shorter word, or',
     askShop: 'ask the shop',
+    /** The answer to the question at the end of a section, such as "How much is a beer in Ghana?". */
+    answer: {
+      singles: (low: string, cheapest: string, high: string, dearest: string) =>
+        low === high
+          ? `In our shop in Bomso, Kumasi, you pay ${low}.`
+          : `In our shop in Bomso, Kumasi, you pay from ${low} for ${cheapest}, up to ${high} for ${dearest}.`,
+      packs: (low: string, cheapest: string, high: string, dearest: string) =>
+        low === high
+          ? `A full pack costs ${low} (${cheapest}).`
+          : `Full packs start at ${low} for ${cheapest}, and go up to ${high} for ${dearest}.`,
+    },
+    /** Blog posts about what stands on these shelves. */
+    posts: 'Read before you buy',
   },
   /** Every price on one page, to read, to print and to send. */
   prices: {
