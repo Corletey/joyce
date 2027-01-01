@@ -156,6 +156,8 @@ export const fr: Text = {
     english: 'Votre message est écrit en anglais, car la boutique travaille en anglais.',
     addOne: (name) => `Ajouter un : ${name}`,
     removeOne: (name) => `Retirer un : ${name}`,
+    remove: 'Retirer',
+    removeAll: (name) => `Retirer : ${name}`,
     changed: (name, quantity, total) => `${name} : ${quantity}. Total ${total}.`,
     removed: (name) => `Retiré : ${name}.`,
   },
