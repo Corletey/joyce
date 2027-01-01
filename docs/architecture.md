@@ -100,11 +100,16 @@ page is a slow one. This is what keeps the pages light:
   (`content-visibility` in `ProductGrid.astro`). `--under-shelf` in `tokens.css` tells it how much room to
   keep free, so that the page does not jump.
 - **Films come last,** as described above.
+- **Pictures and films of the shop keep only the detail that people can see.** With the settings in
+  `PHONE_QUALITY` (`src/lib/scenes.ts`) and `SHAPES` (`studio/pack.mjs`) the files are between a third and
+  a half lighter, and look the same on a screen. After a change, compare the old and the new file at full
+  size.
 
-`tests/e2e/weight.spec.ts` fails when a page becomes heavier than it should be. To see how a page feels on
-a slow phone, build the site, run `npm run preview`, open it in Google Chrome and start Lighthouse from the
-developer tools. On 31 December 2026 the pages we measured scored between 92 and 100 out of 100 for speed,
-on a simulated phone with slow mobile data.
+`tests/e2e/weight.spec.ts` fails when a page, or the first visit to the home page, becomes heavier than it
+should be. To see how a page feels on a slow phone, build the site, run `npm run preview`, open it in Google
+Chrome and start Lighthouse from the developer tools. On 1 January 2027, on a simulated phone with slow
+mobile data, the home page scored between 87 and 92 out of 100 for speed, the shop 99 and the page of a
+product 100. The same page can differ by several points from one run to the next, so measure more than once.
 
 ## Growing
 
