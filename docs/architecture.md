@@ -71,7 +71,11 @@ The shop front, the bottles on the counter and the crates are 3D scenes, rendere
   a yes to that question, a page that is complete, and a visitor who is less than one and a half screens
   away. The videos that run backwards also wait until the camera has left its first stop.
 - People who prefer less motion, save data or have a very slow connection never download a film. For them
-  the still pictures fade into each other. The same happens when a film does not arrive.
+  the still pictures fade into each other. The same happens when a film does not arrive, does not start
+  within one and a half seconds, or is stopped by the phone. Some iPhones say that a film is ready and then
+  never play it, so nothing on the page may wait for a film without a limit. After one film that does not
+  play, the page cancels the others. An iPhone in low power mode refuses every film that was not started by a
+  press, and its owner would pay for several megabytes of nothing.
 
 ## Before a page is ready, and when something fails
 
@@ -100,9 +104,9 @@ page is a slow one. This is what keeps the pages light:
   `--shelf-card` or `--shelf-product` in `tokens.css`, change it there as well.
 - **The cedi sign has a file of its own.** In the fonts it sits among hundreds of rare letters, which every
   price would bring in. See [src/assets/letters](../src/assets/letters/README.md).
-- **Products further down are not drawn yet.** The browser skips their cards until they come near
-  (`content-visibility` in `ProductGrid.astro`). `--under-shelf` in `tokens.css` tells it how much room to
-  keep free, so that the page does not jump.
+- **Pictures further down load when the visitor comes near.** We do not use `content-visibility`, which
+  skips whole cards until then. It saved no time in Chrome on a slow phone, and in Safari the pictures of a
+  shelf only started to load when the shelf was already on the screen.
 - **Films come last,** as described above.
 - **Pictures and films of the shop keep only the detail that people can see.** With the settings in
   `PHONE_QUALITY` (`src/lib/scenes.ts`) and `SHAPES` (`studio/pack.mjs`) the files became 30 to 45 percent

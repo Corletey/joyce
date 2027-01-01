@@ -30,7 +30,9 @@ This file follows [Keep a Changelog](https://keepachangelog.com) and the project
 - A party drinks calculator. Visitors choose the bottles, see what they cost together and put them all on
   their list with one press. It counts in full packs where the shop sells them.
 - Pictures in the size in which each screen shows them, films that load only when they are needed, and a
-  test that stops a page from becoming heavy.
+  test that stops a page from becoming heavy. A phone that does not play our films is not asked to load
+  more of them, and never keeps its owner waiting at the door.
+- Tests of searching and ordering in the engine of Safari, which every browser on an iPhone uses.
 - Hosting on Cloudflare Pages, at a free address with only the shop's name, and a guide to protecting the
   site from robots and scams. Robots are told that nobody may train AI on the site.
 - Search engine data, sitemap and link previews.
