@@ -32,7 +32,13 @@ export interface OrderDetails {
   note: string;
 }
 
-const oneLine = (text: string, limit: number) => text.replace(/\s+/g, ' ').trim().slice(0, limit);
+/** The limit can cut an emoji in two, and no address can hold half of one. */
+const oneLine = (text: string, limit: number) =>
+  text
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, limit)
+    .replace(/\p{Cs}/gu, '');
 
 /** Turns a basket into a message the shop can read at a glance. Always in English: see the words. */
 export function orderMessage(lines: readonly ResolvedLine[], details: OrderDetails): string {

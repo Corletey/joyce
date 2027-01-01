@@ -8,16 +8,22 @@ Source: FDA, _Guidelines for Advertisement of Regulated Products_, FDA/DRI/DMS/G
 
 ## What the site does
 
-| Guideline                                               | On the site                                                                                 |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| 3.11.2: four health warnings                            | In the footer of every page and beside alcoholic products. French pages show both languages |
-| 3.11.5: at the bottom, at least 30% of the largest text | `--text-warning` in `tokens.css` is tied to the largest heading                             |
-| 3.12: no appeal to people under 18                      | Age check before entry                                                                      |
+| Guideline                                               | On the site                                                                                      |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 3.11.2: four health warnings                            | In the footer of every shop page and beside alcoholic products. French pages show both languages |
+| 3.11.5: at the bottom, at least 30% of the largest text | `--text-warning` in `tokens.css` is tied to the largest heading                                  |
+| 3.12: no appeal to people under 18                      | Age check before entry                                                                           |
+
+**The page that the guests of a customer open, `/invited/`, is different.** Children are invited to weddings
+and outdoorings too, so it does not ask for an age. In return it shows no drinks, no prices and no list, and
+every link on it leads to a page that does ask. A test checks this. Keep drinks away from that page.
 
 ## What the owner should confirm with the FDA
 
 - **Whether the site and any flyers or videos need approval before use.** The guidelines define an
   advertisement broadly, and the definition includes price lists and social media.
+- Whether the name of the shop may stand in small letters on an invitation and on a label for souvenirs,
+  which children can see too. Neither says anything about drinks.
 - Whether the shop's licences cover taking orders by WhatsApp, text message and phone, and sending drinks
   out with a rider.
 
@@ -85,8 +91,10 @@ covered, and how to join the register of permitted users.
 
 ## Personal data
 
-The site collects none. The age answer and the list stay in the visitor's browser. Adding analytics,
-forms or accounts changes that: update the privacy page first and check the duties under the Data
+The site collects none. The age answer and the list stay in the visitor's browser. An invitation stays in
+its link, which browsers do not send to us, and labels are drawn on the visitor's own device: see
+[decision 0007](decisions/0007-invitations-live-in-their-link.md). Adding analytics, accounts or a form that
+sends something to a server changes that: update the privacy page first and check the duties under the Data
 Protection Act, 2012 (Act 843).
 
 ## Product photos

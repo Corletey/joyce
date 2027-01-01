@@ -11,7 +11,12 @@ export const GET: APIRoute<{ lang: Language }> = async ({ props }) => {
     .filter(({ data }) => data.inStock)
     .map(({ id, data }) => {
       const forShop = productTexts[DEFAULT_LANGUAGE][id]!.options;
-      const options = data.options.map((option) => ({ ...option, shopLabel: forShop[option.id]! }));
+      const options = data.options.map(({ id: size, label, price }) => ({
+        id: size,
+        label,
+        shopLabel: forShop[size]!,
+        price,
+      }));
       return { id, name: data.name, shopName: data.shopName, options };
     });
   return Response.json(items);

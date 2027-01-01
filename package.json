@@ -17,6 +17,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:iphone": "playwright test --config playwright.iphone.config.ts",
     "check:translations": "node scripts/check-translations.ts",
     "check:launch": "node scripts/check-launch.ts",
     "build:production": "node scripts/check-translations.ts && node scripts/check-launch.ts --strict && astro build"

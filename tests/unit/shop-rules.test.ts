@@ -4,9 +4,11 @@ import { describe, expect, it } from 'vitest';
 import {
   addToBasket,
   basketTotal,
+  fillBasket,
   parseBasket,
   resolveBasket,
   setQuantity,
+  type BasketLine,
 } from '../../src/lib/basket.ts';
 import {
   FILM,
@@ -20,16 +22,25 @@ import {
 import { en } from '../../src/i18n/en.ts';
 import { fr } from '../../src/i18n/fr.ts';
 import { languageOf, localPath, plainPath } from '../../src/i18n/languages.ts';
-import { panelAt, speedFor, stopAt } from '../../src/lib/film.ts';
+import { panelAt, speedFor, standingFor, stopAt } from '../../src/lib/film.ts';
 import { daysAfter, openStatus } from '../../src/lib/hours.ts';
 import { formatPhone, isValidGhanaPhone } from '../../src/lib/phone.ts';
 import { dayName, pickupDays } from '../../src/lib/pickup.ts';
 import { pictureSizes } from '../../src/lib/pictures.ts';
 import { formatPrice, priceLabel } from '../../src/lib/price.ts';
 import { matchesSearch } from '../../src/lib/search.ts';
+import { siteAddress } from '../../src/lib/site-address.ts';
 import { productData } from '../../src/lib/structured-data.ts';
 import { findDrinks, type Candidate } from '../../src/lib/drink-finder.ts';
-import { crateCount, planParty } from '../../src/lib/party.ts';
+import {
+  costOf,
+  crateCount,
+  inWords,
+  linesFor,
+  PARTY_KINDS,
+  partyChoices,
+  planParty,
+} from '../../src/lib/party.ts';
 import { findGaps, onlyInOne, plainFrenchSpaces } from '../../src/lib/translations.ts';
 import { orderMessage, smsUrl, whatsappUrl } from '../../src/lib/whatsapp.ts';
 
@@ -51,6 +62,38 @@ const catalogue = [
     ],
   },
 ];
+
+const products = readdirSync('src/content/products').map((file) => ({
+  ...(JSON.parse(readFileSync(join('src/content/products', file), 'utf8')) as {
+    category: string;
+    options: { id: string; price: number | null; pack?: { of: string; count: number } }[];
+  }),
+  id: file.replace('.json', ''),
+}));
+
+it('packs hold as many as their name says', () => {
+  const packs = products.flatMap(({ id, options }) =>
+    options.flatMap((option) => {
+      const [, count] = /^(?:pack|box|bag)-of-(\d+)/.exec(option.id) ?? [];
+      return count
+        ? [{ name: `${id}, ${option.id}`, count: Number(count), pack: option.pack }]
+        : [];
+    }),
+  );
+  expect(packs.length).toBeGreaterThan(0);
+  expect(packs.filter(({ count, pack }) => pack?.count !== count)).toEqual([]);
+});
+
+// It happens when only the price of one is changed.
+it('packs never cost more than the same goods one by one', () => {
+  const tooDear = products.flatMap(({ id, options }) =>
+    options.flatMap(({ id: size, price, pack }) => {
+      const single = options.find((option) => option.id === pack?.of)?.price;
+      return pack && single && price && price > pack.count * single ? [`${id}, ${size}`] : [];
+    }),
+  );
+  expect(tooDear).toEqual([]);
+});
 
 describe('phone', () => {
   it('accepts nine digits after +233 and nothing else', () => {
@@ -89,10 +132,82 @@ describe('basket', () => {
     expect(lines[0]?.quantity).toBe(MAX_QUANTITY);
     expect(setQuantity(lines, 'gin', 'bottle', 0)).toEqual([]);
   });
+  describe('when a plan fills it', () => {
+    const malt = { productId: 'malt', optionId: 'pack', quantity: 12 };
+    const cola = { productId: 'cola', optionId: 'can', quantity: 150 };
+    const party = (...lines: BasketLine[]) => ({ plan: 'party', lines }) as const;
+    const souvenirs = (...lines: BasketLine[]) => ({ plan: 'souvenirs', lines }) as const;
+
+    it('takes the new answer in the place of the old one, also in a later visit', () => {
+      const once = fillBasket([], party(malt));
+      expect(once).toEqual([{ ...malt, planned: { party: 12 } }]);
+      const later = parseBasket(JSON.stringify(once));
+      expect(fillBasket(later, party(malt))).toEqual(once);
+      expect(fillBasket(later, party(cola))).toEqual([{ ...cola, planned: { party: 150 } }]);
+    });
+    it('keeps what customers put there on their own', () => {
+      const gin = { productId: 'gin', optionId: 'bottle', quantity: 1 };
+      const own = [gin, { ...malt, quantity: 30 }];
+      const filled = fillBasket(own, party(malt));
+      expect(filled).toEqual([gin, { ...malt, quantity: 42, planned: { party: 12 } }]);
+      expect(fillBasket(filled, party(cola))).toEqual([
+        ...own,
+        { ...cola, planned: { party: 150 } },
+      ]);
+    });
+    it('follows what customers change by hand afterwards', () => {
+      const filled = fillBasket([], party(malt));
+      const more = setQuantity(filled, 'malt', 'pack', 15);
+      expect(fillBasket(more, party(malt))[0]?.quantity).toBe(15);
+      expect(fillBasket(more, party(cola))[0]).toEqual({ ...malt, quantity: 3 });
+      const fewer = setQuantity(filled, 'malt', 'pack', 5);
+      expect(fillBasket(fewer, party(malt))).toEqual(filled);
+    });
+    it('lets the drinks and the souvenirs of one event stand side by side', () => {
+      const water = { productId: 'water', optionId: 'bottle', quantity: 50 };
+      const gifts = { ...water, quantity: 25 };
+      const both = fillBasket(fillBasket([], party(malt, water)), souvenirs(gifts));
+      const planned = { party: 50, souvenirs: 25 };
+      expect(both).toEqual([
+        { ...malt, planned: { party: 12 } },
+        { ...water, quantity: 75, planned },
+      ]);
+      // Either plan can change its mind without touching the other, in this visit and in the next.
+      const later = parseBasket(JSON.stringify(both));
+      expect(fillBasket(later, souvenirs(gifts))).toEqual(both);
+      expect(fillBasket(later, souvenirs())).toEqual(fillBasket([], party(malt, water)));
+      expect(fillBasket(later, party())).toEqual(fillBasket([], souvenirs(gifts)));
+    });
+    it('never takes away what the other plan still needs', () => {
+      const water = { productId: 'water', optionId: 'bottle', quantity: 50 };
+      const gifts = { ...water, quantity: 25 };
+      const both = fillBasket(fillBasket([], party(water)), souvenirs(gifts));
+      // The customer has made the 75 smaller by hand, and the party needs all that is left.
+      for (const quantity of [20, 35]) {
+        const fewer = setQuantity(both, 'water', 'bottle', quantity);
+        expect(fillBasket(fewer, souvenirs())).toEqual([
+          { ...water, quantity, planned: { party: quantity } },
+        ]);
+      }
+      // Nobody can order more than the list holds, even if two plans ask for it.
+      const many = { ...water, quantity: MAX_QUANTITY };
+      const full = fillBasket(fillBasket([], party(many)), souvenirs(many));
+      expect(full[0]?.quantity).toBe(MAX_QUANTITY);
+      expect(fillBasket(full, souvenirs())).toEqual(fillBasket([], party(many)));
+    });
+  });
   it('drops damaged saved data', () => {
     expect(parseBasket('not json')).toEqual([]);
     expect(parseBasket('{"a":1}')).toEqual([]);
     expect(parseBasket('[null,{"productId":"gin","optionId":"bottle","quantity":-1}]')).toEqual([]);
+  });
+  it('keeps the goods when only the note about the plans is damaged', () => {
+    const gin = { productId: 'gin', optionId: 'bottle', quantity: 2 };
+    for (const planned of [{ party: '2' }, { party: 0 }, { other: 1 }, null, 2, 'party'])
+      expect(parseBasket(JSON.stringify([{ ...gin, planned }]))).toEqual([gin]);
+    const planned = { party: 1, souvenirs: -1, other: 1 };
+    const saved = JSON.stringify([{ ...gin, planned, price: 1 }]);
+    expect(parseBasket(saved)).toEqual([{ ...gin, planned: { party: 1 } }]);
   });
   it('drops products no longer sold and totals only known prices', () => {
     const lines = resolveBasket(
@@ -171,6 +286,12 @@ describe('WhatsApp order', () => {
     expect(smsUrl('+233244000111', 'Black & White')).toBe(
       'sms:+233244000111?&body=Black%20%26%20White',
     );
+  });
+  it('can be sent when the limit cuts an emoji in two', () => {
+    const note = 'x'.repeat(ORDER_LIMITS.note - 1);
+    const text = orderMessage([], { ...details, note: `${note}🍾` });
+    expect(new URL(whatsappUrl('+233244000111', text)).searchParams.get('text')).toContain(note);
+    expect(smsUrl('+233244000111', text)).toContain(note);
   });
   it('encodes the message safely', () => {
     const url = new URL(whatsappUrl('+233244000111', 'Black & White?\nYes'));
@@ -278,6 +399,20 @@ describe('films', () => {
   it('run at their own speed for the last stop and faster when there is more to catch up', () => {
     expect([1, 2, 9, -1, -2].map(speedFor)).toEqual([1, 2, FILM.fastest, 1, 2]);
   });
+  it('that stand still are timed in the same way on slow and fast screens', () => {
+    for (const perSecond of [30, 60, 120]) {
+      let standing = 0;
+      for (let picture = 0; picture < perSecond; picture += 1)
+        standing = standingFor(standing, false, 1000 / perSecond);
+      // One second has passed.
+      expect(standing).toBeCloseTo(1000);
+    }
+  });
+  it('are not given up because they move again or the page was out of sight', () => {
+    const hour = 3_600_000;
+    expect(standingFor(FILM.start - 1, true, FILM.gap)).toBe(0);
+    expect(standingFor(0, false, hour)).toBeLessThan(FILM.start);
+  });
   it('know the last stop that they have reached', () => {
     const stops = [0.1, 1.5, 2.9];
     expect([0, 0.1, 1.49, 1.5, 9].map((seconds) => stopAt(seconds, stops))).toEqual([
@@ -337,6 +472,24 @@ describe('structured data', () => {
   });
 });
 
+describe('address of the site', () => {
+  const build = 'https://0a1b2c3d.fixture-shop.pages.dev';
+  it('is the one for customers, not the one of a single build', () => {
+    expect(siteAddress({ CF_PAGES_URL: build })).toBe('https://fixture-shop.pages.dev');
+    // In case Cloudflare leaves out the part for the build one day.
+    expect(siteAddress({ CF_PAGES_URL: 'https://fixture-shop.pages.dev' })).toBe(
+      'https://fixture-shop.pages.dev',
+    );
+  });
+  it("is the shop's own domain once there is one", () => {
+    const own = 'https://fixture-shop.example';
+    expect(siteAddress({ SITE_URL: own, CF_PAGES_URL: build })).toBe(own);
+  });
+  it('is unknown on a computer that nobody told', () => {
+    expect(siteAddress({})).toBeUndefined();
+  });
+});
+
 describe('drink finder', () => {
   const drink = (id: string, category: string, price: number | null): Candidate => ({
     id,
@@ -392,6 +545,54 @@ describe('party calculator', () => {
   });
   it('gives everybody water and something soft', () => {
     expect(planParty(party)).toMatchObject({ soft: 150, water: 100 });
+  });
+  it('counts one bottle and several in words that fit', () => {
+    expect([1, 2].map(en.party.lines.spirits)).toEqual(['bottle of spirits', 'bottles of spirits']);
+    expect([0, 1, 2].map(fr.party.lines.wine)).toEqual([
+      'bouteille de vin',
+      'bouteille de vin',
+      'bouteilles de vin',
+    ]);
+  });
+
+  const sizes = (packPrice: number) => [
+    { id: 'bottle', label: 'Bottle', price: 7, forParty: true },
+    {
+      id: 'pack',
+      label: 'Pack',
+      price: packPrice,
+      forParty: true,
+      pack: { of: 'bottle', count: 12 },
+    },
+    { id: 'litre', label: '1 litre', price: 35, forParty: false },
+    { id: 'can', label: 'Can', price: null, forParty: true },
+  ];
+  const buy = (bottles: number, packPrice = 84) => {
+    const [choice] = partyChoices('cola', sizes(packPrice));
+    const lines = linesFor(bottles, choice!);
+    return [inWords(lines).replaceAll('\u00a0', ' '), costOf(lines)];
+  };
+  it('offers the sizes for a party that have a price, each with its pack', () => {
+    const choices = partyChoices('cola', sizes(84));
+    expect(choices.map(({ optionId, pack }) => [optionId, pack?.optionId])).toEqual([
+      ['bottle', 'pack'],
+    ]);
+  });
+  it('buys full packs, and single bottles for the rest', () => {
+    expect(buy(150)).toEqual(['12 × Pack + 6 × Bottle', 1050]);
+    expect(buy(24)).toEqual(['2 × Pack', 168]);
+    expect(buy(5)).toEqual(['5 × Bottle', 35]);
+    expect(buy(0)).toEqual(['', 0]);
+  });
+  it('buys one more pack when that costs no more than the single bottles', () => {
+    expect(buy(23, 60)).toEqual(['2 × Pack', 120]);
+    expect(buy(20, 60)).toEqual(['1 × Pack + 8 × Bottle', 116]);
+  });
+  it('starts with bottles that the shop sells', () => {
+    for (const { id, categories } of PARTY_KINDS) {
+      const { category } = products.find((product) => product.id === PARTY.suggest[id])!;
+      expect(categories).toContain(category);
+    }
   });
   it('draws a crate for every full or started crate of bottles', () => {
     const { wine } = PARTY.crate;
@@ -492,6 +693,8 @@ describe('design tokens', () => {
     ['ink-soft', 'shelf'],
     ['ink-soft', 'shade'],
     ['awning-deep', 'shelf'],
+    ['awning-deep', 'sun-pale'],
+    ['ink-soft', 'sun-pale'],
     ['wall-deep', 'shelf'],
     ['shelf', 'awning'],
     ['shelf', 'awning-deep'],

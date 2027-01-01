@@ -1,6 +1,8 @@
 import { site } from '../constants/index.ts';
 
-const clock = (hour: number) => `${hour % 12 || 12}${hour < 12 ? 'am' : 'pm'}`;
+const twoDigits = (minutes: number) => String(minutes).padStart(2, '0');
+const clock = (hour: number, minutes = 0) =>
+  `${hour % 12 || 12}${minutes ? `:${twoDigits(minutes)}` : ''}${hour < 12 ? 'am' : 'pm'}`;
 /**
  * Built from the constants, so a change of hours reaches every sentence. The spaces between the hours
  * are fixed ones, which keep "9am to 8pm" on one line.
@@ -70,6 +72,8 @@ export const en = {
     call: (phone: string) => `Call ${phone}`,
     directions: 'Get directions',
     party: 'How many bottles',
+    invitation: 'Make an invitation',
+    labels: 'Souvenir labels',
     about: 'About the shop',
     privacy: 'Privacy',
     top: 'Back to top',
@@ -168,6 +172,8 @@ export const en = {
     english: 'Your message is written in English, because the shop works in English.',
     addOne: (name: string) => `Add one: ${name}`,
     removeOne: (name: string) => `Remove one: ${name}`,
+    remove: 'Remove',
+    removeAll: (name: string) => `Remove: ${name}`,
     /** Read aloud after a change, for people who cannot see the list. */
     changed: (name: string, quantity: number, total: string) =>
       `${name}: ${quantity}. Total ${total}.`,
@@ -207,9 +213,11 @@ export const en = {
     },
     pick: 'Help me pick one',
     hosting: 'How many people are coming?',
-    hostingLead: 'Move the slider and watch the crates stack up.',
+    hostingLead:
+      'Move the slider and watch the crates stack up. Choose the bottles on the next page, and your list fills itself.',
     hostingGuests: 'Guests',
     hostingButton: 'Work it out properly',
+    hostingInvite: 'Invite your guests',
     wall: 'What we sell',
     come: 'Pass by on your way home',
     comeLead: `The light is on until ${clock(site.hours.closes)}.`,
@@ -222,7 +230,7 @@ export const en = {
     description:
       "Wine, whisky, spirits, beer, soft drinks, snacks, kente and clothes at Joyce's Choice in Bomso, Kumasi. See prices in cedis and send us your list.",
     heading: 'The whole shop',
-    lead: 'Prices are in Ghana cedis. Where you see "Ask price", send us a message.',
+    lead: 'All prices are in Ghana cedis. Add what you like to your list, then send it to us.',
     categories: 'Categories',
     everything: 'Everything',
     search: 'Search',
@@ -278,10 +286,27 @@ export const en = {
     drinkers: 'Guests who drink alcohol:',
     each: 'Alcoholic drinks for each of them',
     spirits: 'Serve spirits as well as wine',
-    wineLine: 'bottles of wine',
-    spiritsLine: 'bottles of spirits',
-    softLine: 'malts and soft drinks',
-    waterLine: 'bottles of water',
+    /** The words after each number. */
+    lines: {
+      wine: (count: number) => `${count === 1 ? 'bottle' : 'bottles'} of wine`,
+      spirits: (count: number) => `${count === 1 ? 'bottle' : 'bottles'} of spirits`,
+      soft: (count: number): string =>
+        count === 1 ? 'malt or soft drink' : 'malts and soft drinks',
+      water: (count: number) => `${count === 1 ? 'bottle' : 'bottles'} of water`,
+    },
+    choose: 'Choose the bottles, and your list fills itself',
+    kinds: {
+      wine: 'Wine',
+      spirits: 'Spirits',
+      soft: 'Malts and soft drinks',
+      water: 'Water',
+    },
+    leaveOut: 'Leave this out',
+    together: 'All together',
+    fill: 'Put it all on my list',
+    /** The phone number follows it. */
+    tooMany: (most: number) =>
+      `One list holds up to ${most} of each thing. For a party this big, call us and we put the order together with you:`,
     how: 'How we worked it out',
     howText: (glasses: number, measures: number) =>
       `A 750 ml bottle of wine pours ${glasses} glasses, and a 750 ml bottle of spirits pours ${measures} measures of 30 ml. If you serve both, we count 3 in every 10 alcoholic drinks as spirits. Everybody gets a bottle of water and a soft drink, and guests who are not drinking alcohol get a second soft drink.`,
@@ -292,6 +317,223 @@ export const en = {
     tips: 'Read more tips on wine for a party',
     chooseWine: 'Choose the wine',
     chooseSoft: 'Choose soft drinks',
+  },
+  /** The three pages for people who plan an event. */
+  planning: {
+    label: 'Plan an event',
+    bottles: 'Bottles',
+    invitation: 'Invitation',
+    labels: 'Souvenirs',
+  },
+  /** The page on which a host makes an invitation. */
+  invitation: {
+    title: 'Free invitation page for a wedding, funeral or party',
+    description:
+      'Type the names, the day, the place and the programme, and send the invitation on WhatsApp. Guests answer there too. Free, from our shop in Kumasi.',
+    heading: 'Invite your people',
+    lead: 'Fill this in and your guests get a page of their own. You send it on WhatsApp, and they answer there. It costs nothing.',
+    kind: 'What are you planning?',
+    names: 'Names, in big letters',
+    date: 'Day',
+    place: 'Place',
+    placeExample: 'Hall or house, and the area',
+    programme: 'Programme',
+    programmeNote: 'Change whatever you like. Lines that you leave empty do not appear.',
+    time: (line: number) => `Time, line ${line}`,
+    what: (line: number) => `What happens, line ${line}`,
+    phone: 'Your WhatsApp number (optional)',
+    phoneExample: '024 400 0111',
+    phoneNote:
+      'The answers then come straight to you. Everybody who has the link can see the number.',
+    mistakes: {
+      names: 'Please type the names. A web address or a phone number cannot stand here.',
+      date: 'Please choose a day that is still to come.',
+      place: 'Please type the place. A web address or a phone number cannot stand here.',
+      programme:
+        'Please type what happens at every time. A web address or a phone number cannot stand here.',
+      phone: 'This does not look like a phone number. Check it, or leave it out.',
+    },
+    preview: 'What your guests see',
+    send: 'Send it on WhatsApp',
+    copy: 'Copy the link',
+    copied: 'Copied',
+    see: 'Open it as a guest',
+    /** What WhatsApp sends along with the link. "what" is such as "You are invited". */
+    message: (what: string, names: string, day: string) =>
+      `${what}: ${names}, ${day}.\nSee the details and tell us if you are coming:`,
+    notes: [
+      {
+        title: 'Look at it once more',
+        text: 'An invitation that is on its way cannot be changed any more. If something is wrong, make a new one and send that.',
+      },
+      {
+        title: 'We keep no copy',
+        text: 'Everything you type is inside the link itself. It does not reach us, so only you and your guests know it.',
+      },
+      {
+        title: 'The link is the key',
+        text: 'Everybody who has the link can open the invitation, also when a guest passes it on.',
+      },
+    ],
+    /** One kind of event each. The names are examples, and "above" and "below" stand around them. */
+    kinds: {
+      wedding: {
+        name: 'Wedding',
+        above: 'You are invited',
+        example: 'Esi and Kwame',
+        below: 'are getting married',
+        programme: {
+          '10:00': 'Ceremony',
+          '12:30': 'Photographs',
+          '13:00': 'Reception',
+          '17:00': 'Close',
+        },
+      },
+      engagement: {
+        name: 'Engagement',
+        above: 'You are invited',
+        example: 'Akua and Yaw',
+        below: 'are getting engaged',
+        programme: {
+          '09:00': 'Families arrive',
+          '09:30': 'Introductions',
+          '10:30': 'Presentation of gifts',
+          '12:00': 'Lunch',
+        },
+      },
+      outdooring: {
+        name: 'Outdooring',
+        above: 'You are invited',
+        example: 'Baby Nhyira',
+        below: 'is being outdoored',
+        programme: {
+          '07:00': 'Naming',
+          '09:00': 'Prayers and thanks',
+          '10:00': 'Food and photographs',
+        },
+      },
+      birthday: {
+        name: 'Birthday',
+        above: 'Birthday',
+        example: 'Mawuli at 40',
+        below: 'Come and celebrate with us',
+        programme: {
+          '16:00': 'Guests arrive',
+          '17:00': 'Food',
+          '18:00': 'Cake',
+          '19:00': 'Dancing',
+        },
+      },
+      funeral: {
+        name: 'Funeral',
+        above: 'Celebration of life',
+        example: 'Nana Adwoa',
+        below: 'Come and say farewell with us',
+        programme: {
+          '07:00': 'Filing past',
+          '09:00': 'Burial service',
+          '11:00': 'Interment',
+          '12:30': 'Reception',
+        },
+      },
+      party: {
+        name: 'Party',
+        above: 'You are invited',
+        example: 'Our end of year party',
+        below: 'Come and celebrate with us',
+        programme: {
+          '17:00': 'Guests arrive',
+          '18:00': 'Food',
+          '19:00': 'Music',
+        },
+      },
+    },
+  },
+  /** The page that the guests open. Some are children, so nothing here is about drinks. */
+  invited: {
+    title: 'An invitation for you',
+    description: 'Open it to see who, when and where, and to say if you are coming.',
+    starts: (time: string) => `From ${time}`,
+    map: 'Show it on a map',
+    programme: 'Programme',
+    chairs: 'How many chairs shall we keep for you?',
+    fewer: 'One chair fewer',
+    more: 'One chair more',
+    name: 'Your name (optional)',
+    coming: (people: number): string => (people === 1 ? 'I am coming' : 'We are coming'),
+    notComing: (people: number): string =>
+      people === 1 ? 'Sorry, I cannot come' : 'Sorry, we cannot come',
+    answer: 'Your answer opens in WhatsApp, already written. You press send.',
+    chooseHost: 'WhatsApp asks who should get it: choose the person who invited you.',
+    /** Two lines of the answer. */
+    message: {
+      chairs: (count: number) => `Chairs: ${count}`,
+      name: (name: string) => `Name: ${name}`,
+    },
+    past: 'This day has passed.',
+    broken: 'This link is not complete',
+    brokenText:
+      'A part of it got lost on the way. Ask the person who invited you to send it once more.',
+    credit: (shop: string) => `The host wrote this invitation. ${shop} only lends the page.`,
+    own: 'Planning something too?',
+    ownLink: 'Make your own invitation, free',
+    noScript:
+      'This invitation needs JavaScript, which is switched off in your browser. Ask the person who invited you for the day and the place.',
+  },
+  labels: {
+    title: 'Free souvenir labels to print for a wedding or funeral',
+    description:
+      'Type the names and a thank-you, choose the colours and print the labels for soap, chocolate or water. Free, from our shop in Bomso, Kumasi.',
+    heading: 'Labels for your souvenirs',
+    lead: 'Type the names, choose the colours and print the sheet. Then stick the labels on soap, chocolate or water.',
+    names: 'Names, in big letters',
+    namesMissing: 'Please type the names.',
+    date: 'Day (optional)',
+    message: 'Message',
+    thanks: 'Thank you for coming',
+    shape: 'What are they for?',
+    shapes: {
+      sticker: { name: 'Soap, chocolate and sweets', size: 'Stickers of 8 by 5 cm' },
+      band: { name: 'Bottles of water', size: 'Bands of 19 by 4.4 cm' },
+    },
+    look: 'Colours',
+    looks: {
+      petal: 'Red petals',
+      arch: 'Blue arches',
+      diamond: 'Green diamonds',
+      sun: 'Yellow suns',
+    },
+    guests: 'Guests',
+    each: 'Who gets one?',
+    half: 'Every second guest',
+    whole: 'Every guest',
+    preview: 'How a label looks',
+    /** The sheet holds "fit" labels. */
+    need: (labels: number, fit: number, sheets: number) =>
+      `You need ${labels} ${labels === 1 ? 'label' : 'labels'}. A sheet of A4 holds ${fit}, so print it ${sheets === 1 ? 'once' : `${sheets} times`}.`,
+    make: 'Make the sheet',
+    making: 'Drawing the labels',
+    ready: 'Your sheet is ready. If nothing is saved, open this page in Chrome or Safari.',
+    save: 'Save it (PDF)',
+    share: 'Send it to somebody',
+    failed: 'Your phone could not draw the sheet. Try it on a computer.',
+    file: 'labels',
+    tips: [
+      {
+        title: 'Sticker paper is easiest',
+        text: 'Ask the printing shop for A4 sticker paper. Ordinary paper works too, with glue or clear tape.',
+      },
+      {
+        title: 'Print it at full size',
+        text: 'Choose "actual size" or 100%. Otherwise the printer may make the labels smaller.',
+      },
+      {
+        title: 'Try one first',
+        text: 'Print one sheet, cut out one label and hold it against the soap or the bottle. Then print the rest.',
+      },
+    ],
+    choose: 'Choose the souvenirs, and your list fills itself',
+    places: { soap: 'Soap', sweets: 'Chocolate and biscuits', water: 'Water' },
   },
   visit: {
     title: 'Visit us in Bomso, Kumasi: directions and hours',
@@ -325,10 +567,6 @@ export const en = {
         answer:
           'Use the phone number shown on this site. You pay the shop directly, never on this site. We will never ask for your mobile money PIN, a code sent to your phone or your card details. If somebody does, it is a scam: stop, and call us.',
       },
-      {
-        ask: 'Why do some products say "Ask price"?',
-        answer: 'We are still adding those prices. Message or call us and we will tell you.',
-      },
     ],
   },
   ordering: {
@@ -340,7 +578,7 @@ export const en = {
     steps: [
       {
         title: 'Find your bottles',
-        text: 'Look along the shelves. The prices are on the board, and where one is missing you can ask us.',
+        text: 'Look along the shelves, or search for a name. The price is on the board under each one.',
       },
       {
         title: 'Make your list',
@@ -459,6 +697,10 @@ export const en = {
       {
         heading: 'When you contact us',
         text: 'If you call us, or send your list or a question by WhatsApp or text message, we see your number and your message. An order includes your name, the time, how you will get it, and any address or note you typed. This site does not keep any of it. WhatsApp and your phone company handle messages under their own terms. We use what you send to answer you and prepare your order. If you ask us to find a rider, we give that rider your name, number and address.',
+      },
+      {
+        heading: 'Invitations and labels',
+        text: 'If you make an invitation here, everything you type is written inside its link, after the # sign. Browsers do not send that part to us, so we never see it and cannot keep it. Everybody who has the link can read it, also your WhatsApp number if you gave one, so send it only to your guests. Their answers go to you on WhatsApp, not to us. Your browser may keep the link in its history. Labels are drawn on your own phone or computer, and nobody else sees them.',
       },
       {
         heading: 'Your rights',

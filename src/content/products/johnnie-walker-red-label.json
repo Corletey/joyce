@@ -9,7 +9,8 @@
     },
     {
       "id": "200-ml",
-      "price": 75
+      "price": 75,
+      "forParty": false
     }
   ],
   "inStock": true,

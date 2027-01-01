@@ -18,10 +18,13 @@ const rules = readFileSync('public/_headers', 'utf8')
   .filter((block) => block.startsWith('/'))
   .map((block) => {
     const [address = '', ...lines] = block.trim().split(/\r?\n/);
-    const headers = lines.map((text) => {
-      const colon = text.indexOf(':');
-      return [text.slice(0, colon).trim(), text.slice(colon + 1).trim()];
-    });
+    // A line that starts with ! takes away a header that only Cloudflare adds.
+    const headers = lines
+      .filter((text) => !text.trim().startsWith('!'))
+      .map((text) => {
+        const colon = text.indexOf(':');
+        return [text.slice(0, colon).trim(), text.slice(colon + 1).trim()];
+      });
     return { start: address.replace('*', ''), headers };
   });
 const headersFor = (path: string) =>
@@ -31,12 +34,15 @@ const headersFor = (path: string) =>
 
 /**
  * A small copy of our host. The preview server does not send the headers in public/_headers, and this
- * one does. A test can also make it fail or switch it off.
+ * one does. A test can also make it fail or switch it off, and read everything that arrived here.
  */
 export async function startHost() {
   let broken = false;
+  const received: string[] = [];
   const server = createServer(async (request, response) => {
-    const { pathname } = new URL(request.url!, 'http://localhost');
+    const { method, url, headers } = request;
+    received.push(`${method} ${url} ${JSON.stringify(headers)}`);
+    const { pathname } = new URL(url!, 'http://localhost');
     const file = pathname.endsWith('/') ? `${pathname}index.html` : pathname;
     const send = (status: number, type: string, body: string | Buffer) =>
       response.writeHead(status, { ...headersFor(pathname), 'Content-Type': type }).end(body);
@@ -51,6 +57,7 @@ export async function startHost() {
   await new Promise<void>((done) => server.listen(0, 'localhost', done));
   return {
     address: `http://localhost:${(server.address() as AddressInfo).port}`,
+    received,
     fail: () => (broken = true),
     stop: () => {
       server.close();

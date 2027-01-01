@@ -21,6 +21,11 @@ attack, block what can be blocked, and make scams easy for customers to spot.
   search, not to training, and they can link to the shop. To switch them off, use the setting for
   generative AI in Google Search Console
   ([Google](https://developers.google.com/search/docs/fundamentals/gen-ai-controls)).
+- **Invitations are a poor tool for scammers.** Everybody can write one, and it opens at the address of the
+  shop. So its words may not hold a web address or a phone number, and a link that breaks the rules shows
+  nothing. This stops the usual tricks and not every one: somebody can still write a number in words. So the
+  page also says that the host wrote the invitation and the shop only lends the page. What hosts type stays
+  in their link and never reaches us, so there is nothing to steal here either.
 - **A warning for customers.** The Visit page says that we never ask for a PIN, a code or card details.
 
 ## Switch on in Cloudflare

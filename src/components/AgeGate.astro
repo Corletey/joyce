@@ -20,7 +20,7 @@ const { wide, tall } = film('shutter');
       data-tall={tall}
       muted
       playsinline
-      preload="none"
+      preload="auto"
       aria-hidden="true"
     ></video>
   </div>
@@ -118,10 +118,12 @@ const { wide, tall } = film('shutter');
     opacity: 1;
   }
 
-  /* On the home page the picture moves down while the shutter rolls up, and the header appears. */
+  /* On the home page the picture moves down while the shutter rolls up, and the header appears. The
+     lower end leaves the screen, which must not give the gate a scroll bar. */
   .is-opening,
   .is-open {
     background: none;
+    overflow: hidden;
   }
 
   .is-opening .view {

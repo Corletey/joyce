@@ -22,12 +22,14 @@ const all = (html: string, pattern: RegExp) => [...html.matchAll(pattern)].map((
 
 const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const isHidden = (page: { html: string }) => page.html.includes('name="robots" content="noindex"');
+/** The guests of a customer may be children. See docs/compliance.md. */
+const isForGuests = (path: string) => plainPath(path) === '/invited/';
 
 /**
  * Megabytes for all films that everybody gets. The ones that run backwards come later and only to
  * visitors who stay. People who save data download none.
  */
-const FILM_BUDGET = { tall: 4, wide: 8 };
+const FILM_BUDGET = { tall: 3, wide: 5 };
 
 describe('pictures', () => {
   const sources: Record<string, { source: string; rights: string }> =
@@ -71,6 +73,21 @@ describe('pictures', () => {
   });
 });
 
+/**
+ * Safari follows two hints more literally than Chrome, and our browser tests run in Chrome. With the
+ * first, the pictures of a shelf start to load when the shelf is already on the screen. With the
+ * second, a film may never get ready.
+ */
+it('no page keeps pictures or films from an iPhone', () => {
+  const styles = readdirSync(join(dist, '_astro'))
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => readFileSync(join(dist, '_astro', file), 'utf8'));
+  const code = [...styles, ...pages.map(({ html }) => html)];
+  expect(styles.length).toBeGreaterThan(0);
+  expect(code.filter((text) => text.includes('content-visibility'))).toEqual([]);
+  expect(code.filter((text) => text.includes('preload="none"'))).toEqual([]);
+});
+
 describe('robots', () => {
   const groups = readFileSync(join(dist, 'robots.txt'), 'utf8')
     .toLowerCase()
@@ -96,8 +113,15 @@ describe('robots', () => {
   });
 
   it('may show the shop in search results, at its free address too', () => {
-    // A rule for workers.dev would hide it. Cloudflare itself hides the test copies of branches.
+    // A rule for pages.dev would hide it. Cloudflare itself hides the test copies of branches.
     expect(readFileSync(join(dist, '_headers'), 'utf8')).not.toMatch(/noindex/i);
+  });
+
+  it('on other sites cannot read our files by script', () => {
+    // Cloudflare Pages allows it for every file, unless this line takes the permission away.
+    expect(readFileSync(join(dist, '_headers'), 'utf8')).toContain(
+      '  ! Access-Control-Allow-Origin\n',
+    );
   });
 
   it('of Google find the code that says who owns the site, once there is one', () => {
@@ -152,9 +176,10 @@ describe('built pages', () => {
     }
   });
 
-  it('are offered to search engines, except those for bad moments', () => {
+  it('are offered to search engines, except those for guests and for bad moments', () => {
     const pathsOf = (list: typeof pages) => list.map(({ path }) => path).sort();
-    const hidden = ['/404.html', '/error/', '/fr/error/', '/fr/offline/', '/offline/'];
+    const twins = ['/error/', '/invited/', '/offline/'];
+    const hidden = ['/404.html', ...twins, ...twins.map((path) => `/fr${path}`)].sort();
     expect(pathsOf(pages.filter(isHidden))).toEqual(hidden);
     const sitemap = readFileSync(join(dist, 'sitemap-0.xml'), 'utf8');
     expect(all(sitemap, /<loc>[^<]*?\/\/[^/<]*([^<]*)/g).sort()).toEqual(
@@ -162,26 +187,47 @@ describe('built pages', () => {
     );
   });
 
+  it('for guests show no drinks, and no way to them that skips the question about age', () => {
+    const open = pages.filter(({ path }) => isForGuests(path));
+    expect(open).toHaveLength(LANGUAGES.length);
+    for (const { html } of open) {
+      const body = html.slice(html.indexOf('<body'));
+      expect(body).not.toMatch(/wine|whisky|beer|drink|\bvins?\b|bière|boisson|<img/i);
+      // Every other page asks.
+      for (const target of all(body, /<a\b[^>]*href="(\/[^"]+)"/g)) {
+        const page = pages.find((other) => other.path === target)!;
+        expect(isForGuests(target) || page.html.includes('id="age-gate"'), target).toBe(true);
+      }
+    }
+  });
+
   it.each(pages)('$path is complete', ({ path, html }) => {
     expect(all(html, /<h1[\s>]()/g)).toHaveLength(1);
-    expect(first(html, /rel="canonical" href="([^"]*)"/)).toMatch(/^https?:\/\//);
+    // Some browsers share this address in the place of the one on the screen. A guest would pass on a
+    // link without the invitation, so hidden pages have none.
+    const addresses = all(html, /(?:rel="canonical" href|property="og:url" content)="([^"]*)"/g);
+    expect(addresses).toHaveLength(isHidden({ html }) ? 0 : 2);
+    for (const address of addresses) expect(new URL(address).pathname).toBe(path);
     for (const image of all(html, /(<img\b[^>]*>)/g)) {
       // An empty description may be written as a bare "alt". Both mean "decoration only".
       expect(image).toMatch(/\salt(=|\s|>)/);
     }
 
-    // The required alcohol warnings in English on every page, and in the language of the page.
     const text = html.replace(/&#39;|&apos;/g, "'");
     const lang = languageOf(path);
-    for (const warning of [...texts.en.healthWarnings, ...texts[lang].healthWarnings]) {
-      expect(text).toContain(warning);
-    }
+    const note = first(text, /<noscript>(.*?)<\/noscript>/s);
     expect(first(html, /<html lang="([^"]*)/)).toBe(texts[lang].locale);
-
-    // Without JavaScript the list does nothing, so the page has to say how to order instead.
-    const note = first(html, /<noscript>(.*?)<\/noscript>/s);
-    expect(note).toContain(texts[lang].noScript);
-    expect(note).toContain(`tel:${site.phone}`);
+    if (isForGuests(path)) {
+      expect(note).toContain(texts[lang].invited.noScript);
+    } else {
+      // The required alcohol warnings in English on every page, and in the language of the page.
+      for (const warning of [...texts.en.healthWarnings, ...texts[lang].healthWarnings]) {
+        expect(text).toContain(warning);
+      }
+      // Without JavaScript the list does nothing, so the page has to say how to order instead.
+      expect(note).toContain(texts[lang].noScript);
+      expect(note).toContain(`tel:${site.phone}`);
+    }
 
     // The security policy blocks scripts written inside the page.
     const inline = all(html, /<script\b([^>]*)>/g).filter(

@@ -1,5 +1,5 @@
-/** Fixed numbers used by the shop rules. */
-export const MAX_QUANTITY = 99;
+/** The most of one thing on a list. Enough for a large party, and it stops damaged numbers. */
+export const MAX_QUANTITY = 999;
 export const ORDER_LIMITS = { name: 60, where: 120, note: 200 } as const;
 
 /**
@@ -10,6 +10,8 @@ export const PICKUP = { days: 7, within: 60 } as const;
 
 /** How long a button says "Added", in milliseconds. */
 export const ADDED_MESSAGE_MS = 1500;
+/** Two presses closer together than this count as one double press. The same as in Windows. */
+export const DOUBLE_PRESS_MS = 500;
 
 /** How many of something a page shows. */
 export const SHOWN = {
@@ -57,10 +59,14 @@ export const FILM = {
   fastest: 3,
   /** A film may be this many seconds away from its stop without anybody seeing it. */
   exact: 0.05,
-  /** A film starts to load when it is this many screens away. */
+  /** A film and the first picture of its scene start to load when they are this many screens away. */
   ahead: 1.5,
   /** The longest wait for the first picture of a film, in milliseconds. */
   patience: 800,
+  /** A film that takes more milliseconds than this to start, to find its place or to go on is given up. */
+  start: 1500,
+  /** A screen that somebody is looking at is drawn again within this many milliseconds. */
+  gap: 100,
   /** The shutter takes about 1.6 seconds to roll up. After this many milliseconds we open anyway. */
   shutter: 3000,
 } as const;
@@ -84,6 +90,37 @@ export const SLIDER = { edge: 8, step: 0.8 } as const;
 
 export const FINDER = { picks: 3, lowBudget: 100, middleBudget: 200 } as const;
 
+/** What fits on an invitation, in letters. All of it travels in the link, so it has to stay short. */
+export const INVITATION = {
+  names: 60,
+  place: 80,
+  /** Lines in the programme, and the letters in each. */
+  lines: 6,
+  line: 40,
+  /** The most chairs that one answer can ask for. */
+  chairs: 10,
+} as const;
+
+/** Labels for souvenirs, in millimetres on a sheet of A4. */
+export const LABELS = {
+  sheet: { width: 210, height: 297 },
+  /** Printers cannot reach the edge of the paper, and scissors need a gap between two labels. */
+  edge: 10,
+  gap: 2,
+  shapes: {
+    /** Fits on a bar of soap and on the wrapper of a chocolate. */
+    sticker: { width: 80, height: 50 },
+    /** Goes round a bottle that holds half a litre. */
+    band: { width: 190, height: 44 },
+  },
+  /** Dots per millimetre, which makes 300 dots per inch: what printing shops ask for. */
+  sharpness: 11.811,
+  /** Letters in the message. */
+  message: 40,
+  /** The souvenir that stands on the shelf first. If it is sold out, the cheapest soap does. */
+  suggest: 'lux-botanicals-soap',
+} as const;
+
 /** Party calculator. The defaults match the table in the blog post about wine for a party. */
 export const PARTY = {
   glassesPerWineBottle: 5, // 150 ml from a 750 ml bottle
@@ -94,6 +131,13 @@ export const PARTY = {
   defaults: { guests: 50, drinkersPercent: 50, drinksEach: 2 },
   /** Numbers of guests in the ready-made table. */
   examples: [20, 50, 100, 200],
+  /** The product that stands first in each place on the shelf. If it is sold out, the cheapest does. */
+  suggest: {
+    wine: 'casal-garcia-fruitzy',
+    spirits: 'legend-premium-whisky',
+    soft: 'malta-guinness',
+    water: 'bel-aqua-mineral-water',
+  },
   /** The slider on the home page, and how many bottles each crate drawn there stands for. */
   teaser: { min: 10, max: 200, step: 5 },
   crate: { wine: 12, soft: 24, water: 24 },

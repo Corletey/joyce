@@ -8,6 +8,7 @@
       "price": 30
     }
   ],
+  "souvenir": true,
   "inStock": true,
   "featured": false,
   "image": {

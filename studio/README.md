@@ -31,6 +31,7 @@ scenes here are text files that can be reviewed like any other code. There is no
 | `film.py`      | Joins finished frames into a video file                                    |
 | `pack.mjs`     | Turns the frames into the files the website uses                           |
 | `make.mjs`     | Runs all the steps, with the settings that were used for the site          |
+| `invited.mjs`  | The picture that WhatsApp shows beside an invitation. Needs no Blender     |
 
 ## Making everything again
 

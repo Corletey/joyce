@@ -13,11 +13,13 @@ const candidates: Candidate[] = cards.map(({ dataset }) => ({
   price: dataset.price ? Number(dataset.price) : null,
 }));
 
-// Links such as /find-my-drink/?for=gift arrive with the first answer chosen.
+// Links such as /find-my-drink/?for=gift arrive with the first answer chosen. What somebody has chosen
+// by now stays.
 const wanted = new URLSearchParams(location.search).get('for');
-for (const input of form.querySelectorAll<HTMLInputElement>('[name=occasion]')) {
-  if (input.value === wanted) input.checked = true;
-}
+const occasions = [...form.querySelectorAll<HTMLInputElement>('[name=occasion]')];
+const isUntouched = occasions.every(({ checked, defaultChecked }) => checked === defaultChecked);
+const first = occasions.find(({ value }) => value === wanted);
+if (first && isUntouched) first.checked = true;
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();

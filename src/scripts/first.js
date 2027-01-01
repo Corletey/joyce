@@ -3,7 +3,8 @@
  * the browser gets this file as it is. BaseLayout.astro hands it the numbers it needs.
  *
  * 1. At the start of a visit it puts up the arrival picture. arrival.ts takes it away again.
- * 2. It watches for scripts of ours that fail, and then shows a notice with other ways to reach us.
+ * 2. It remembers buttons that are pressed before the scripts that answer them have arrived.
+ * 3. It watches for scripts of ours that fail, and then shows a notice with other ways to reach us.
  */
 {
   const { key, pause, stuck, files } = document.currentScript.dataset;
@@ -20,6 +21,24 @@
   } catch {
     // Without storage the picture would come up on every page, so it does not come up at all.
   }
+
+  // On a slow connection a button can be seen before it works, and a press on it would be lost. So it
+  // is held back and repeated later. Somebody who presses again because nothing happens wants one
+  // bottle, not three, so each button counts once. A form with an address works without our scripts.
+  const pressed = new Set();
+  const hold = (event) => {
+    const button = event.target.closest('button:not([action] *)');
+    if (!button) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    pressed.add(button);
+  };
+  addEventListener('click', hold, true);
+  // The browser sends this when all our scripts have run or failed.
+  addEventListener('DOMContentLoaded', () => {
+    removeEventListener('click', hold, true);
+    for (const button of pressed) button.click();
+  });
 
   let warned = false;
   const warn = () => {

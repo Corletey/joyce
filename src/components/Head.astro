@@ -1,0 +1,91 @@
+---
+/** What search engines, other apps and the browser need to know about a page. Both layouts use it. */
+import displayFont from '@fontsource/protest-strike/files/protest-strike-latin-400-normal.woff2?url';
+import textFont from '@fontsource-variable/signika/files/signika-latin-wght-normal.woff2?url';
+import { ARRIVAL, site, STORAGE, THEME_COLOUR } from '@/constants';
+import { DEFAULT_LANGUAGE, LANGUAGES, localPath, plainPath, useLanguage } from '@/i18n';
+import first from '@/scripts/first.js?url';
+
+export interface Props {
+  /** Shown in search results. The shop name is added unless it is already there. */
+  title: string;
+  description: string;
+  /** Image for link previews on WhatsApp and social sites. */
+  image?: string;
+  /** Structured data blocks. Empty ones are skipped. */
+  data?: (object | null)[];
+  noindex?: boolean;
+  /** Whether a visit that starts here opens with the picture of the bottle that fills up. */
+  arrival?: boolean;
+}
+const {
+  title,
+  description,
+  image = '/og.jpg',
+  data = [],
+  noindex = false,
+  arrival = true,
+} = Astro.props;
+const { t } = useLanguage(Astro.url);
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const address = (path: string) => new URL(path, Astro.site).href;
+const canonical = address(Astro.url.pathname);
+const plain = plainPath(Astro.url.pathname);
+// Tells search engines which page to show to English and to French speakers.
+const versions = [
+  ...LANGUAGES.map((lang) => ({ lang: lang as string, href: address(localPath(lang, plain)) })),
+  { lang: 'x-default', href: address(localPath(DEFAULT_LANGUAGE, plain)) },
+];
+// Stops text such as "</script>" in product data from ending the block early.
+const toJson = (block: object) => JSON.stringify(block).replace(/</g, '\\u003c');
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{/*
+  A hidden page gives no address of its own. Some browsers share that one in the place of the one on the
+  screen, and an invitation would lose everything after its # sign.
+*/}
+{noindex ? (
+  <meta name="robots" content="noindex" />
+) : (
+  <>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    {versions.map(({ lang, href }) => (
+      <link rel="alternate" hreflang={lang} href={href} />
+    ))}
+  </>
+)}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={t.locale.replace('-', '_')} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={address(image)} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content={THEME_COLOUR} />
+{site.googleCheck && <meta name="google-site-verification" content={site.googleCheck} />}
+<script
+  is:inline
+  src={first}
+  data-key={STORAGE.visit}
+  data-pause={arrival ? ARRIVAL.pause : Infinity}
+  data-stuck={ARRIVAL.stuck}
+  data-files={first.slice(0, first.lastIndexOf('/') + 1)}
+></script>
+{/* Without this the words would first appear in another font and then jump. */}
+{[displayFont, textFont].map((href) => (
+  <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+))}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+{data
+  .filter((block) => block !== null)
+  .map((block) => (
+    <script is:inline type="application/ld+json" set:html={toJson(block)} />
+  ))}

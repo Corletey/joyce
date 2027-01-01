@@ -1,8 +1,23 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page, type Request } from '@playwright/test';
+import { FILM } from '../../src/constants/index.ts';
 import { enter } from './helpers.ts';
 
 /** The films made in studio/: the shutter that opens the shop, and the two on the home page. */
 const FILMS = '**/*.mp4';
+
+/** Writes down the name of every film that the page asks for, such as "walk-in-back", or that it cancels. */
+function filmsAskedFor(page: Page) {
+  const asked: string[] = [];
+  const cancelled: string[] = [];
+  const write = (list: string[]) => (request: Request) => {
+    if (!request.url().endsWith('.mp4')) return;
+    const [, name] = /([a-z-]+)-(?:wide|tall)\.[^/]+$/.exec(request.url()) ?? [];
+    list.push(name ?? request.url());
+  };
+  page.on('request', write(asked));
+  page.on('requestfailed', write(cancelled));
+  return { asked, cancelled };
+}
 
 test.describe('the shutter', () => {
   test('rolls up when the visitor is 18 or older', async ({ page }) => {
@@ -57,6 +72,19 @@ test.describe('the shutter', () => {
     });
   }
 
+  test('keeps the page where it is until the shop is open', async ({ page }) => {
+    const place = () => page.evaluate(() => scrollY);
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expectLoaded(page.locator('#age-gate video'));
+    await page.locator('[data-age-yes]').click();
+    await expect(page.locator('#age-gate')).toHaveClass(/is-opening/);
+    await page.mouse.wheel(0, 500);
+    await expect(page.locator('#age-gate')).toBeHidden();
+    expect(await place()).toBe(0);
+    await page.mouse.wheel(0, 500);
+    await expect.poll(place).toBeGreaterThan(0);
+  });
+
   test('never makes a visitor wait', async ({ page }) => {
     await page.route(FILMS, () => {
       // No answer, as on a connection that has stopped.
@@ -80,12 +108,23 @@ const read = (film: Locator, panel: number) =>
 /** The camera stands still, on a picture that has really been loaded. */
 async function expectAtRest(film: Locator, stop: number) {
   const still = stills(film).nth(stop);
-  await expect(still).toHaveClass(/is-on/);
+  // A journey past all scenes takes a few seconds, and a busy computer plays films slowly.
+  await expect(still).toHaveClass(/is-on/, { timeout: 15_000 });
   await expect(film.locator('[data-still].is-on')).toHaveCount(1);
   await expect(moving(film)).toHaveCount(0);
   await expect(still).toHaveCSS('opacity', '1');
   const width = await still.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth);
   expect(width).toBeGreaterThan(0);
+}
+
+/** Goes to the next picture of every scene and back. Each time the camera must come to rest. */
+async function visitScenes(page: Page) {
+  for (const film of await page.locator('[data-film]').all()) {
+    for (const stop of [0, 1, 0]) {
+      await read(film, stop);
+      await expectAtRest(film, stop);
+    }
+  }
 }
 
 const expectLoaded = (video: Locator) =>
@@ -115,6 +154,93 @@ test('the camera travels from stop to stop and back, and always ends on a sharp 
     await expect(back).toHaveClass(/is-on/);
     await expectAtRest(film, 0);
   }
+});
+
+/**
+ * How much the colours of a film may differ from the still picture that takes its place, out of 255. The
+ * same picture scores about 5. Black edges or another camera position score far more.
+ */
+const ALIKE = 8;
+
+test('at each stop a film shows the same picture as the still one', async ({ page }) => {
+  await enter(page);
+  await page.goto('/');
+  const different = await page.evaluate(async (limit) => {
+    const shape = matchMedia('(max-aspect-ratio: 1/1)').matches ? 'tall' : 'wide';
+    const happens = (target: EventTarget, name: string) =>
+      new Promise((done) => target.addEventListener(name, done, { once: true }));
+    /** A picture reduced to a few dots, so that grain and small details do not count. */
+    const dots = async (source: ImageBitmapSource) => {
+      const size = 32;
+      const small = await createImageBitmap(source, {
+        resizeWidth: size,
+        resizeHeight: size,
+        resizeQuality: 'high',
+      });
+      const context = new OffscreenCanvas(size, size).getContext('2d')!;
+      context.drawImage(small, 0, 0);
+      return context.getImageData(0, 0, size, size).data;
+    };
+    /** On a busy computer a film says that it is ready a moment before its picture can be read. */
+    const frame = async (film: HTMLVideoElement) => {
+      const patience = performance.now() + 5000;
+      for (;;) {
+        try {
+          return await dots(film);
+        } catch (error) {
+          if (performance.now() > patience) throw error;
+          await new Promise(requestAnimationFrame);
+        }
+      }
+    };
+    const stillAt = async (place: Element) => {
+      const img = place.querySelector('img')!;
+      img.loading = 'eager';
+      await img.decode();
+      return dots(img);
+    };
+    const found: string[] = [];
+    const compare = async (
+      address: string,
+      places: Element[],
+      when: (stop: number, duration: number) => number,
+    ) => {
+      const film = Object.assign(document.createElement('video'), { muted: true, src: address });
+      await happens(film, 'loadeddata');
+      for (const [stop, place] of places.entries()) {
+        film.currentTime = when(stop, film.duration);
+        await happens(film, 'seeked');
+        const [a, b] = [await frame(film), await stillAt(place)];
+        // One value in four says how solid a dot is, and that is always the same.
+        const sum = a.reduce((total, value, index) => total + Math.abs(value - b[index]!), 0);
+        const difference = sum / (a.length * 0.75);
+        if (difference > limit)
+          found.push(`${address.split('/').pop()}, stop ${stop + 1}: ${difference.toFixed(1)}`);
+      }
+    };
+
+    const films = [...document.querySelectorAll('[data-film]')];
+    for (const film of films) {
+      const places = [...film.querySelectorAll('[data-still]')];
+      const stops: number[] = JSON.parse(
+        film.querySelector<HTMLElement>('[data-stage]')!.dataset.stops!,
+      );
+      const [ahead, back] = [...film.querySelectorAll('video')].map(
+        (video) => video.dataset[shape]!,
+      );
+      await compare(ahead!, places, (stop) => stops[stop]!);
+      await compare(back!, places, (stop, duration) => duration - stops[stop]!);
+    }
+    // The shutter starts on the closed shop and ends on the first picture of the home page.
+    const gate = document.querySelector('#age-gate')!;
+    await compare(
+      gate.querySelector('video')!.dataset[shape]!,
+      [gate, films[0]!.querySelector('[data-still]')!],
+      (stop, duration) => stop * duration,
+    );
+    return found;
+  }, ALIKE);
+  expect(different).toEqual([]);
 });
 
 test('nothing of the last scene shows through when a film leaves', async ({ page }) => {
@@ -147,24 +273,35 @@ test('nothing of the last scene shows through when a film leaves', async ({ page
   }
 });
 
+test('the first picture of a scene is asked for while the scene is still on its way', async ({
+  page,
+}) => {
+  await enter(page);
+  await page.goto('/');
+  const picture = page.locator('[data-film]').nth(1).locator('img').first();
+  await expect(picture).toHaveAttribute('loading', 'lazy');
+  await page.evaluate((ahead) => {
+    const scene = document.querySelectorAll('[data-film]')[1]!;
+    const below = scene.getBoundingClientRect().top - innerHeight;
+    scrollBy({ top: below - innerHeight * (ahead - 0.1), behavior: 'instant' });
+  }, FILM.ahead);
+  await expect(picture).toHaveAttribute('loading', 'eager');
+});
+
 test('no film is downloaded before it is needed', async ({ page }) => {
-  const films: string[] = [];
-  page.on('request', (request) => {
-    const [, name] = /([a-z-]+)-(?:wide|tall)\.[^/]+\.mp4$/.exec(request.url()) ?? [];
-    if (name) films.push(name);
-  });
+  const { asked } = filmsAskedFor(page);
   await page.goto('/', { waitUntil: 'networkidle' });
   await expect(page.locator('#age-gate')).toBeVisible();
-  await expect.poll(() => films).toEqual(['shutter']);
+  await expect.poll(() => asked).toEqual(['shutter']);
 
   // The question is answered, so the visitor will see the shop.
   await page.locator('[data-age-yes]').click();
   await expect(page.locator('#age-gate')).toBeHidden();
-  await expect.poll(() => films).toEqual(['shutter', 'walk-in']);
+  await expect.poll(() => asked).toEqual(['shutter', 'walk-in']);
 
   // The way back is only needed once the camera has left the street.
   await read(page.locator('[data-film]').first(), 1);
-  await expect.poll(() => films).toContain('walk-in-back');
+  await expect.poll(() => asked).toContain('walk-in-back');
 });
 
 const connection = (page: Page, value: object) =>
@@ -178,21 +315,13 @@ for (const [who, prepare] of [
   ['on a very slow connection', (page: Page) => connection(page, { effectiveType: '2g' })],
 ] as const) {
   test(`visitors ${who} get still pictures and download no film`, async ({ page }) => {
-    const films: string[] = [];
-    page.on('request', (request) => {
-      if (request.url().endsWith('.mp4')) films.push(request.url());
-    });
+    const { asked } = filmsAskedFor(page);
     await prepare(page);
     await page.goto('/');
     await page.locator('[data-age-yes]').click();
     await expect(page.locator('#age-gate')).toBeHidden();
-    for (const film of await page.locator('[data-film]').all()) {
-      for (const stop of [0, 1, 0]) {
-        await read(film, stop);
-        await expectAtRest(film, stop);
-      }
-    }
-    expect(films).toEqual([]);
+    await visitScenes(page);
+    expect(asked).toEqual([]);
   });
 }
 
@@ -204,6 +333,68 @@ test('a film that does not arrive leaves the still pictures', async ({ page }) =
   await read(film, 1);
   await expectAtRest(film, 1);
   await expect(page.locator('[data-trouble]')).toBeHidden();
+});
+
+test('a phone in low power mode downloads one film and no more', async ({ page }) => {
+  const { asked, cancelled } = filmsAskedFor(page);
+  await page.addInitScript(() => {
+    HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('', 'NotAllowedError'));
+  });
+  await page.route(/(?:walk-in-back|counter).*\.mp4$/, () => {
+    // Still on their way when the phone refuses the first one.
+  });
+  await enter(page);
+  await page.goto('/');
+  await expectLoaded(page.locator('[data-film] video').first());
+  await visitScenes(page);
+  await expect.poll(() => asked.filter((film) => !cancelled.includes(film))).toEqual(['walk-in']);
+});
+
+test.describe('a phone that says it can play a film and then does not', () => {
+  test('still lets the visitor in, and asks for no other film', async ({ page }) => {
+    const { asked } = filmsAskedFor(page);
+    await page.addInitScript(() => {
+      HTMLMediaElement.prototype.play = () => new Promise(() => undefined);
+    });
+    await page.goto('/');
+    const gate = page.locator('#age-gate');
+    await expectLoaded(gate.locator('video'));
+    await page.locator('[data-age-yes]').click();
+    await expect(gate).toBeHidden();
+    await visitScenes(page);
+    expect(asked).toEqual(['shutter', 'walk-in']);
+  });
+
+  test('goes on to the next scene when it stops a film half way', async ({ page }) => {
+    await enter(page);
+    await page.goto('/');
+    const film = page.locator('[data-film]').first();
+    await expectLoaded(film.locator('video').first());
+    await read(film, 1);
+    await moving(film).evaluate((video: HTMLVideoElement) => video.pause());
+    await expectAtRest(film, 1);
+  });
+
+  test('gives a film that stutters a moment, also on a fast screen', async ({ page }) => {
+    await page.addInitScript(() => {
+      // About 250 pictures a second.
+      window.requestAnimationFrame = (draw) => window.setTimeout(() => draw(performance.now()), 4);
+    });
+    await enter(page);
+    await page.goto('/');
+    const film = page.locator('[data-film]').first();
+    await expectLoaded(film.locator('video').first());
+    await read(film, 1);
+    const isStillThere = await moving(film).evaluate(async (video: HTMLVideoElement) => {
+      video.pause();
+      await new Promise((done) => setTimeout(done, 700));
+      const isOn = video.matches('.is-on');
+      await video.play();
+      return isOn;
+    });
+    expect(isStillThere).toBe(true);
+    await expectAtRest(film, 1);
+  });
 });
 
 test.describe('without JavaScript', () => {

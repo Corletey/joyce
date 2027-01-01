@@ -9,7 +9,11 @@
     },
     {
       "id": "box-of-24",
-      "price": 360
+      "price": 360,
+      "pack": {
+        "of": "bottle-330-ml",
+        "count": 24
+      }
     }
   ],
   "inStock": true,

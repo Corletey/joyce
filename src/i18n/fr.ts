@@ -1,7 +1,8 @@
 import { site } from '../constants/index.ts';
 import type { Text } from './en.ts';
 
-const clock = (hour: number) => `${hour} h`;
+const clock = (hour: number, minutes = 0) =>
+  `${hour} h${minutes ? ` ${String(minutes).padStart(2, '0')}` : ''}`;
 const openingHours = `du lundi au samedi, de ${clock(site.hours.opens)} à ${clock(site.hours.closes)}`;
 
 /** La boutique telle que les gens du quartier la connaissent. */
@@ -60,6 +61,8 @@ export const fr: Text = {
     call: (phone) => `Appeler le ${phone}`,
     directions: "Voir l'itinéraire",
     party: 'Combien de bouteilles',
+    invitation: 'Créer une invitation',
+    labels: 'Étiquettes souvenir',
     about: 'La boutique',
     privacy: 'Confidentialité',
     top: 'Haut de la page',
@@ -156,6 +159,8 @@ export const fr: Text = {
     english: 'Votre message est écrit en anglais, car la boutique travaille en anglais.',
     addOne: (name) => `Ajouter un : ${name}`,
     removeOne: (name) => `Retirer un : ${name}`,
+    remove: 'Retirer',
+    removeAll: (name) => `Retirer : ${name}`,
     changed: (name, quantity, total) => `${name} : ${quantity}. Total ${total}.`,
     removed: (name) => `Retiré : ${name}.`,
   },
@@ -192,9 +197,11 @@ export const fr: Text = {
     },
     pick: 'Aidez-moi à en choisir une',
     hosting: 'Combien de personnes viennent ?',
-    hostingLead: 'Déplacez le curseur et regardez les casiers monter.',
+    hostingLead:
+      'Déplacez le curseur et regardez les casiers monter. Choisissez les bouteilles à la page suivante, et votre liste se remplit toute seule.',
     hostingGuests: 'Invités',
     hostingButton: 'Faire le calcul complet',
+    hostingInvite: 'Inviter vos proches',
     wall: 'Ce que nous vendons',
     come: 'Passez en rentrant chez vous',
     comeLead: `La lumière reste allumée jusqu'à ${clock(site.hours.closes)}.`,
@@ -207,7 +214,7 @@ export const fr: Text = {
     description:
       "Vins, whiskies, spiritueux, bières, sodas, biscuits, kente et vêtements chez Joyce's Choice à Bomso, Kumasi. Prix en cedis. Envoyez-nous votre liste.",
     heading: 'Toute la boutique',
-    lead: 'Les prix sont en cedis ghanéens. Là où vous lisez « Prix sur demande », écrivez-nous.',
+    lead: 'Tous les prix sont en cedis ghanéens. Ajoutez ce qui vous plaît à votre liste, puis envoyez-la-nous.',
     categories: 'Rayons',
     everything: 'Tout',
     search: 'Rechercher',
@@ -263,10 +270,25 @@ export const fr: Text = {
     drinkers: "Invités qui boivent de l'alcool :",
     each: "Verres d'alcool pour chacun d'eux",
     spirits: 'Servir aussi des spiritueux',
-    wineLine: 'bouteilles de vin',
-    spiritsLine: 'bouteilles de spiritueux',
-    softLine: 'malts et sodas',
-    waterLine: "bouteilles d'eau",
+    // French writes none and one without an s.
+    lines: {
+      wine: (count) => `${count < 2 ? 'bouteille' : 'bouteilles'} de vin`,
+      spirits: (count) => `${count < 2 ? 'bouteille' : 'bouteilles'} de spiritueux`,
+      soft: (count) => (count < 2 ? 'malt ou soda' : 'malts et sodas'),
+      water: (count) => `${count < 2 ? 'bouteille' : 'bouteilles'} d'eau`,
+    },
+    choose: 'Choisissez les bouteilles, et votre liste se remplit toute seule',
+    kinds: {
+      wine: 'Vin',
+      spirits: 'Spiritueux',
+      soft: 'Malts et sodas',
+      water: 'Eau',
+    },
+    leaveOut: 'Ne pas en prendre',
+    together: 'En tout',
+    fill: 'Tout mettre sur ma liste',
+    tooMany: (most) =>
+      `Une liste contient au plus ${most} articles de chaque sorte. Pour une fête aussi grande, appelez-nous et nous préparons la commande avec vous :`,
     how: 'Comment nous calculons',
     howText: (glasses, measures) =>
       `Une bouteille de vin de 750 ml donne ${glasses} verres, et une bouteille de spiritueux de 750 ml donne ${measures} doses de 30 ml. Si vous servez les deux, nous comptons 3 verres d'alcool sur 10 en spiritueux. Chacun reçoit une bouteille d'eau et un soda, et ceux qui ne boivent pas d'alcool reçoivent un deuxième soda.`,
@@ -277,6 +299,218 @@ export const fr: Text = {
     tips: "D'autres conseils sur le vin pour une fête",
     chooseWine: 'Choisir le vin',
     chooseSoft: 'Choisir les sodas',
+  },
+  planning: {
+    label: 'Préparer un événement',
+    bottles: 'Bouteilles',
+    invitation: 'Invitation',
+    labels: 'Souvenirs',
+  },
+  invitation: {
+    title: 'Invitation gratuite pour un mariage, des funérailles ou une fête',
+    description:
+      "Écrivez les noms, le jour, le lieu et le programme, puis envoyez l'invitation sur WhatsApp. Vos invités y répondent aussi. Gratuit, par notre boutique de Kumasi.",
+    heading: 'Invitez tout votre monde',
+    lead: "Remplissez ceci et vos invités reçoivent une page rien que pour eux. Vous l'envoyez sur WhatsApp, et ils y répondent. C'est gratuit.",
+    kind: 'Que préparez-vous ?',
+    names: 'Les noms, en grandes lettres',
+    date: 'Jour',
+    place: 'Lieu',
+    placeExample: 'Salle ou maison, et le quartier',
+    programme: 'Programme',
+    programmeNote: "Changez ce que vous voulez. Les lignes laissées vides n'apparaissent pas.",
+    time: (line) => `Heure, ligne ${line}`,
+    what: (line) => `Ce qui se passe, ligne ${line}`,
+    phone: 'Votre numéro WhatsApp (facultatif)',
+    phoneExample: '024 400 0111',
+    phoneNote:
+      'Les réponses arrivent alors directement chez vous. Toute personne qui a le lien peut voir ce numéro.',
+    mistakes: {
+      names: "Écrivez les noms. Une adresse web ou un numéro de téléphone n'a pas sa place ici.",
+      date: 'Choisissez un jour à venir.',
+      place: "Écrivez le lieu. Une adresse web ou un numéro de téléphone n'a pas sa place ici.",
+      programme:
+        "Écrivez ce qui se passe à chaque heure. Une adresse web ou un numéro de téléphone n'a pas sa place ici.",
+      phone:
+        'Cela ne ressemble pas à un numéro de téléphone. Vérifiez-le, ou laissez le champ vide.',
+    },
+    preview: 'Ce que voient vos invités',
+    send: "L'envoyer sur WhatsApp",
+    copy: 'Copier le lien',
+    copied: 'Copié',
+    see: "L'ouvrir comme un invité",
+    message: (what, names, day) =>
+      `${what} : ${names}, ${day}.\nVoyez les détails et dites-nous si vous venez :`,
+    notes: [
+      {
+        title: 'Relisez une dernière fois',
+        text: "Une invitation partie ne peut plus être corrigée. S'il y a une erreur, faites-en une nouvelle et envoyez celle-là.",
+      },
+      {
+        title: 'Nous ne gardons rien',
+        text: 'Tout ce que vous écrivez se trouve dans le lien lui-même. Rien ne nous parvient, seuls vous et vos invités le savez.',
+      },
+      {
+        title: 'Le lien ouvre tout',
+        text: "Toute personne qui a le lien peut ouvrir l'invitation, même si un invité le fait suivre.",
+      },
+    ],
+    kinds: {
+      wedding: {
+        name: 'Mariage',
+        above: 'Nous vous invitons',
+        example: 'Esi et Kwame',
+        below: 'se marient',
+        programme: {
+          '10:00': 'Cérémonie',
+          '12:30': 'Photos',
+          '13:00': 'Réception',
+          '17:00': 'Fin',
+        },
+      },
+      engagement: {
+        name: 'Fiançailles',
+        above: 'Nous vous invitons',
+        example: 'Akua et Yaw',
+        below: 'se fiancent',
+        programme: {
+          '09:00': 'Arrivée des familles',
+          '09:30': 'Présentations',
+          '10:30': 'Remise des cadeaux',
+          '12:00': 'Déjeuner',
+        },
+      },
+      outdooring: {
+        name: 'Cérémonie du nom',
+        above: 'Nous vous invitons',
+        example: 'Bébé Nhyira',
+        below: 'reçoit son nom',
+        programme: {
+          '07:00': 'Annonce du nom',
+          '09:00': 'Prières et remerciements',
+          '10:00': 'Repas et photos',
+        },
+      },
+      birthday: {
+        name: 'Anniversaire',
+        above: 'Anniversaire',
+        example: 'Les 40 ans de Mawuli',
+        below: 'Venez faire la fête avec nous',
+        programme: {
+          '16:00': 'Arrivée des invités',
+          '17:00': 'Repas',
+          '18:00': 'Gâteau',
+          '19:00': 'Danse',
+        },
+      },
+      funeral: {
+        name: 'Funérailles',
+        above: 'En hommage à sa vie',
+        example: 'Nana Adwoa',
+        below: 'Venez lui dire adieu avec nous',
+        programme: {
+          '07:00': 'Recueillement',
+          '09:00': 'Office religieux',
+          '11:00': 'Inhumation',
+          '12:30': 'Réception',
+        },
+      },
+      party: {
+        name: 'Fête',
+        above: 'Nous vous invitons',
+        example: "Notre fête de fin d'année",
+        below: 'Venez faire la fête avec nous',
+        programme: {
+          '17:00': 'Arrivée des invités',
+          '18:00': 'Repas',
+          '19:00': 'Musique',
+        },
+      },
+    },
+  },
+  invited: {
+    title: 'Une invitation pour vous',
+    description: 'Ouvrez-la pour voir qui, quand et où, et pour dire si vous venez.',
+    starts: (time) => `À partir de ${time}`,
+    map: 'Voir sur une carte',
+    programme: 'Programme',
+    chairs: 'Combien de chaises vous gardons-nous ?',
+    fewer: 'Une chaise de moins',
+    more: 'Une chaise de plus',
+    name: 'Votre nom (facultatif)',
+    coming: (people) => (people === 1 ? 'Je viens' : 'Nous venons'),
+    notComing: (people) =>
+      people === 1 ? 'Désolé, je ne peux pas venir' : 'Désolés, nous ne pouvons pas venir',
+    answer: "Votre réponse s'ouvre dans WhatsApp, déjà écrite. Vous appuyez sur envoyer.",
+    chooseHost: 'WhatsApp demande à qui la donner : choisissez la personne qui vous a invité.',
+    message: {
+      chairs: (count) => `Chaises : ${count}`,
+      name: (name) => `Nom : ${name}`,
+    },
+    past: 'Ce jour est passé.',
+    broken: "Ce lien n'est pas complet",
+    brokenText:
+      "Une partie s'est perdue en route. Demandez à la personne qui vous a invité de l'envoyer encore une fois.",
+    credit: (shop) => `L'hôte a écrit cette invitation. ${shop} ne fait que prêter la page.`,
+    own: 'Vous préparez aussi un événement ?',
+    ownLink: 'Créez votre invitation, gratuitement',
+    noScript:
+      'Cette invitation a besoin de JavaScript, qui est désactivé dans votre navigateur. Demandez le jour et le lieu à la personne qui vous a invité.',
+  },
+  labels: {
+    title: 'Étiquettes souvenir à imprimer, gratuites',
+    description:
+      "Écrivez les noms et un merci, choisissez les couleurs et imprimez les étiquettes pour du savon, du chocolat ou de l'eau. Gratuit, par notre boutique de Kumasi.",
+    heading: 'Des étiquettes pour vos souvenirs',
+    lead: "Écrivez les noms, choisissez les couleurs et imprimez la feuille. Puis collez les étiquettes sur du savon, du chocolat ou de l'eau.",
+    names: 'Les noms, en grandes lettres',
+    namesMissing: 'Écrivez les noms.',
+    date: 'Jour (facultatif)',
+    message: 'Message',
+    thanks: 'Merci de votre présence',
+    shape: 'Pour quoi faire ?',
+    shapes: {
+      sticker: { name: 'Savon, chocolat et biscuits', size: 'Étiquettes de 8 sur 5 cm' },
+      band: { name: "Bouteilles d'eau", size: 'Bandes de 19 sur 4,4 cm' },
+    },
+    look: 'Couleurs',
+    looks: {
+      petal: 'Pétales rouges',
+      arch: 'Arches bleues',
+      diamond: 'Losanges verts',
+      sun: 'Soleils jaunes',
+    },
+    guests: 'Invités',
+    each: 'Qui en reçoit un ?',
+    half: 'Un invité sur deux',
+    whole: 'Chaque invité',
+    preview: "L'étiquette",
+    need: (labels, fit, sheets) =>
+      `Il vous faut ${labels} ${labels === 1 ? 'étiquette' : 'étiquettes'}. Une feuille A4 en contient ${fit}, imprimez-la donc ${sheets} fois.`,
+    make: 'Préparer la feuille',
+    making: 'Nous dessinons les étiquettes',
+    ready:
+      "Votre feuille est prête. Si rien ne s'enregistre, ouvrez cette page dans Chrome ou Safari.",
+    save: "L'enregistrer (PDF)",
+    share: "L'envoyer à quelqu'un",
+    failed: "Votre téléphone n'a pas pu dessiner la feuille. Essayez sur un ordinateur.",
+    file: 'etiquettes',
+    tips: [
+      {
+        title: 'Le papier autocollant est le plus simple',
+        text: "Demandez du papier autocollant A4 à l'imprimerie. Le papier ordinaire va aussi, avec de la colle ou du ruban adhésif transparent.",
+      },
+      {
+        title: 'Imprimez en taille réelle',
+        text: "Choisissez « taille réelle » ou 100 %. Sinon l'imprimante peut réduire les étiquettes.",
+      },
+      {
+        title: "Essayez d'abord avec une seule",
+        text: 'Imprimez une feuille, découpez une étiquette et posez-la sur le savon ou la bouteille. Puis imprimez le reste.',
+      },
+    ],
+    choose: 'Choisissez les souvenirs, et votre liste se remplit toute seule',
+    places: { soap: 'Savon', sweets: 'Chocolat et biscuits', water: 'Eau' },
   },
   visit: {
     title: 'Nous trouver à Bomso, Kumasi : itinéraire et horaires',
@@ -314,11 +548,6 @@ export const fr: Text = {
         answer:
           "Utilisez le numéro affiché sur ce site. Vous réglez directement auprès de la boutique, jamais sur ce site. Nous ne demanderons jamais votre code PIN mobile money, un code reçu par téléphone ni les informations de votre carte bancaire. Si quelqu'un le fait, c'est une arnaque : ne répondez pas et appelez-nous.",
       },
-      {
-        ask: 'Pourquoi certains produits indiquent « Prix sur demande » ?',
-        answer:
-          "Nous n'avons pas encore ajouté tous les prix. Écrivez-nous ou appelez-nous pour les connaître.",
-      },
     ],
   },
   ordering: {
@@ -330,7 +559,7 @@ export const fr: Text = {
     steps: [
       {
         title: 'Trouvez vos bouteilles',
-        text: 'Parcourez les rayons. Les prix sont affichés, et quand il en manque un, vous pouvez nous le demander.',
+        text: 'Parcourez les rayons, ou cherchez un nom. Le prix est affiché sous chaque produit.',
       },
       {
         title: 'Faites votre liste',
@@ -450,6 +679,10 @@ export const fr: Text = {
       {
         heading: 'Quand vous nous contactez',
         text: "Si vous nous appelez, ou si vous nous envoyez votre liste ou une question par WhatsApp ou par SMS, nous voyons votre numéro et votre message. Une commande contient votre nom, l'heure, la façon de la recevoir, et l'adresse ou la remarque que vous avez écrite. Ce site n'en garde rien. WhatsApp et votre opérateur traitent les messages selon leurs propres conditions. Nous utilisons ce que vous envoyez pour vous répondre et préparer votre commande. Si vous nous demandez de trouver un livreur, nous lui donnons votre nom, votre numéro et votre adresse.",
+      },
+      {
+        heading: 'Invitations et étiquettes',
+        text: "Si vous créez une invitation ici, tout ce que vous écrivez est inscrit dans son lien, après le signe #. Les navigateurs ne nous envoient pas cette partie : nous ne la voyons donc jamais et ne pouvons pas la garder. Toute personne qui a le lien peut la lire, ainsi que votre numéro WhatsApp si vous l'avez donné. Ne l'envoyez donc qu'à vos invités. Leurs réponses vous parviennent sur WhatsApp, elles ne passent pas par nous. Votre navigateur peut garder le lien dans son historique. Les étiquettes sont dessinées sur votre propre téléphone ou ordinateur, et personne d'autre ne les voit.",
       },
       {
         heading: 'Vos droits',

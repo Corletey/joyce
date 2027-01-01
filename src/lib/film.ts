@@ -17,6 +17,13 @@ export function panelAt(tops: readonly number[], line: number, now: number, slac
 export const speedFor = (stopsToGo: number) =>
   Math.min(FILM.fastest, Math.max(1, Math.abs(stopsToGo)));
 
+/**
+ * How many milliseconds a film has been showing the same moment. `gap` is the time since the screen was
+ * last drawn. A long gap only means that the page was out of sight, so it never counts in full.
+ */
+export const standingFor = (before: number, moved: boolean, gap: number) =>
+  moved ? 0 : before + Math.min(gap, FILM.gap);
+
 /** The last stop that a film has reached. `stops` are in seconds. */
 export const stopAt = (seconds: number, stops: readonly number[]) =>
   Math.max(0, stops.filter((stop) => seconds >= stop).length - 1);

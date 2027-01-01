@@ -1,0 +1,222 @@
+---
+/**
+ * A shelf with one thing in every place, for somebody who plans an event. Visitors can change what
+ * stands there, and the button puts as many of everything as the event needs on their list.
+ * src/scripts/plan-shelf.ts keeps the numbers in step with the questions above it.
+ */
+import MissingBottle from './MissingBottle.astro';
+import PriceSticker from './PriceSticker.astro';
+import ProductPicture from './ProductPicture.astro';
+import { MAX_QUANTITY, site } from '@/constants';
+import { useLanguage } from '@/i18n';
+import type { Product } from '@/lib/catalogue';
+import { costOf, inWords, linesFor, partyChoices } from '@/lib/party';
+import { formatPhone } from '@/lib/phone';
+import { formatPrice } from '@/lib/price';
+
+interface Props {
+  title: string;
+  places: {
+    id: string;
+    label: string;
+    /** What visitors can choose from. */
+    products: Product[];
+    /** How many are needed before the visitor changes anything. */
+    count: number;
+    /** What stands there first: the id of a product, or null for nothing. */
+    first: string | null;
+    hidden?: boolean;
+  }[];
+}
+const { title } = Astro.props;
+const { t } = useLanguage(Astro.url);
+const text = t.party;
+const cedis = (amount: number) => formatPrice(amount, t.formatLocale);
+
+const places = Astro.props.places.map(({ products: goods, count, first: suggested, ...place }) => {
+  const choices = goods
+    .flatMap((product) => {
+      const sizes = partyChoices(product.id, product.data.options);
+      // The size or the flavour is only worth a word where there are several.
+      return sizes.map((size) => {
+        const name = product.data.name + (sizes.length > 1 ? `, ${size.label}` : '');
+        // "6 × Pack of 12 + 3 × Bottle" is clear. "10 × Melon" is not, so there the name comes back.
+        return { choice: size.pack ? size : { ...size, label: name }, product, name };
+      });
+    })
+    .sort((a, b) => a.choice.price - b.choice.price);
+  // If the suggestion is sold out, the cheapest takes its place.
+  const first =
+    suggested === null
+      ? undefined
+      : (choices.find(({ product }) => product.id === suggested) ?? choices[0]);
+  const lines = first ? linesFor(count, first.choice) : [];
+  // Sizes and flavours of one product share its picture.
+  const products = new Set(choices.map(({ product }) => product));
+  return { ...place, choices, first, lines, products: [...products] };
+});
+const total = costOf(places.flatMap(({ lines }) => lines));
+---
+
+<section aria-labelledby="plan-shelf" data-plan-shelf>
+  <h2 id="plan-shelf">{title}</h2>
+  <ul>
+    {places.map(({ id, label, choices, first, lines, products, hidden }) => (
+      <li data-kind={id} hidden={hidden}>
+        <div class="shelf">
+          {/* An empty place: none needed, or none wanted. */}
+          <span data-picture="" hidden={lines.length > 0}>
+            <MissingBottle />
+          </span>
+          {products.map((product) => (
+            <span
+              data-picture={product.id}
+              hidden={lines.length === 0 || product !== first?.product}
+            >
+              <ProductPicture product={product} />
+            </span>
+          ))}
+          <div class="tag" data-cost hidden={lines.length === 0}>
+            <PriceSticker options={[{ price: costOf(lines) }]} />
+          </div>
+        </div>
+        <div class="words">
+          <label>
+            {label}
+            <select>
+              {choices.map(({ choice, name }) => (
+                <option value={JSON.stringify(choice)} selected={choice === first?.choice}>
+                  {name}, {cedis(choice.price)}
+                </option>
+              ))}
+              <option value="" selected={!first}>
+                {text.leaveOut}
+              </option>
+            </select>
+          </label>
+          <p data-lines>{inWords(lines)}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class="end">
+    <p>
+      {text.together} <output data-total>{cedis(total)}</output>
+    </p>
+    <button class="button" type="button" data-fill>
+      {text.fill}
+    </button>
+  </div>
+  <p class="too-many" data-too-many hidden>
+    {text.tooMany(MAX_QUANTITY)} <a href={`tel:${site.phone}`}>{formatPhone(site.phone)}</a>
+  </p>
+</section>
+
+<style>
+  /* One long board. Three or four places share it, depending on the spirits. */
+  ul {
+    isolation: isolate;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin-block: var(--space-l);
+  }
+
+  /* Leaves the picture itself standing on the shelf, as if this were not here. */
+  .shelf span {
+    display: contents;
+  }
+
+  /* Hangs over the edge of the board, in front of whatever is below it. */
+  .tag {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    left: 50%;
+    translate: -50% 20%;
+  }
+
+  label {
+    display: grid;
+    gap: var(--space-2xs);
+    font: 400 var(--text-heading) / 1.2 var(--font-display);
+  }
+
+  select {
+    width: 100%;
+    height: var(--field);
+    padding-inline: var(--space-xs);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--shelf);
+    font: 400 var(--text-body) / 1.2 var(--font);
+    text-overflow: ellipsis;
+  }
+
+  .words {
+    padding: var(--space-l) var(--space-s) 0;
+    text-align: center;
+  }
+
+  .words p {
+    margin-top: var(--space-2xs);
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  /* Phones and tablets: a rack with one board below the other, so that the names can be read. The bottle is
+     on the left, the words beside it. */
+  @media (max-width: 64rem) {
+    ul {
+      grid-auto-flow: row;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      align-items: center;
+    }
+
+    .shelf {
+      --shelf-card: var(--shelf-low);
+    }
+
+    .words {
+      padding: 0 0 0 var(--space-s);
+      text-align: left;
+    }
+
+    .button {
+      flex-grow: 1;
+    }
+  }
+
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+    padding-top: var(--space-m);
+    border-top: var(--stroke) solid var(--ink);
+  }
+
+  .end p {
+    font-size: var(--text-lead);
+    font-weight: 600;
+  }
+
+  output {
+    margin-left: var(--space-2xs);
+    font: 400 var(--text-title) / 1 var(--font-display);
+  }
+
+  .button {
+    padding: var(--space-xs) var(--space-l);
+    font-size: var(--text-lead);
+  }
+
+  .too-many {
+    margin-top: var(--space-m);
+  }
+</style>

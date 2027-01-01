@@ -9,7 +9,11 @@
     },
     {
       "id": "bag-of-30",
-      "price": 15
+      "price": 15,
+      "pack": {
+        "of": "single-sachet",
+        "count": 30
+      }
     }
   ],
   "inStock": true,

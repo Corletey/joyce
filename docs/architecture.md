@@ -35,6 +35,10 @@ use `constants`. Nothing in `lib` may import a component or a page.
 ## How an order works
 
 1. "Add to list" saves the product id, option id and quantity in the visitor's browser.
+   The party calculator and the page with the labels put many goods on the list at once. They send a
+   message that `src/scripts/basket-panel.ts` listens for, so the list stays the only place that writes.
+   Each line remembers how many of it came from which of the two. A new answer then replaces the old one
+   from the same page, also in a later visit, and leaves alone what customers chose themselves.
 2. Opening the list fetches `/catalogue.json` (`/fr/catalogue.json` in French), a small file of current
    names and prices. Anything no longer sold is taken off the list, and the visitor is told.
 3. `src/lib/basket.ts` joins the two, and `src/lib/whatsapp.ts` writes the message. It is in English in
@@ -45,6 +49,28 @@ use `constants`. Nothing in `lib` may import a component or a page.
 
 Prices are never saved in the browser, so an old list cannot show an old price. The price in a
 message is typed text that a customer could edit, so the shop always confirms it.
+
+## Planning an event
+
+Three pages belong together: the number of bottles, the invitation and the labels for souvenirs. Tabs under
+the name of the page lead from one to the next (`PlanTabs.astro`).
+
+- **An invitation is written in its link,** after the # sign, and never reaches a server.
+  [Decision 0007](decisions/0007-invitations-live-in-their-link.md) says why. `src/lib/invitation.ts` has all
+  rules: what may stand in an invitation, and how it gets into the link and out again.
+- The host writes it at `/invitation/`. The guests open `/invited/`. Both show the same sign,
+  `Invitation.astro`, and `src/scripts/invitation-card.ts` writes the words on it.
+- The page for guests has a frame of its own, `GuestLayout.astro`, without the menu, the list and the
+  question about age. [compliance.md](compliance.md) says why. What search engines and other apps need to
+  know about a page is in `Head.astro`, which both frames use.
+- The link to the labels, and the link to the same page in the other language, take the names along, again
+  after the # sign. `src/scripts/take-along.ts` does this, and it keeps the names in the address of the page
+  itself.
+- **Labels are drawn on a canvas** by `src/scripts/label-art.ts`, with the colours from `tokens.css`. The
+  same code draws the small preview and the sheet for the printer, which has 300 dots per inch.
+  `src/lib/labels.ts` works out where each label goes on the sheet and puts the finished picture into a PDF.
+- **Bottles and souvenirs share one kind of shelf,** `PlanShelf.astro` with `src/scripts/plan-shelf.ts`. Each
+  of the two pages tells it how many of everything are needed.
 
 ## The films
 
@@ -67,13 +93,18 @@ The shop front, the bottles on the counter and the crates are 3D scenes, rendere
   a yes to that question, a page that is complete, and a visitor who is less than one and a half screens
   away. The videos that run backwards also wait until the camera has left its first stop.
 - People who prefer less motion, save data or have a very slow connection never download a film. For them
-  the still pictures fade into each other. The same happens when a film does not arrive.
+  the still pictures fade into each other. The same happens when a film does not arrive, does not start
+  within one and a half seconds, or is stopped by the phone. Some iPhones say that a film is ready and then
+  never play it, so nothing on the page may wait for a film without a limit. After one film that does not
+  play, the page cancels the others. An iPhone in low power mode refuses every film that was not started by a
+  press, and its owner would pay for several megabytes of nothing.
 
 ## Before a page is ready, and when something fails
 
 | Moment                               | What the visitor sees                                | Where                                     |
 | ------------------------------------ | ---------------------------------------------------- | ----------------------------------------- |
 | The first page of a visit is loading | Our bottle fills up, for 1.3 to 3.5 seconds          | `Arrival.astro`, `first.js`, `arrival.ts` |
+| A button is pressed too early        | It works as soon as our scripts have arrived         | `first.js`                                |
 | One of our scripts fails             | A notice with the button "Load again" and our number | `Trouble.astro`, `first.js`               |
 | The address does not exist           | An empty place on the shelf, and a search box        | `src/pages/404.astro`                     |
 | There is no internet connection      | The closed shutter, with the phone number and hours  | `offline.astro`, `service-worker.js`      |
@@ -95,15 +126,20 @@ page is a slow one. This is what keeps the pages light:
   `--shelf-card` or `--shelf-product` in `tokens.css`, change it there as well.
 - **The cedi sign has a file of its own.** In the fonts it sits among hundreds of rare letters, which every
   price would bring in. See [src/assets/letters](../src/assets/letters/README.md).
-- **Products further down are not drawn yet.** The browser skips their cards until they come near
-  (`content-visibility` in `ProductGrid.astro`). `--under-shelf` in `tokens.css` tells it how much room to
-  keep free, so that the page does not jump.
+- **Pictures further down load when the visitor comes near.** We do not use `content-visibility`, which
+  skips whole cards until then. It saved no time in Chrome on a slow phone, and in Safari the pictures of a
+  shelf only started to load when the shelf was already on the screen.
 - **Films come last,** as described above.
+- **Pictures and films of the shop keep only the detail that people can see.** With the settings in
+  `PHONE_QUALITY` (`src/lib/scenes.ts`) and `SHAPES` (`studio/pack.mjs`) the files became 30 to 45 percent
+  lighter, and they look the same on a screen. After a change, compare the old and the new file at full
+  size.
 
-`tests/e2e/weight.spec.ts` fails when a page becomes heavier than it should be. To see how a page feels on
-a slow phone, build the site, run `npm run preview`, open it in Google Chrome and start Lighthouse from the
-developer tools. On 31 December 2026 the pages we measured scored between 92 and 100 out of 100 for speed,
-on a simulated phone with slow mobile data.
+`tests/e2e/weight.spec.ts` fails when a page, or the first visit to the home page, becomes heavier than it
+should be. To see how a page feels on a slow phone, build the site, run `npm run preview`, open it in Google
+Chrome and start Lighthouse from the developer tools. On 1 January 2027, on a simulated phone with slow
+mobile data, the home page scored between 87 and 92 out of 100 for speed, the shop 99 and the page of a
+product 100. The same page can differ by several points from one run to the next, so measure more than once.
 
 ## Growing
 

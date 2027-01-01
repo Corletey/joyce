@@ -135,6 +135,9 @@ const {
     <div>
       <strong data-line-name></strong>
       <span class="amount" data-line-price></span>
+      <button class="remove" type="button" data-line-remove>
+        {t.remove}
+      </button>
     </div>
     <div class="quantity">
       <button type="button" data-line-less>
@@ -220,14 +223,32 @@ const {
     font-family: var(--font-display);
   }
 
+  /* As high as a finger needs, without making the line higher. */
+  .remove {
+    min-height: var(--tap);
+    margin: calc(-1 * var(--space-2xs)) var(--space-2xs);
+    padding-inline: var(--space-2xs);
+    border: 0;
+    background: none;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .remove:hover {
+    color: var(--awning-deep);
+  }
+
   .quantity {
     display: flex;
     align-items: center;
     flex: none;
   }
 
+  /* Room for three digits, so that the buttons of all lines stand below each other. */
   .quantity span {
-    min-width: var(--space-l);
+    min-width: var(--tap);
     text-align: center;
   }
 

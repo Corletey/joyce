@@ -5,7 +5,8 @@
   "options": [
     {
       "id": "can",
-      "price": 12
+      "price": 12,
+      "forParty": false
     }
   ],
   "inStock": true,

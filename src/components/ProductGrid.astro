@@ -99,13 +99,6 @@ const mayBeWide = !row || products.length <= SHOWN.halfShelf;
     flex: 0 0 calc(100% / var(--places) - var(--hairline) / 10);
   }
 
-  /* Long shelves: the browser leaves out what is far from the screen until it comes near. Until then
-     it counts with this height, so that the page has the right length from the start. */
-  .grid > :global(.card) {
-    content-visibility: auto;
-    contain-intrinsic-height: auto calc(var(--shelf-card) + var(--under-shelf));
-  }
-
   .row {
     overflow-x: auto;
     scroll-behavior: smooth;

@@ -4,7 +4,7 @@
  * tall one.
  */
 import { getImage } from 'astro:assets';
-import { scene, SCENE_WIDTHS } from '@/lib/scenes';
+import { PHONE_QUALITY, scene, SCENE_WIDTHS } from '@/lib/scenes';
 
 interface Props {
   name: string;
@@ -16,8 +16,8 @@ interface Props {
 }
 const { name, alt = '', priority = false, sizes } = Astro.props;
 const { wide, tall } = scene(name);
-const make = (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') =>
-  getImage({ src, format, widths: widths.filter((width) => width <= src.width) });
+const make = (src: ImageMetadata, widths: number[], format: 'avif' | 'webp', quality?: number) =>
+  getImage({ src, format, quality, widths: widths.filter((width) => width <= src.width) });
 const widths = sizes ? SCENE_WIDTHS.part : SCENE_WIDTHS.wide;
 const [wideAvif, wideWebp] = await Promise.all([
   make(wide, widths, 'avif'),
@@ -26,8 +26,8 @@ const [wideAvif, wideWebp] = await Promise.all([
 const [tallAvif, tallWebp] = sizes
   ? []
   : await Promise.all([
-      make(tall, SCENE_WIDTHS.tall, 'avif'),
-      make(tall, SCENE_WIDTHS.tall, 'webp'),
+      make(tall, SCENE_WIDTHS.tall, 'avif', PHONE_QUALITY.avif),
+      make(tall, SCENE_WIDTHS.tall, 'webp', PHONE_QUALITY.webp),
     ]);
 const phone = '(max-aspect-ratio: 1/1)';
 ---

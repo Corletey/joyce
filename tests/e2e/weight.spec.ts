@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { enter } from './helpers.ts';
+import { enter, invitation, linkTo, openFully } from './helpers.ts';
 
 /**
  * What a page costs to download. Many visitors pay for every megabyte, and a heavy page is a slow one.
@@ -25,10 +25,24 @@ const files = (page: Page) =>
 const weigh = (list: { name: string; size: number }[], kind: RegExp) =>
   list.filter(({ name }) => kind.test(name)).reduce((sum, { size }) => sum + size, 0);
 
+/**
+ * What somebody downloads who comes for the first time, until the question about age can be answered:
+ * the shut shop, the open shop behind it, and the film of the shutter that rolls up.
+ */
+const FIRST_VISIT = { mobile: 850, desktop: 1000 };
+
+test('the first visit stays light', async ({ page, isMobile }) => {
+  await page.goto('/');
+  // The film is the last to come. It gets this address when all of it is there.
+  await expect(page.locator('#age-gate video')).toHaveAttribute('src', /^blob:/);
+  const weight = weigh(await files(page), /\.(mp4|webp|avif|png|jpg|svg)$/);
+  expect(weight).toBeLessThan(isMobile ? FIRST_VISIT.mobile : FIRST_VISIT.desktop);
+});
+
 for (const [path, limit] of Object.entries(PICTURES)) {
   test(`${path} stays light`, async ({ page }) => {
     await enter(page);
-    await page.goto(path, { waitUntil: 'networkidle' });
+    await openFully(page, path);
     const list = await files(page);
     expect(weigh(list, /\.(webp|avif|png|jpg|svg)$/)).toBeLessThan(limit);
     expect(weigh(list, /\.woff2$/)).toBeLessThan(LETTERS);
@@ -37,10 +51,19 @@ for (const [path, limit] of Object.entries(PICTURES)) {
   });
 }
 
+/** Everything that a guest downloads to read an invitation, in kilobytes. */
+const INVITATION = 160;
+
+test('an invitation costs a guest very little data', async ({ page }) => {
+  await page.goto(linkTo(), { waitUntil: 'networkidle' });
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(invitation.names);
+  expect(weigh(await files(page), /./)).toBeLessThan(INVITATION);
+});
+
 test('every screen gets product pictures of the right size', async ({ page }) => {
   await enter(page);
   for (const path of ['/shop/', '/products/gordons-london-dry-gin/']) {
-    await page.goto(path, { waitUntil: 'networkidle' });
+    await openFully(page, path);
     const pictures = await page.locator('.shelf img').evaluateAll((all) =>
       (all as HTMLImageElement[])
         .filter((img) => img.complete && img.currentSrc)

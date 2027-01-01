@@ -1,0 +1,239 @@
+---
+/** The page on which a host writes an invitation. */
+import Canopy from '@/components/Canopy.astro';
+import Invitation from '@/components/Invitation.astro';
+import Notes from '@/components/Notes.astro';
+import PageHead from '@/components/PageHead.astro';
+import PlanTabs from '@/components/PlanTabs.astro';
+import Question from '@/components/Question.astro';
+import Scene from '@/components/Scene.astro';
+import { INVITATION } from '@/constants';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { EVENT_KINDS } from '@/lib/invitation';
+
+export const getStaticPaths = languagePaths;
+const { t } = useLanguage(Astro.url);
+const text = t.invitation;
+const first = text.kinds[EVENT_KINDS[0]];
+const programme = Object.entries(first.programme);
+const lines = Array.from({ length: INVITATION.lines }, (_, index) => programme[index] ?? ['', '']);
+---
+
+<BaseLayout title={text.title} description={text.description}>
+  <PageHead title={text.heading} lead={text.lead}>
+    <Scene slot="picture" name="wedding" sizes="(min-width: 62rem) 42vw, 100vw" priority />
+  </PageHead>
+  <PlanTabs />
+  <form data-host novalidate>
+    <div class="wrap">
+      <div class="questions">
+        <fieldset>
+          <legend>{text.kind}</legend>
+          <div class="choices">
+            {EVENT_KINDS.map((id, index) => (
+              <label>
+                <input type="radio" name="kind" value={id} checked={index === 0} />
+                <span>
+                  <span class="flag" data-event={id}>
+                    <Canopy id={id} />
+                  </span>
+                  {text.kinds[id].name}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <Question name="names" label={text.names} mistake={text.mistakes.names}>
+          <input
+            name="names"
+            maxlength={INVITATION.names}
+            placeholder={first.example}
+            autocomplete="off"
+            aria-describedby="names-mistake"
+          />
+        </Question>
+        <div class="pair">
+          <Question name="date" label={text.date} mistake={text.mistakes.date}>
+            <input type="date" name="date" aria-describedby="date-mistake" />
+          </Question>
+          <Question name="place" label={text.place} mistake={text.mistakes.place}>
+            <input
+              name="place"
+              maxlength={INVITATION.place}
+              placeholder={text.placeExample}
+              autocomplete="off"
+              aria-describedby="place-mistake"
+            />
+          </Question>
+        </div>
+        <fieldset aria-describedby="programme-note programme-mistake">
+          <legend>{text.programme}</legend>
+          {lines.map(([time, what], index) => (
+            <div class="line" data-line>
+              <input type="time" value={time} aria-label={text.time(index + 1)} />
+              <input
+                value={what}
+                maxlength={INVITATION.line}
+                autocomplete="off"
+                aria-label={text.what(index + 1)}
+              />
+            </div>
+          ))}
+          <p id="programme-note">{text.programmeNote}</p>
+          <p class="mistake" id="programme-mistake" data-mistake="programme" hidden>
+            {text.mistakes.programme}
+          </p>
+        </fieldset>
+        <Question
+          name="phone"
+          label={text.phone}
+          mistake={text.mistakes.phone}
+          note={text.phoneNote}
+        >
+          <input
+            type="tel"
+            name="phone"
+            placeholder={text.phoneExample}
+            autocomplete="tel"
+            aria-describedby="phone-note phone-mistake"
+          />
+        </Question>
+      </div>
+      <section class="preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">{text.preview}</h2>
+        {/* A picture of the page, so nothing in it can be pressed or is read aloud twice. */}
+        <div inert aria-hidden="true">
+          <Invitation title={first.example} as="p" />
+        </div>
+      </section>
+      <div class="send">
+        <button class="button button--leaf" type="submit" value="send">
+          {text.send}
+        </button>
+        <button class="button button--white" type="submit" value="copy">
+          {text.copy}
+        </button>
+        <button class="button button--white" type="submit" value="see">
+          {text.see}
+        </button>
+      </div>
+    </div>
+  </form>
+  <Notes label={t.visit.good} notes={text.notes} />
+</BaseLayout>
+
+<style>
+  form {
+    padding-block: var(--section);
+    background: var(--sun-pale);
+  }
+
+  form .wrap {
+    display: grid;
+    gap: var(--space-xl) var(--column-gap);
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: var(--space-2xs);
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .choices {
+    --columns: 3;
+    gap: var(--space-xs);
+  }
+
+  .choices label > span {
+    padding: var(--space-xs) var(--space-3xs);
+    font: 400 var(--text-small) / 1.1 var(--font-display);
+    text-align: center;
+  }
+
+  .flag {
+    display: block;
+    width: 78%;
+    height: var(--tap);
+    margin: 0 auto var(--space-xs);
+  }
+
+  .pair {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .line {
+    display: grid;
+    grid-template-columns: var(--value) minmax(0, 1fr);
+    gap: var(--space-2xs);
+    margin-bottom: var(--space-2xs);
+  }
+
+  .line input {
+    height: var(--field);
+    padding-inline: var(--space-xs);
+    font: 400 var(--text-body) / 1 var(--font);
+  }
+
+  .preview h2 {
+    margin-bottom: var(--space-s);
+    font-size: var(--text-subtitle);
+    text-shadow: none;
+  }
+
+  .preview > div {
+    border: var(--space-3xs) solid var(--shelf);
+    border-radius: var(--radius);
+    box-shadow: var(--lift);
+    overflow: hidden;
+  }
+
+  .send {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .send .button {
+    flex: 1 1 auto;
+  }
+
+  @media (min-width: 40rem) {
+    .pair {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    form .wrap {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--sign));
+      grid-template-rows: auto 1fr;
+    }
+
+    .preview {
+      grid-area: 1 / 2 / 3 / 3;
+    }
+
+    .preview > div {
+      position: sticky;
+      top: calc(var(--header) + var(--space-l));
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .choices {
+      --columns: 6;
+    }
+  }
+</style>
+
+<script>
+  import '@/scripts/invitation-host';
+</script>

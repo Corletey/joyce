@@ -20,6 +20,8 @@
   --leaf: #2c6e49;
   --shelf: #f3f7f8;
   --ink: #0f2a35;
+  /* Only for what people print. A printer leaves white paper as it is. */
+  --paper: #ffffff;
 
   /* The same tins, thinned with white or darkened with ink */
   --wall-lit: #9dc3e0;
@@ -50,6 +52,7 @@
   --shadow-hard: rgb(15 42 53 / 0.38);
   --shadow-dark: rgb(6 20 28 / 0.72);
   --gloss: rgb(255 255 255 / 0.75);
+  --sun-glow: rgb(255 182 39 / 0.45);
   --clear: rgb(255 255 255 / 0);
   --lift: 0 0.75rem 1.75rem -0.75rem var(--shadow-hard);
   --lift-small: 0 0.35rem 0.6rem -0.3rem var(--shadow-hard);
@@ -102,8 +105,6 @@
   /* Lower ones: beside a text that is being read, and with nothing on it but a sign */
   --shelf-beside: clamp(8.5rem, 28svh, 16rem);
   --shelf-low: 11rem;
-  /* The usual height of what is under a bottle: the board, the name, the taste and the button */
-  --under-shelf: 13rem;
   --ledge: 0.9rem;
   --board: 1.75rem;
   --places: 2;
@@ -133,6 +134,17 @@
   --crate: clamp(2.6rem, 13vw, 5.6rem);
   --foot: 3.25rem;
   --pattern: 1.5rem;
+
+  /* An invitation. "cqi" is one hundredth of the width of the invitation, which is a whole screen for
+     guests and a small preview for the host who writes it. */
+  --text-names: clamp(2.1rem, 11cqi, 5rem);
+  --roof: clamp(7rem, 30cqi, 17rem);
+  --pole: clamp(0.35rem, 1.6cqi, 0.75rem);
+  --bulb: clamp(0.5rem, 2.6cqi, 0.9rem);
+  --calendar: clamp(6.5rem, 30cqi, 9.5rem);
+  --chair: clamp(2.6rem, 15cqi, 4.75rem);
+  --venue: 76rem;
+
   --header: 5rem;
   --strip: 2.6rem;
   --slat: 1.05rem;
@@ -241,6 +253,35 @@
   --lettering: var(--awning-shade);
   background: var(--awning);
   color: var(--words);
+}
+
+/* The cloth of the canopy at every kind of event. Black and red are the colours of a funeral in Ghana. */
+[data-event] {
+  --cloth: var(--awning);
+  --cloth-2: var(--shelf);
+}
+
+[data-event='engagement'] {
+  --cloth: var(--sun);
+}
+
+[data-event='outdooring'] {
+  --cloth: var(--wall-deep);
+}
+
+[data-event='birthday'] {
+  --cloth: var(--sun);
+  --cloth-2: var(--awning);
+}
+
+[data-event='funeral'] {
+  --cloth: var(--ink);
+  --cloth-2: var(--awning);
+}
+
+[data-event='party'] {
+  --cloth: var(--leaf);
+  --cloth-2: var(--sun);
 }
 
 /* A white sign on any of the above goes back to dark words. */

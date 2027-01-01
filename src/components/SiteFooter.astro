@@ -14,9 +14,9 @@ const help = [
   { href: link('/how-to-order/'), label: t.nav.order },
   { href: link('/find-my-drink/'), label: t.nav.finder },
   { href: link('/how-many-bottles/'), label: t.footer.party },
+  { href: link('/invitation/'), label: t.footer.invitation },
+  { href: link('/labels/'), label: t.footer.labels },
   { href: link('/blog/'), label: t.nav.blog },
-  { href: link('/about/'), label: t.footer.about },
-  { href: link('/privacy/'), label: t.footer.privacy },
 ];
 ---
 
@@ -65,6 +65,7 @@ const help = [
           <span class="unbroken">{site.address.digital}</span>
           <span>{t.hours.label}</span>
           <a href={directionsUrl}>{t.footer.directions}</a>
+          <a href={link('/about/')}>{t.footer.about}</a>
         </address>
       </div>
     </div>
@@ -73,6 +74,7 @@ const help = [
       <p>
         © {new Date().getFullYear()} {site.name}
       </p>
+      <a href={link('/privacy/')}>{t.footer.privacy}</a>
       <a href="#main">{t.footer.top}</a>
     </div>
   </div>
@@ -194,6 +196,14 @@ const help = [
 
     .contact .button {
       flex: 1 1 auto;
+    }
+
+    .last {
+      flex-wrap: wrap;
+    }
+
+    .last p {
+      flex-basis: 100%;
     }
   }
 </style>

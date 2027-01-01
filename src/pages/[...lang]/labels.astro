@@ -1,0 +1,261 @@
+---
+/** The page on which a host makes labels for the souvenirs, and puts the souvenirs on the list. */
+import Notes from '@/components/Notes.astro';
+import PageHead from '@/components/PageHead.astro';
+import PlanShelf from '@/components/PlanShelf.astro';
+import PlanTabs from '@/components/PlanTabs.astro';
+import Question from '@/components/Question.astro';
+import Scene from '@/components/Scene.astro';
+import { BLOCKS, INVITATION, LABEL_PAINT, LABELS, PARTY } from '@/constants';
+import { languagePaths, useLanguage } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProducts } from '@/lib/catalogue';
+import { LABEL_LOOKS, LABEL_SHAPES, placesOnSheet, SOUVENIRS, souvenirsFor } from '@/lib/labels';
+
+export const getStaticPaths = languagePaths;
+const { lang, t } = useLanguage(Astro.url);
+const text = t.labels;
+// The answer is already in the page before any script runs.
+const { guests } = PARTY.defaults;
+const count = souvenirsFor(guests, false);
+const fit = placesOnSheet(LABEL_SHAPES[0]).length;
+const products = (await getProducts(lang)).filter(({ data }) => data.inStock && data.souvenir);
+const places = SOUVENIRS.map(({ id, category }) => ({
+  id,
+  label: text.places[id],
+  products: products.filter(({ data }) => data.category.id === category),
+  count,
+  first: id === 'soap' ? LABELS.suggest : null,
+}));
+---
+
+<BaseLayout title={text.title} description={text.description}>
+  <PageHead title={text.heading} lead={text.lead}>
+    <Scene slot="picture" name="gift" sizes="(min-width: 62rem) 42vw, 100vw" priority />
+  </PageHead>
+  <PlanTabs />
+  <form data-labels novalidate>
+    <div class="wrap">
+      <div class="maker">
+        <div class="questions">
+          <Question name="names" label={text.names} mistake={text.namesMissing}>
+            <input
+              name="names"
+              maxlength={INVITATION.names}
+              placeholder={t.invitation.kinds.wedding.example}
+              autocomplete="off"
+              aria-describedby="names-mistake"
+            />
+          </Question>
+          <div class="pair">
+            <label>
+              {text.date}
+              <input type="date" name="date" />
+            </label>
+            <label>
+              {text.message}
+              <input
+                name="message"
+                value={text.thanks}
+                maxlength={LABELS.message}
+                autocomplete="off"
+              />
+            </label>
+          </div>
+          <fieldset>
+            <legend>{text.shape}</legend>
+            <div class="choices">
+              {LABEL_SHAPES.map((id, index) => (
+                <label>
+                  <input type="radio" name="shape" value={id} checked={index === 0} />
+                  <span>
+                    {text.shapes[id].name}
+                    <small>{text.shapes[id].size}</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>{text.look}</legend>
+            <div class="choices looks">
+              {LABEL_LOOKS.map((id, index) => (
+                <label>
+                  <input type="radio" name="look" value={id} checked={index === 0} />
+                  <span>
+                    <svg
+                      viewBox="0 0 400 100"
+                      style={`--paint: var(--${LABEL_PAINT[id].blocks})`}
+                      aria-hidden="true"
+                    >
+                      <rect width="400" height="100" />
+                      {/* Two and two face each other, as on the label. */}
+                      {['0) scale(1', '200) scale(-1', '200) scale(1', '400) scale(-1'].map(
+                        (turn) => (
+                          <path d={BLOCKS[id]} transform={`translate(${turn} 1)`} />
+                        ),
+                      )}
+                    </svg>
+                    {text.looks[id]}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="pair">
+            <label>
+              {text.guests}
+              <input
+                type="number"
+                name="guests"
+                min="1"
+                max={PARTY.maxGuests}
+                value={guests}
+                inputmode="numeric"
+              />
+            </label>
+            <label>
+              {text.each}
+              <select name="each">
+                <option value="half">{text.half}</option>
+                <option value="whole">{text.whole}</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <section class="preview wall" aria-labelledby="preview-title">
+          <h2 id="preview-title">{text.preview}</h2>
+          <div class="label" data-preview></div>
+          <p data-need>{text.need(count, fit, Math.ceil(count / fit))}</p>
+          <div class="make">
+            <button class="button button--leaf" type="submit" data-make>
+              {text.make}
+            </button>
+            <a class="button button--leaf" download data-save hidden>
+              {text.save}
+            </a>
+            <button class="button button--white" type="button" data-share hidden>
+              {text.share}
+            </button>
+          </div>
+          <p role="status" data-status></p>
+        </section>
+      </div>
+      <PlanShelf title={text.choose} places={places} />
+    </div>
+  </form>
+  <Notes label={t.visit.good} notes={text.tips} />
+</BaseLayout>
+
+<style>
+  form {
+    padding-block: var(--section);
+    background: var(--sun-pale);
+  }
+
+  .maker {
+    display: grid;
+    gap: var(--space-xl) var(--column-gap);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .pair {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: var(--space-2xs);
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .choices {
+    --columns: 2;
+    gap: var(--space-xs);
+  }
+
+  .looks label > span {
+    padding: var(--space-2xs) var(--space-2xs) var(--space-xs);
+    font-size: var(--text-small);
+    text-align: center;
+  }
+
+  .looks svg {
+    width: 100%;
+    margin-bottom: var(--space-2xs);
+  }
+
+  rect {
+    fill: var(--paint);
+  }
+
+  path {
+    fill: var(--paper);
+    fill-rule: evenodd;
+  }
+
+  .preview {
+    display: grid;
+    align-content: start;
+    gap: var(--space-m);
+    padding: var(--box-padding);
+    border-radius: var(--radius);
+  }
+
+  .preview h2 {
+    font-size: var(--text-subtitle);
+    text-shadow: none;
+  }
+
+  .label :global(canvas) {
+    display: block;
+    width: 100%;
+  }
+
+  .label[data-preview='sticker'] {
+    box-shadow: var(--lift);
+    rotate: -1.5deg;
+  }
+
+  .label[data-preview='band'] {
+    width: 62%;
+    margin-inline: auto;
+  }
+
+  .make {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .make .button {
+    flex: 1 1 auto;
+  }
+
+  @media (min-width: 40rem) {
+    .pair {
+      grid-template-columns: 1fr 2fr;
+    }
+
+    .looks {
+      --columns: 4;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .maker {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--sign));
+    }
+  }
+</style>
+
+<script>
+  import '@/scripts/labels';
+</script>

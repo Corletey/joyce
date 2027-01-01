@@ -22,10 +22,12 @@ if (!source || !blender)
   );
 
 /**
- * How much of each frame a film keeps. A lower number is a better picture and a larger file. Phones get
- * smaller files, because data costs money. A film is as large as the frames that make.mjs rendered.
+ * How much of each frame a film keeps. A lower number is a better picture and a larger file. With these
+ * nobody sees a difference from a film of twice the size, because every picture is gone in a moment.
+ * Phones get smaller files, because data costs money. A film is as large as the frames that make.mjs
+ * rendered.
  */
-const SHAPES = { wide: { quality: 23 }, tall: { quality: 25 } };
+const SHAPES = { wide: { quality: 26 }, tall: { quality: 28 } };
 /** Frames a second, as in the cinema. */
 const SPEED = 24;
 /** At each stop the film stands still for this many frames, so that a browser can pause in time. */

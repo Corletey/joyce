@@ -1,15 +1,17 @@
-import { ADDED_MESSAGE_MS, site, STORAGE } from '../constants';
+import { ADDED_MESSAGE_MS, DOUBLE_PRESS_MS, FILL_LIST, site, STORAGE } from '../constants';
 import { localPath } from '../i18n/languages';
 import { pageLanguage, pageText as t } from '../i18n/page-text';
 import {
   addToBasket,
   basketTotal,
+  fillBasket,
   isSame,
   parseBasket,
   resolveBasket,
   setQuantity,
   type BasketLine,
   type CatalogueItem,
+  type PlannedGoods,
   type ResolvedLine,
 } from '../lib/basket';
 import { dayName, pickupDays, type PickupDay } from '../lib/pickup';
@@ -29,8 +31,9 @@ const status = find('[data-basket-status]');
 const change = find('[data-basket-change]');
 const gone = find('[data-basket-gone]');
 const order = find<HTMLFormElement>('[data-order]');
-const daySelect = find<HTMLSelectElement>('[name=date]');
-const hourSelect = find<HTMLSelectElement>('[name=hour]');
+// The list is on every page, and some of them have a form of their own that asks for a day.
+const daySelect = order.querySelector<HTMLSelectElement>('[name=date]')!;
+const hourSelect = order.querySelector<HTMLSelectElement>('[name=hour]')!;
 
 let lines: BasketLine[] = parseBasket(readStored(KEY));
 /** What the panel last showed, so the message always matches what the visitor saw. */
@@ -38,6 +41,8 @@ let shownLines: ResolvedLine[] = [];
 let catalogue: Promise<CatalogueItem[]> | undefined;
 /** Worked out when the list opens, because the page itself may have been built days ago. */
 let days: PickupDay[] = [];
+/** When a line last left the list, on the clock of the events. */
+let lineGoneAt = -Infinity;
 
 const cedis = (amount: number) => formatPrice(amount, t.formatLocale);
 
@@ -106,22 +111,26 @@ function drawLine(line: ResolvedLine): DocumentFragment {
   part('name').textContent = name;
   part('price').textContent = line.price === null ? t.price.ask : cedis(line.price * line.quantity);
   part('quantity').textContent = String(line.quantity);
-  for (const [action, step] of [
-    ['less', -1],
-    ['more', 1],
+  for (const [action, quantity, label] of [
+    ['less', line.quantity - 1, t.basket.removeOne(name)],
+    ['more', line.quantity + 1, t.basket.addOne(name)],
+    ['remove', 0, t.basket.removeAll(name)],
   ] as const) {
     const button = part(action);
-    button.setAttribute('aria-label', step > 0 ? t.basket.addOne(name) : t.basket.removeOne(name));
-    button.addEventListener('click', async () => {
+    button.setAttribute('aria-label', label);
+    button.addEventListener('click', async ({ timeStamp }) => {
+      // When a line goes, the next one moves up under the finger. A double press must not touch that one.
+      if (timeStamp - lineGoneAt < DOUBLE_PRESS_MS) return;
+      if (quantity === 0) lineGoneAt = timeStamp;
       const place = [...list.children].indexOf(button.closest('li')!);
-      update(setQuantity(lines, line.productId, line.optionId, line.quantity + step));
+      update(setQuantity(lines, line.productId, line.optionId, quantity));
       await render();
       // Redrawing removes the pressed button, so put keyboard focus back in the same place.
       const target = list.children[place]?.querySelector<HTMLElement>(`[data-line-${action}]`);
       (target ?? find('[data-basket-close]')).focus();
-      const quantity = lines.find((kept) => isSame(kept, line))?.quantity;
-      change.textContent = quantity
-        ? t.basket.changed(name, quantity, find('[data-basket-total]').textContent!)
+      const now = lines.find((kept) => isSame(kept, line))?.quantity;
+      change.textContent = now
+        ? t.basket.changed(name, now, find('[data-basket-total]').textContent!)
         : t.basket.removed(name);
     });
   }
@@ -169,6 +178,15 @@ function showHours() {
   );
 }
 
+function openPanel() {
+  gone.hidden = true;
+  change.textContent = '';
+  showChoice();
+  showDays();
+  void render();
+  panel.showModal();
+}
+
 /**
  * Only a press on the dark area closes the list. The panel's own empty space must not, and neither
  * must selecting text in a field and letting go outside.
@@ -192,15 +210,15 @@ document.addEventListener('click', (event) => {
     label.textContent = t.product.added;
     setTimeout(() => (label.textContent = original), ADDED_MESSAGE_MS);
   } else if (target.closest('[data-basket-open]')) {
-    gone.hidden = true;
-    change.textContent = '';
-    showChoice();
-    showDays();
-    void render();
-    panel.showModal();
+    openPanel();
   } else if (target.closest('[data-basket-close]') || (target === panel && pressedOutside)) {
     panel.close();
   }
+});
+
+document.addEventListener(FILL_LIST, (event) => {
+  update(fillBasket(lines, (event as CustomEvent<PlannedGoods>).detail));
+  openPanel();
 });
 
 order.addEventListener('change', showChoice);

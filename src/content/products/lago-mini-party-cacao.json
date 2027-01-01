@@ -9,9 +9,14 @@
     },
     {
       "id": "box-of-12",
-      "price": 360
+      "price": 360,
+      "pack": {
+        "of": "125-g",
+        "count": 12
+      }
     }
   ],
+  "souvenir": true,
   "inStock": true,
   "featured": false,
   "image": {

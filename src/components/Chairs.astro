@@ -1,0 +1,71 @@
+---
+/** The white plastic chairs of every event in Ghana. A script shows as many as a guest asks for. */
+interface Props {
+  count: number;
+}
+const { count } = Astro.props;
+---
+
+<ul aria-hidden="true">
+  {Array.from({ length: count }, (_, index) => (
+    <li data-chair hidden={index > 0}>
+      <svg viewBox="0 0 64 84">
+        {index === 0 && (
+          <symbol id="chair" viewBox="0 0 64 84">
+            {/* The legs at the back stand in the shade of the seat. */}
+            <path d="M17 50 15 76h4l3-26zM47 50l2 26h-4l-3-26z" fill="var(--line-day)" />
+            <path
+              d="M15 8C25 2 39 2 49 8L46 47H18ZM22 14l1.2 23h4L26.6 12.600zM31 12v25h2V12zM42 14l-4.6-1.400-.6 24.400h4z"
+              fill="var(--shelf)"
+              fill-rule="evenodd"
+            />
+            <path
+              d="M15 24C7 25 5 29 5 35L3 82H8L11 53H53L56 82H61L59 35C59 29 57 25 49 24L48.600 29C53 30 54 32 54 36V46H10V36C10 32 11 30 15.400 29Z"
+              fill="var(--shade)"
+            />
+            <path d="M9 45H55L57 54H7Z" fill="var(--shelf)" />
+            <path d="M7 54H57V57H7Z" fill="var(--line-day)" />
+          </symbol>
+        )}
+        <use href="#chair" />
+      </svg>
+    </li>
+  ))}
+</ul>
+
+<style>
+  /* On the pavement in front of the wall. The more chairs there are, the closer they stand. */
+  ul {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-s) calc(var(--chair) * 0.5) var(--space-2xs);
+    border-radius: var(--radius);
+    background: linear-gradient(
+      0deg,
+      var(--ink-soft) var(--band),
+      var(--wall-deep) 0 calc(var(--band) * 1.6),
+      var(--wall) 0
+    );
+  }
+
+  li {
+    flex: 0 1 var(--chair);
+    min-width: 0;
+    transition:
+      translate var(--slow) var(--glide),
+      opacity var(--quick);
+  }
+
+  @starting-style {
+    li {
+      translate: 0 calc(var(--chair) * -0.5);
+      opacity: 0;
+    }
+  }
+
+  svg {
+    width: var(--chair);
+    max-width: none;
+    filter: drop-shadow(var(--space-3xs) var(--hairline) var(--space-3xs) var(--shadow-hard));
+  }
+</style>

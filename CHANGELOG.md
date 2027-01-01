@@ -11,7 +11,8 @@ This file follows [Keep a Changelog](https://keepachangelog.com) and the project
 - Kente woven by craftsmen in Morso, and thirteen pieces of clothing with three pictures each, their
   features and what to wear them with.
 - Shopping list that is sent to the shop by WhatsApp or text, with a name, a day and an hour. Customers
-  can collect, send a rider, or ask the shop to find one. Orders reach the shop in English.
+  can collect, send a rider, or ask the shop to find one. Orders reach the shop in English. One press
+  takes a whole line off the list.
 - Blog with six posts answering common questions.
 - Visit page with opening hours, landmarks, directions and a map drawn from OpenStreetMap, a page that
   explains how to order, and a page about the shop.
@@ -25,9 +26,19 @@ This file follows [Keep a Changelog](https://keepachangelog.com) and the project
 - A bottle that fills up while the first page of a visit loads.
 - Pages for a wrong address, for no connection and for a fault on the server, and a notice with other ways
   to reach the shop when a script fails.
-- "Find my drink", which suggests bottles from three answers, and a party drinks calculator.
+- "Find my drink", which suggests bottles from three answers.
+- A party drinks calculator. Visitors choose the bottles, see what they cost together and put them all on
+  their list with one press. It counts in full packs where the shop sells them.
+- Invitations for a wedding, an engagement, an outdooring, a birthday, a funeral or a party. The host types
+  the details and sends a link on WhatsApp. Guests see a page with the day, the place, the programme and a
+  map, choose how many chairs they need, and answer on WhatsApp. Everything stays in the link, so the shop
+  learns and keeps nothing.
+- Labels for souvenirs, for soap and sweets or round a bottle of water, in four colours. They are saved as a
+  sheet of A4, ready to print, and the souvenirs themselves go on the list with one press.
 - Pictures in the size in which each screen shows them, films that load only when they are needed, and a
-  test that stops a page from becoming heavy.
-- Hosting settings for Cloudflare, and a guide to protecting the site from robots and scams. Robots are
-  told that nobody may train AI on the site.
+  test that stops a page from becoming heavy. A phone that does not play our films is not asked to load
+  more of them, and never keeps its owner waiting at the door.
+- Tests of searching, ordering and inviting in the engine of Safari, which every browser on an iPhone uses.
+- Hosting on Cloudflare Pages, at a free address with only the shop's name, and a guide to protecting the
+  site from robots and scams. Robots are told that nobody may train AI on the site.
 - Search engine data, sitemap and link previews.

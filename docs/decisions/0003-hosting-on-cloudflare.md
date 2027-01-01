@@ -1,6 +1,7 @@
 # 0003: Hosting on Cloudflare
 
-- Status: accepted
+- Status: accepted. The service that shows the files, and what it needs, was replaced by
+  [0006](0006-an-address-with-only-the-shops-name.md) on 1 January 2027.
 - Date: 30 December 2026
 
 ## Why a decision was needed

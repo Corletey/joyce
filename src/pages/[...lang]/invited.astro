@@ -1,0 +1,189 @@
+---
+/**
+ * The page that guests open. The invitation itself is in their link, after the # sign, and never reaches
+ * us: see docs/decisions/0007-invitations-live-in-their-link.md.
+ */
+import Chairs from '@/components/Chairs.astro';
+import Invitation from '@/components/Invitation.astro';
+import { INVITATION, site } from '@/constants';
+import { LANGUAGES, languagePaths, localPath, texts, useLanguage } from '@/i18n';
+import GuestLayout from '@/layouts/GuestLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { lang, t, link } = useLanguage(Astro.url);
+const text = t.invited;
+---
+
+<GuestLayout title={text.title} description={text.description} image="/invited.jpg">
+  <main>
+    <Invitation title={text.title}>
+      <Fragment slot="sign">
+        <noscript>
+          <p>{text.noScript}</p>
+        </noscript>
+        <p data-broken hidden>
+          {text.brokenText}
+        </p>
+        <p class="past" data-past hidden>
+          {text.past}
+        </p>
+      </Fragment>
+      <form class="sign" data-answer hidden>
+        <div>
+          <h2 id="chairs">{text.chairs}</h2>
+          <div class="count" role="group" aria-labelledby="chairs">
+            <button type="button" aria-label={text.fewer} data-fewer>
+              -
+            </button>
+            <output data-chairs>1</output>
+            <button type="button" aria-label={text.more} data-more>
+              +
+            </button>
+          </div>
+        </div>
+        <Chairs count={INVITATION.chairs} />
+        <div class="reply">
+          <label>
+            {text.name}
+            <input name="name" autocomplete="name" maxlength={INVITATION.names} />
+          </label>
+          <button class="button button--leaf" type="submit" value="yes">
+            {text.coming(1)}
+          </button>
+          <button class="button button--white" type="submit" value="no">
+            {text.notComing(1)}
+          </button>
+        </div>
+        <p class="note">
+          {text.answer}{' '}
+          <span data-choose-host hidden>
+            {text.chooseHost}
+          </span>
+        </p>
+      </form>
+    </Invitation>
+  </main>
+  <footer class="night">
+    <p>{text.credit(site.name)}</p>
+    <p>
+      {text.own} <a href={link('/invitation/')}>{text.ownLink}</a>
+    </p>
+    {LANGUAGES.filter((other) => other !== lang).map((other) => (
+      <a href={localPath(other, '/invited/')} lang={other} hreflang={other} data-same-invitation>
+        {texts[other].languageName}
+      </a>
+    ))}
+  </footer>
+</GuestLayout>
+
+<style>
+  /* Short invitations fill the screen too. */
+  main {
+    display: grid;
+    min-height: 88svh;
+  }
+
+  form {
+    --box-padding: clamp(var(--space-m), 4cqi, var(--space-xl));
+    display: grid;
+    gap: var(--space-m) var(--space-l);
+    text-align: center;
+  }
+
+  h2 {
+    font-size: var(--text-subtitle);
+  }
+
+  .count {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: var(--space-s);
+  }
+
+  .count button {
+    width: var(--field);
+    height: var(--field);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--wall-pale);
+    box-shadow: 0 var(--press) 0 var(--line);
+    font-size: var(--text-subtitle);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .count button:active {
+    box-shadow: none;
+    translate: 0 var(--press);
+  }
+
+  .count [aria-disabled='true'] {
+    opacity: 0.45;
+  }
+
+  output {
+    min-width: 2.4ch;
+    font: 400 var(--text-title) / 1 var(--font-display);
+  }
+
+  .reply {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  label {
+    font-weight: 600;
+    text-align: left;
+  }
+
+  input {
+    width: 100%;
+    height: var(--field);
+    margin-top: var(--space-3xs);
+    padding-inline: var(--space-xs);
+    border: var(--stroke) solid var(--ink-soft);
+    border-radius: var(--radius);
+    background: var(--shelf);
+    font-weight: 400;
+  }
+
+  .note {
+    max-width: none;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+
+  .past {
+    margin-top: var(--space-m);
+    font-weight: 600;
+  }
+
+  p {
+    margin-inline: auto;
+  }
+
+  /* Computers: the question, the chairs and the answer beside each other. */
+  @container (min-width: 50rem) {
+    form {
+      grid-template-columns: 1fr 1.2fr 1fr;
+      align-items: center;
+    }
+
+    .note {
+      grid-column: 1 / -1;
+    }
+  }
+
+  footer {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-l) var(--gutter);
+    text-align: center;
+  }
+</style>
+
+<script>
+  import '@/scripts/invited';
+</script>

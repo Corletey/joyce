@@ -1,11 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { en } from '../../src/i18n/en.ts';
 import { fr } from '../../src/i18n/fr.ts';
-import { enter } from './helpers.ts';
+import { enter, holdBack, openFully } from './helpers.ts';
 import { startHost } from './host.ts';
 
 /** What visitors see before a page is ready, and when something fails. */
 const title = (page: Page) => page.getByRole('heading', { level: 1 });
+/** All our scripts but the small one that runs before anything is drawn. */
+const SCRIPTS = /\/_astro\/(?!first)[^/]*\.js$/;
 
 test.describe('the bottle that fills up', () => {
   test('is there at the start of a visit and not on the next page', async ({ page }) => {
@@ -22,10 +24,52 @@ test.describe('the bottle that fills up', () => {
   });
 
   test('goes away when our other scripts do not arrive', async ({ page }) => {
-    await page.route(/\/_astro\/(?!first)[^/]*\.js$/, (route) => route.abort());
+    await page.route(SCRIPTS, (route) => route.abort());
     await page.goto('/privacy/');
     await expect(page.locator('.arrival')).toBeHidden({ timeout: 15_000 });
     await expect(title(page)).toBeVisible();
+  });
+});
+
+test.describe('what a visitor does before our scripts have arrived', () => {
+  test.beforeEach(({ page }) => enter(page));
+
+  test('goes on the list', async ({ page }) => {
+    const letGo = await holdBack(page, SCRIPTS);
+    await page.goto('/products/hunters-gold-cider/', { waitUntil: 'commit' });
+    // Nothing seems to happen, so people press again. They still want only one.
+    await page.getByRole('button', { name: /Pack of 6/ }).dblclick();
+    await page.getByRole('button', { name: /My list/ }).click();
+    await letGo();
+    await expect(page.locator('[data-basket-lines] li')).toHaveCount(1);
+    await expect(page.locator('[data-line-quantity]')).toHaveText('1');
+  });
+
+  test('gets an answer from the drink finder', async ({ page }) => {
+    const letGo = await holdBack(page, SCRIPTS);
+    await page.goto('/find-my-drink/?for=gift', { waitUntil: 'commit' });
+    await page.getByRole('radio', { name: 'A party' }).check();
+    await page.getByRole('button', { name: 'Show my drinks' }).click();
+    await letGo();
+    await expect(page.locator('[data-product]:visible')).toHaveCount(3);
+    await expect(page.getByRole('radio', { name: 'A party' })).toBeChecked();
+  });
+
+  test('is searched for', async ({ page }) => {
+    const letGo = await holdBack(page, SCRIPTS);
+    await page.goto('/shop/', { waitUntil: 'commit' });
+    await page.getByRole('searchbox').fill('gordon');
+    await letGo();
+    await expect(page).toHaveURL(/\?q=gordon$/);
+    await expect(page.getByRole('searchbox')).toHaveValue('gordon');
+  });
+
+  test('counts for the party', async ({ page }) => {
+    const letGo = await holdBack(page, SCRIPTS);
+    await page.goto('/how-many-bottles/?guests=80', { waitUntil: 'commit' });
+    await page.getByLabel('Guests', { exact: true }).fill('100');
+    await letGo();
+    await expect(page.locator('[data-plan=wine]')).toHaveText('20 bottles of wine');
   });
 });
 
@@ -77,7 +121,7 @@ test('the headers of the host block nothing that the site needs', async ({ page 
   page.on('pageerror', (error) => complaints.push(error.message));
   await enter(page);
   for (const path of ['/', '/shop/', '/products/pink-balloon-kaftan/', '/find-my-drink/']) {
-    await page.goto(`${host.address}${path}`, { waitUntil: 'networkidle' });
+    await openFully(page, `${host.address}${path}`);
   }
   await page.goto(host.address);
   // Films are played from the memory of the browser, which the rules have to allow.
