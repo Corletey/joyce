@@ -60,6 +60,7 @@ export const fr: Text = {
     findUs: 'Nous trouver',
     call: (phone) => `Appeler le ${phone}`,
     directions: "Voir l'itinéraire",
+    prices: 'Liste des prix',
     party: 'Combien de bouteilles',
     invitation: 'Créer une invitation',
     labels: 'Étiquettes souvenir',
@@ -229,6 +230,20 @@ export const fr: Text = {
     count: (count) => `${count} ${count < 2 ? 'produit' : 'produits'}`,
     nothing: 'Aucun résultat. Essayez un mot plus court, ou',
     askShop: 'demandez à la boutique',
+  },
+  prices: {
+    title: 'Prix des boissons au Ghana en cedis : vin, whisky, bière',
+    description:
+      "Tous les prix de Joyce's Choice à Bomso, Kumasi, sur une page : vin, whisky, bière, sodas, eau, chocolat, kente et vêtements, en cedis ghanéens.",
+    heading: 'Liste des prix',
+    lead: "Toutes les tailles et tous les prix en cedis ghanéens. Appuyez sur « Ajouter » et l'article va sur votre liste.",
+    checked: (day) => `Prix vérifiés le ${day}.`,
+    see: 'Voir la liste des prix',
+    goods: 'Article',
+    size: 'Taille',
+    price: 'Prix',
+    add: 'Ajouter',
+    print: "L'imprimer",
   },
   finder: {
     title: 'Trouver ma boisson : bien choisir un vin ou un spiritueux',
