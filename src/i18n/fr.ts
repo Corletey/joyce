@@ -230,6 +230,17 @@ export const fr: Text = {
     count: (count) => `${count} ${count < 2 ? 'produit' : 'produits'}`,
     nothing: 'Aucun résultat. Essayez un mot plus court, ou',
     askShop: 'demandez à la boutique',
+    answer: {
+      singles: (low, cheapest, high, dearest) =>
+        low === high
+          ? `Dans notre boutique de Bomso, à Kumasi, vous payez ${low}.`
+          : `Dans notre boutique de Bomso, à Kumasi, vous payez de ${low} pour ${cheapest}, jusqu'à ${high} pour ${dearest}.`,
+      packs: (low, cheapest, high, dearest) =>
+        low === high
+          ? `Un pack complet coûte ${low} (${cheapest}).`
+          : `Les packs complets vont de ${low} pour ${cheapest}, à ${high} pour ${dearest}.`,
+    },
+    posts: "À lire avant d'acheter",
   },
   prices: {
     title: 'Prix des boissons au Ghana en cedis : vin, whisky, bière',
