@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page, type Request } from '@playwright/test';
+import { FILM } from '../../src/constants/index.ts';
 import { enter } from './helpers.ts';
 
 /** The films made in studio/: the shutter that opens the shop, and the two on the home page. */
@@ -270,6 +271,21 @@ test('nothing of the last scene shows through when a film leaves', async ({ page
     );
     expect(solid).toEqual(['0', '1']);
   }
+});
+
+test('the first picture of a scene is asked for while the scene is still on its way', async ({
+  page,
+}) => {
+  await enter(page);
+  await page.goto('/');
+  const picture = page.locator('[data-film]').nth(1).locator('img').first();
+  await expect(picture).toHaveAttribute('loading', 'lazy');
+  await page.evaluate((ahead) => {
+    const scene = document.querySelectorAll('[data-film]')[1]!;
+    const below = scene.getBoundingClientRect().top - innerHeight;
+    scrollBy({ top: below - innerHeight * (ahead - 0.1), behavior: 'instant' });
+  }, FILM.ahead);
+  await expect(picture).toHaveAttribute('loading', 'eager');
 });
 
 test('no film is downloaded before it is needed', async ({ page }) => {

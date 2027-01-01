@@ -30,11 +30,13 @@ function follow(film: HTMLElement) {
   addEventListener('scroll', () => (frame ||= requestAnimationFrame(look)), { passive: true });
   look();
 
-  if (!filmsAllowed()) return;
   new IntersectionObserver(
     (entries, observer) => {
       if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
       observer.disconnect();
+      // Left alone, Safari would only ask for this large picture when it is almost on the screen.
+      stage.querySelector('img')!.loading = 'eager';
+      if (!filmsAllowed()) return;
       // A film never holds up the page, and somebody who is not let in never pays for one. Without
       // the film the still pictures go on fading into each other.
       Promise.all([welcome, pageLoaded])

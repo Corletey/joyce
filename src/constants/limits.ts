@@ -59,7 +59,7 @@ export const FILM = {
   fastest: 3,
   /** A film may be this many seconds away from its stop without anybody seeing it. */
   exact: 0.05,
-  /** A film starts to load when it is this many screens away. */
+  /** A film and the first picture of its scene start to load when they are this many screens away. */
   ahead: 1.5,
   /** The longest wait for the first picture of a film, in milliseconds. */
   patience: 800,
