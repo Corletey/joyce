@@ -58,6 +58,9 @@ Facebook:
 - On WhatsApp turn on two-step verification and add a recovery email.
 - Keep two trusted owners on each account, and remove people who leave.
 - Turn on automatic renewal for the domain. An expired one can be bought by a scammer.
+- Keep the repository on GitHub private. Everybody can read a public one, and so can robots that collect
+  training material, whatever `robots.txt` says. Open Settings, General, Danger Zone, "Change repository
+  visibility". Cloudflare can work with a private one too.
 
 ## Scams to expect at the shop
 

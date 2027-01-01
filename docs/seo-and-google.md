@@ -33,10 +33,14 @@ website. Only the owner can create it, because Google checks that they are at th
 
 This free tool shows what people searched for before they found the site.
 
-1. Go to <https://search.google.com/search-console> and add the site address.
-2. Prove ownership with the DNS method: Google gives you a line of text to add to the domain's records in
-   Cloudflare. Wait until the shop has its own domain, because test addresses are hidden from Google.
-3. Submit `sitemap-index.xml`.
+1. Go to <https://search.google.com/search-console>, choose "URL prefix" and type the full address of the
+   site.
+2. Google asks for proof that the site is yours. Choose "HTML tag". Copy only the code between the
+   quotation marks after `content=` to `googleCheck` in `src/constants/business.ts`, and publish the change.
+3. Go back to Google and press "Verify".
+4. Open "Sitemaps" and submit `sitemap-index.xml`.
+
+When the shop gets its own domain, add the new address in the same way.
 
 ## Step 3: habits that raise the ranking
 

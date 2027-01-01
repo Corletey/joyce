@@ -46,8 +46,8 @@ For another make of chip change `ONEAPI` in `render.py`.
 
 On a laptop with an Intel graphics chip one frame took 20 to 30 seconds while nobody used the laptop, and
 a minute or more while it was in use. The whole set, about 450 frames, takes three to seven hours, so
-plug the laptop in and start in the evening. You can stop at any time: frames that exist are not made again. They
-are kept in `studio/out`, which Git ignores. Delete a folder there to make that part again.
+plug the laptop in and start in the evening. You can stop at any time: frames that exist are not made
+again. They are kept in `studio/out`, which Git ignores. Delete a folder there to make that part again.
 
 To try something out, render one small frame:
 

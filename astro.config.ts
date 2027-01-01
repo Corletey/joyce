@@ -20,6 +20,14 @@ export default defineConfig({
     }),
   ],
   build: { inlineStylesheets: 'auto' },
+  // Cloudflare stops a build after 20 minutes, and avif pictures take most of that time. One step less
+  // effort than usual makes them three times faster and only about 6 % larger.
+  image: {
+    service: {
+      entrypoint: 'astro/assets/services/sharp',
+      config: { avif: { effort: 3 } },
+    },
+  },
   // Never inline scripts into the HTML: the security policy in public/_headers only allows files.
   vite: { build: { assetsInlineLimit: 0 } },
 });

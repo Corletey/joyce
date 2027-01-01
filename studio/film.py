@@ -19,7 +19,9 @@ def write(film):
     for old in list(editor.strips):
         editor.strips.remove(old)
     first, *others = film["files"]
-    strip = editor.strips.new_image("Film", os.path.join(film["folder"], first), 1, 1, fit_method="FIT")
+    # The frames already have the size of the film. "FIT" would shrink or enlarge them to the size of the
+    # film before this one.
+    strip = editor.strips.new_image("Film", os.path.join(film["folder"], first), 1, 1, fit_method="ORIGINAL")
     for name in others:
         strip.elements.append(name)
 
