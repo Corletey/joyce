@@ -67,6 +67,12 @@ The site then says that the shop is closed on that day and when it opens again, 
 the day to collect an order. Old dates do no harm. Add the same day under "Special hours" in the Google
 Business Profile, because Google Maps shows those.
 
+## The neighbours change
+
+Customers find the shop by its neighbour and by the hotel close to it. Both names stand at the top of
+`src/i18n/en.ts` and `src/i18n/fr.ts`, as `neighbour` and `landmark`. Every sentence that uses them
+changes with them. The hotel is also drawn on the map, in `src/components/MapSketch.astro`.
+
 ## Add a photo
 
 Save it in `src/assets/products/` with the same name as the product, then add:

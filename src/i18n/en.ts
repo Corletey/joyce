@@ -7,6 +7,10 @@ const clock = (hour: number) => `${hour % 12 || 12}${hour < 12 ? 'am' : 'pm'}`;
  */
 const openingHours = `Monday to Saturday, ${clock(site.hours.opens)}\u00a0to\u00a0${clock(site.hours.closes)}`;
 
+/** The shop as people in the area know it. The drawn map shows the hotel and names the neighbour. */
+const neighbour = 'next door to Africamy';
+const landmark = `${neighbour} and close to the University Hotel`;
+
 /** Every word on screen in English. fr.ts must hold the same entries: the type check enforces it. */
 export const en = {
   locale: 'en-GH',
@@ -16,7 +20,8 @@ export const en = {
   descriptor: 'Wine & Spirits',
   tagline: 'Good bottles, close to home.',
   description: `Joyce's Choice is a wine and spirits shop in Sissanso, Bomso, Kumasi. See prices, build your list and send it to us. Open ${openingHours}.`,
-  landmark: 'Just south of Accra Road (N6), off J.K. Acheampong Avenue',
+  landmark,
+  streets: 'Just south of Accra Road (N6), off J.K. Acheampong Avenue',
   hours: {
     label: openingHours,
     closedDay: 'Closed on Sunday.',
@@ -290,9 +295,9 @@ export const en = {
   },
   visit: {
     title: 'Visit us in Bomso, Kumasi: directions and hours',
-    description: `Find Joyce's Choice in Sissanso (Susuanso), Bomso, Kumasi, just south of Accra Road. Open ${openingHours}.`,
+    description: `Find Joyce's Choice in Sissanso (Susuanso), Bomso, Kumasi, close to the University Hotel and Accra Road. Open ${openingHours}.`,
     heading: 'Visit the shop',
-    lead: 'We are in Sissanso, which some maps spell Susuanso, in the Bomso area of Kumasi.',
+    lead: `We are in Sissanso, which some maps spell Susuanso, in the Bomso area of Kumasi. Ask your driver for the University Hotel: the shop is close by, ${neighbour}.`,
     where: 'Where',
     open: 'Open',
     call: 'Call',
@@ -300,7 +305,9 @@ export const en = {
     plusCode: 'Plus code',
     plusCodeHint: '(type this into Google Maps)',
     directions: 'Get directions',
-    map: 'Sketch map: the shop is one street south of Accra Road, between J.K. Acheampong Avenue and Owusu Diaka Avenue.',
+    map: 'Sketch map: the shop is one street south of Accra Road, close to the University Hotel, between J.K. Acheampong Avenue and Owusu Diaka Avenue.',
+    neighbour,
+    mapData: 'Map data from OpenStreetMap',
     good: 'Good to know',
     questions: [
       { ask: 'How old do I have to be?', answer: 'You must be 18 or older to buy alcohol.' },
@@ -365,7 +372,7 @@ export const en = {
       {
         title: 'How you get it',
         points: [
-          'Come for it yourself.',
+          `Come for it yourself. We are ${landmark}.`,
           'Send your own rider. Book and pay for them after we have confirmed.',
           'Ask us to find a rider. You pay the shop for your order first, and the rider when your order arrives. We have no riders of our own, so we cannot always promise one.',
         ],

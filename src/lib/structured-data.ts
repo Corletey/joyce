@@ -25,7 +25,7 @@ export function shopData(baseUrl: URL, t: Text) {
     currenciesAccepted: site.currency,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: `${site.address.area}. ${t.landmark}`,
+      streetAddress: `${site.address.area}. ${t.streets}`,
       addressLocality: site.address.city,
       addressRegion: site.address.region,
       postalCode: site.address.digital,
