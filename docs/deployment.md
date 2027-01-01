@@ -32,7 +32,9 @@ in `public/_headers`.
 5. Press "Save and Deploy". If the form had no place for the variable, this first build stops, because
    search engines need the real address. Add it under Settings, Build, Build variables and secrets. Then
    open the build, press the three dots and choose "Retry build".
-6. Open the site on a phone and send a real test order.
+6. Wait. The first build makes about a thousand pictures, which takes several minutes. Later builds are
+   much shorter as long as "Build cache" is enabled under Settings, Build.
+7. Open the site on a phone and send a real test order.
 
 The build also stops if the phone number in `src/constants/business.ts` is not valid, so nobody can
 publish an order button that leads nowhere.
