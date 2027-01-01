@@ -1,7 +1,6 @@
 node_modules/
 dist/
 .astro/
-.wrangler/
 test-results/
 playwright-report/
 # What Blender and Python leave behind. The finished films are in src/assets.

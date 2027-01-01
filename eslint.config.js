@@ -4,15 +4,7 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig(
   {
-    ignores: [
-      'dist',
-      '.astro',
-      '.wrangler',
-      'node_modules',
-      'test-results',
-      'playwright-report',
-      'studio/out',
-    ],
+    ignores: ['dist', '.astro', 'node_modules', 'test-results', 'playwright-report', 'studio/out'],
   },
   tseslint.configs.recommended,
   astro.configs['flat/recommended'],
