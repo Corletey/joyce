@@ -52,6 +52,54 @@ test('the price list fills the list', async ({ page }) => {
   await expect(page.locator('[data-line-name]')).toHaveText([/^Condor Peak/, /Strawberry$/]);
 });
 
+test('what is on the list stays marked, on every page and in every visit', async ({ page }) => {
+  const add = page.getByRole('button', { name: /^Add to list: Gordon/ });
+  const counter = page.getByRole('group', { name: /^Gordon/ });
+  const count = page.locator('[data-basket-count]');
+  await page.goto('/shop/spirits/');
+  await add.click();
+  await expect(add).toBeHidden();
+  await expect(counter).toContainText('1');
+
+  await page.goto('/products/gordons-london-dry-gin/');
+  await expect(counter).toContainText('1');
+  await counter.getByRole('button', { name: /^Add one/ }).click();
+  await expect(count).toHaveText('2');
+
+  await page.goto('/prices/');
+  await expect(counter).toContainText('2');
+  const less = counter.getByRole('button', { name: /^Remove one/ });
+  await less.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  await expect(count).toHaveText('0');
+  await expect(counter).toBeHidden();
+  await expect(add).toBeFocused();
+});
+
+test('a card with several sizes says how many are on the list', async ({ page }) => {
+  await page.goto('/shop/');
+  await saveList(page, [
+    line('hunters-gold-cider', 'pack-of-6-330-ml', 2),
+    line('hunters-gold-cider', 'single-330-ml'),
+  ]);
+  await page.reload();
+  await expect(page.locator('[data-choices=hunters-gold-cider]')).toHaveText('3 on your list');
+  await expect(page.locator('[data-choices=casal-garcia-fruitzy]')).toHaveText(/choices/);
+});
+
+test('a double press on a card adds one thing, and takes one away', async ({ page }) => {
+  await page.goto('/shop/spirits/');
+  const card = page.locator('[data-product=gordons-london-dry-gin]');
+  const count = page.locator('[data-basket-count]');
+  await card.getByRole('button').dblclick({ position: { x: 12, y: 12 } });
+  await expect(count).toHaveText('1');
+  await page.waitForTimeout(DOUBLE_PRESS_MS);
+  await card.getByRole('button', { name: /^Remove one/ }).dblclick();
+  await expect(count).toHaveText('0');
+  await expect(card.getByRole('button', { name: /^Add to list/ })).toBeVisible();
+});
+
 test('the chosen day and hour can be read in full', async ({ page }) => {
   for (const path of ['/shop/', '/fr/shop/']) {
     await page.goto(path);

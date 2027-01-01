@@ -2,10 +2,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  addToBasket,
   basketTotal,
   fillBasket,
   parseBasket,
+  quantityOf,
   resolveBasket,
   setQuantity,
   type BasketLine,
@@ -147,10 +147,13 @@ describe('price', () => {
 
 describe('basket', () => {
   it('adds, caps and removes', () => {
-    let lines = addToBasket(addToBasket([], 'gin', 'bottle'), 'gin', 'bottle');
-    expect(lines).toEqual([{ productId: 'gin', optionId: 'bottle', quantity: 2 }]);
+    const gin = { productId: 'gin', optionId: 'bottle' };
+    let lines = setQuantity([], 'gin', 'bottle', 2);
+    expect(lines).toEqual([{ ...gin, quantity: 2 }]);
+    expect(quantityOf(lines, gin)).toBe(2);
+    expect(quantityOf(lines, { ...gin, optionId: 'pack' })).toBe(0);
     lines = setQuantity(lines, 'gin', 'bottle', 5000);
-    expect(lines[0]?.quantity).toBe(MAX_QUANTITY);
+    expect(quantityOf(lines, gin)).toBe(MAX_QUANTITY);
     expect(setQuantity(lines, 'gin', 'bottle', 0)).toEqual([]);
   });
   describe('when a plan fills it', () => {
