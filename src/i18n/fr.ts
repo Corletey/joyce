@@ -41,6 +41,10 @@ export const fr: Text = {
   shared: {
     front: "La devanture de Joyce's Choice, avec un auvent rouge au-dessus de la porte",
     window: (goods) => `${goods} dans la vitrine de Joyce's Choice`,
+    send: 'Partager sur WhatsApp',
+    message: (title, address) => `${title} : ${address}`,
+    product: (name) => `${name} chez Joyce's Choice à Bomso, Kumasi`,
+    prices: "Les prix de Joyce's Choice à Bomso, Kumasi",
   },
   nav: {
     skip: 'Aller au contenu',
