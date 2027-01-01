@@ -35,10 +35,10 @@ use `constants`. Nothing in `lib` may import a component or a page.
 ## How an order works
 
 1. "Add to list" saves the product id, option id and quantity in the visitor's browser.
-   The party calculator puts many goods on the list at once. It sends a message that
-   `src/scripts/basket-panel.ts` listens for, so the list stays the only place that writes. Each line
-   remembers how many of it came from the calculator. A new answer then replaces the old one, also in a
-   later visit, and leaves alone what customers chose themselves.
+   The party calculator and the page with the labels put many goods on the list at once. They send a
+   message that `src/scripts/basket-panel.ts` listens for, so the list stays the only place that writes.
+   Each line remembers how many of it came from which of the two. A new answer then replaces the old one
+   from the same page, also in a later visit, and leaves alone what customers chose themselves.
 2. Opening the list fetches `/catalogue.json` (`/fr/catalogue.json` in French), a small file of current
    names and prices. Anything no longer sold is taken off the list, and the visitor is told.
 3. `src/lib/basket.ts` joins the two, and `src/lib/whatsapp.ts` writes the message. It is in English in
@@ -49,6 +49,28 @@ use `constants`. Nothing in `lib` may import a component or a page.
 
 Prices are never saved in the browser, so an old list cannot show an old price. The price in a
 message is typed text that a customer could edit, so the shop always confirms it.
+
+## Planning an event
+
+Three pages belong together: the number of bottles, the invitation and the labels for souvenirs. Tabs under
+the name of the page lead from one to the next (`PlanTabs.astro`).
+
+- **An invitation is written in its link,** after the # sign, and never reaches a server.
+  [Decision 0007](decisions/0007-invitations-live-in-their-link.md) says why. `src/lib/invitation.ts` has all
+  rules: what may stand in an invitation, and how it gets into the link and out again.
+- The host writes it at `/invitation/`. The guests open `/invited/`. Both show the same sign,
+  `Invitation.astro`, and `src/scripts/invitation-card.ts` writes the words on it.
+- The page for guests has a frame of its own, `GuestLayout.astro`, without the menu, the list and the
+  question about age. [compliance.md](compliance.md) says why. What search engines and other apps need to
+  know about a page is in `Head.astro`, which both frames use.
+- The link to the labels, and the link to the same page in the other language, take the names along, again
+  after the # sign. `src/scripts/take-along.ts` does this, and it keeps the names in the address of the page
+  itself.
+- **Labels are drawn on a canvas** by `src/scripts/label-art.ts`, with the colours from `tokens.css`. The
+  same code draws the small preview and the sheet for the printer, which has 300 dots per inch.
+  `src/lib/labels.ts` works out where each label goes on the sheet and puts the finished picture into a PDF.
+- **Bottles and souvenirs share one kind of shelf,** `PlanShelf.astro` with `src/scripts/plan-shelf.ts`. Each
+  of the two pages tells it how many of everything are needed.
 
 ## The films
 

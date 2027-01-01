@@ -40,13 +40,14 @@ Open the product's file in `src/content/products/` and change `price`:
 
 Do not rename a file that is already online: links and Google results would break.
 
-Three switches decide where a product appears:
+Four switches decide where a product appears:
 
 | Setting    | When it is `true`                                                            |
 | ---------- | ---------------------------------------------------------------------------- |
 | `inStock`  | Customers can add it to their list                                           |
 | `featured` | It stands on the first shelf of the home page, "Popular"                     |
 | `isNew`    | It stands on the shelf "New in". Change it back to `false` after a few weeks |
+| `souvenir` | Hosts can choose it on the page "Labels for your souvenirs", see below       |
 
 ## Packs, and the party calculator
 
@@ -65,6 +66,17 @@ price, so most new drinks appear there by themselves. Three things decide the re
   such as a 200 ml whisky, or that nobody serves to a crowd.
 - The product that stands first in each place is under `suggest` in `src/constants/limits.ts`. If it is sold
   out, the cheapest one takes its place.
+
+## Invitations and souvenirs
+
+- **Goods for souvenirs.** Add `"souvenir": true` to a small thing that hosts give to their guests. The page
+  has a place for soap, one for chocolate and biscuits, and one for water.
+- **Another kind of event,** such as a graduation. Add its name at the end of `EVENT_KINDS` in
+  `src/lib/invitation.ts`. Only there: every link holds a place in that list, and links that people have
+  already sent would change their meaning. Then add its words under `kinds` in both languages, and the two
+  colours of its canopy beside the others in `tokens.css`.
+- **The size of the labels** is under `LABELS` in `src/constants/limits.ts`, in millimetres. After a change
+  print one sheet and try it on a real bar of soap.
 
 ## Sold out, or no longer sold
 
