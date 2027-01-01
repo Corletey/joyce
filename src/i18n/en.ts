@@ -108,8 +108,7 @@ export const en = {
   price: { ask: 'Ask price', from: 'From' },
   product: {
     add: 'Add to list',
-    added: 'Added',
-    addedStatus: 'Added to your list.',
+    onList: (count: number) => `${count} on your list`,
     choices: (count: number) => `${count} choices`,
     outOfStock: 'Out of stock',
     outOfStockLong: 'Out of stock at the moment.',
