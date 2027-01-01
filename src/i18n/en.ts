@@ -209,7 +209,8 @@ export const en = {
     },
     pick: 'Help me pick one',
     hosting: 'How many people are coming?',
-    hostingLead: 'Move the slider and watch the crates stack up.',
+    hostingLead:
+      'Move the slider and watch the crates stack up. Choose the bottles on the next page, and your list fills itself.',
     hostingGuests: 'Guests',
     hostingButton: 'Work it out properly',
     wall: 'What we sell',
@@ -280,10 +281,27 @@ export const en = {
     drinkers: 'Guests who drink alcohol:',
     each: 'Alcoholic drinks for each of them',
     spirits: 'Serve spirits as well as wine',
-    wineLine: 'bottles of wine',
-    spiritsLine: 'bottles of spirits',
-    softLine: 'malts and soft drinks',
-    waterLine: 'bottles of water',
+    /** The words after each number. */
+    lines: {
+      wine: (count: number) => `${count === 1 ? 'bottle' : 'bottles'} of wine`,
+      spirits: (count: number) => `${count === 1 ? 'bottle' : 'bottles'} of spirits`,
+      soft: (count: number): string =>
+        count === 1 ? 'malt or soft drink' : 'malts and soft drinks',
+      water: (count: number) => `${count === 1 ? 'bottle' : 'bottles'} of water`,
+    },
+    choose: 'Choose the bottles, and your list fills itself',
+    kinds: {
+      wine: 'Wine',
+      spirits: 'Spirits',
+      soft: 'Malts and soft drinks',
+      water: 'Water',
+    },
+    leaveOut: 'Leave this out',
+    together: 'All together',
+    fill: 'Put it all on my list',
+    /** The phone number follows it. */
+    tooMany: (most: number) =>
+      `One list holds up to ${most} of each thing. For a party this big, call us and we put the order together with you:`,
     how: 'How we worked it out',
     howText: (glasses: number, measures: number) =>
       `A 750 ml bottle of wine pours ${glasses} glasses, and a 750 ml bottle of spirits pours ${measures} measures of 30 ml. If you serve both, we count 3 in every 10 alcoholic drinks as spirits. Everybody gets a bottle of water and a soft drink, and guests who are not drinking alcohol get a second soft drink.`,
