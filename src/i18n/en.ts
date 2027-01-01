@@ -1,6 +1,8 @@
 import { site } from '../constants/index.ts';
 
-const clock = (hour: number) => `${hour % 12 || 12}${hour < 12 ? 'am' : 'pm'}`;
+const twoDigits = (minutes: number) => String(minutes).padStart(2, '0');
+const clock = (hour: number, minutes = 0) =>
+  `${hour % 12 || 12}${minutes ? `:${twoDigits(minutes)}` : ''}${hour < 12 ? 'am' : 'pm'}`;
 /**
  * Built from the constants, so a change of hours reaches every sentence. The spaces between the hours
  * are fixed ones, which keep "9am to 8pm" on one line.
@@ -70,6 +72,8 @@ export const en = {
     call: (phone: string) => `Call ${phone}`,
     directions: 'Get directions',
     party: 'How many bottles',
+    invitation: 'Make an invitation',
+    labels: 'Souvenir labels',
     about: 'About the shop',
     privacy: 'Privacy',
     top: 'Back to top',
@@ -213,6 +217,7 @@ export const en = {
       'Move the slider and watch the crates stack up. Choose the bottles on the next page, and your list fills itself.',
     hostingGuests: 'Guests',
     hostingButton: 'Work it out properly',
+    hostingInvite: 'Invite your guests',
     wall: 'What we sell',
     come: 'Pass by on your way home',
     comeLead: `The light is on until ${clock(site.hours.closes)}.`,
@@ -312,6 +317,223 @@ export const en = {
     tips: 'Read more tips on wine for a party',
     chooseWine: 'Choose the wine',
     chooseSoft: 'Choose soft drinks',
+  },
+  /** The three pages for people who plan an event. */
+  planning: {
+    label: 'Plan an event',
+    bottles: 'Bottles',
+    invitation: 'Invitation',
+    labels: 'Souvenirs',
+  },
+  /** The page on which a host makes an invitation. */
+  invitation: {
+    title: 'Free invitation page for a wedding, funeral or party',
+    description:
+      'Type the names, the day, the place and the programme, and send the invitation on WhatsApp. Guests answer there too. Free, from our shop in Kumasi.',
+    heading: 'Invite your people',
+    lead: 'Fill this in and your guests get a page of their own. You send it on WhatsApp, and they answer there. It costs nothing.',
+    kind: 'What are you planning?',
+    names: 'Names, in big letters',
+    date: 'Day',
+    place: 'Place',
+    placeExample: 'Hall or house, and the area',
+    programme: 'Programme',
+    programmeNote: 'Change whatever you like. Lines that you leave empty do not appear.',
+    time: (line: number) => `Time, line ${line}`,
+    what: (line: number) => `What happens, line ${line}`,
+    phone: 'Your WhatsApp number (optional)',
+    phoneExample: '024 400 0111',
+    phoneNote:
+      'The answers then come straight to you. Everybody who has the link can see the number.',
+    mistakes: {
+      names: 'Please type the names. A web address or a phone number cannot stand here.',
+      date: 'Please choose a day that is still to come.',
+      place: 'Please type the place. A web address or a phone number cannot stand here.',
+      programme:
+        'Please type what happens at every time. A web address or a phone number cannot stand here.',
+      phone: 'This does not look like a phone number. Check it, or leave it out.',
+    },
+    preview: 'What your guests see',
+    send: 'Send it on WhatsApp',
+    copy: 'Copy the link',
+    copied: 'Copied',
+    see: 'Open it as a guest',
+    /** What WhatsApp sends along with the link. "what" is such as "You are invited". */
+    message: (what: string, names: string, day: string) =>
+      `${what}: ${names}, ${day}.\nSee the details and tell us if you are coming:`,
+    notes: [
+      {
+        title: 'Look at it once more',
+        text: 'An invitation that is on its way cannot be changed any more. If something is wrong, make a new one and send that.',
+      },
+      {
+        title: 'We keep no copy',
+        text: 'Everything you type is inside the link itself. It does not reach us, so only you and your guests know it.',
+      },
+      {
+        title: 'The link is the key',
+        text: 'Everybody who has the link can open the invitation, also when a guest passes it on.',
+      },
+    ],
+    /** One kind of event each. The names are examples, and "above" and "below" stand around them. */
+    kinds: {
+      wedding: {
+        name: 'Wedding',
+        above: 'You are invited',
+        example: 'Esi and Kwame',
+        below: 'are getting married',
+        programme: {
+          '10:00': 'Ceremony',
+          '12:30': 'Photographs',
+          '13:00': 'Reception',
+          '17:00': 'Close',
+        },
+      },
+      engagement: {
+        name: 'Engagement',
+        above: 'You are invited',
+        example: 'Akua and Yaw',
+        below: 'are getting engaged',
+        programme: {
+          '09:00': 'Families arrive',
+          '09:30': 'Introductions',
+          '10:30': 'Presentation of gifts',
+          '12:00': 'Lunch',
+        },
+      },
+      outdooring: {
+        name: 'Outdooring',
+        above: 'You are invited',
+        example: 'Baby Nhyira',
+        below: 'is being outdoored',
+        programme: {
+          '07:00': 'Naming',
+          '09:00': 'Prayers and thanks',
+          '10:00': 'Food and photographs',
+        },
+      },
+      birthday: {
+        name: 'Birthday',
+        above: 'Birthday',
+        example: 'Mawuli at 40',
+        below: 'Come and celebrate with us',
+        programme: {
+          '16:00': 'Guests arrive',
+          '17:00': 'Food',
+          '18:00': 'Cake',
+          '19:00': 'Dancing',
+        },
+      },
+      funeral: {
+        name: 'Funeral',
+        above: 'Celebration of life',
+        example: 'Nana Adwoa',
+        below: 'Come and say farewell with us',
+        programme: {
+          '07:00': 'Filing past',
+          '09:00': 'Burial service',
+          '11:00': 'Interment',
+          '12:30': 'Reception',
+        },
+      },
+      party: {
+        name: 'Party',
+        above: 'You are invited',
+        example: 'Our end of year party',
+        below: 'Come and celebrate with us',
+        programme: {
+          '17:00': 'Guests arrive',
+          '18:00': 'Food',
+          '19:00': 'Music',
+        },
+      },
+    },
+  },
+  /** The page that the guests open. Some are children, so nothing here is about drinks. */
+  invited: {
+    title: 'An invitation for you',
+    description: 'Open it to see who, when and where, and to say if you are coming.',
+    starts: (time: string) => `From ${time}`,
+    map: 'Show it on a map',
+    programme: 'Programme',
+    chairs: 'How many chairs shall we keep for you?',
+    fewer: 'One chair fewer',
+    more: 'One chair more',
+    name: 'Your name (optional)',
+    coming: (people: number): string => (people === 1 ? 'I am coming' : 'We are coming'),
+    notComing: (people: number): string =>
+      people === 1 ? 'Sorry, I cannot come' : 'Sorry, we cannot come',
+    answer: 'Your answer opens in WhatsApp, already written. You press send.',
+    chooseHost: 'WhatsApp asks who should get it: choose the person who invited you.',
+    /** Two lines of the answer. */
+    message: {
+      chairs: (count: number) => `Chairs: ${count}`,
+      name: (name: string) => `Name: ${name}`,
+    },
+    past: 'This day has passed.',
+    broken: 'This link is not complete',
+    brokenText:
+      'A part of it got lost on the way. Ask the person who invited you to send it once more.',
+    credit: (shop: string) => `The host wrote this invitation. ${shop} only lends the page.`,
+    own: 'Planning something too?',
+    ownLink: 'Make your own invitation, free',
+    noScript:
+      'This invitation needs JavaScript, which is switched off in your browser. Ask the person who invited you for the day and the place.',
+  },
+  labels: {
+    title: 'Free souvenir labels to print for a wedding or funeral',
+    description:
+      'Type the names and a thank-you, choose the colours and print the labels for soap, chocolate or water. Free, from our shop in Bomso, Kumasi.',
+    heading: 'Labels for your souvenirs',
+    lead: 'Type the names, choose the colours and print the sheet. Then stick the labels on soap, chocolate or water.',
+    names: 'Names, in big letters',
+    namesMissing: 'Please type the names.',
+    date: 'Day (optional)',
+    message: 'Message',
+    thanks: 'Thank you for coming',
+    shape: 'What are they for?',
+    shapes: {
+      sticker: { name: 'Soap, chocolate and sweets', size: 'Stickers of 8 by 5 cm' },
+      band: { name: 'Bottles of water', size: 'Bands of 19 by 4.4 cm' },
+    },
+    look: 'Colours',
+    looks: {
+      petal: 'Red petals',
+      arch: 'Blue arches',
+      diamond: 'Green diamonds',
+      sun: 'Yellow suns',
+    },
+    guests: 'Guests',
+    each: 'Who gets one?',
+    half: 'Every second guest',
+    whole: 'Every guest',
+    preview: 'How a label looks',
+    /** The sheet holds "fit" labels. */
+    need: (labels: number, fit: number, sheets: number) =>
+      `You need ${labels} ${labels === 1 ? 'label' : 'labels'}. A sheet of A4 holds ${fit}, so print it ${sheets === 1 ? 'once' : `${sheets} times`}.`,
+    make: 'Make the sheet',
+    making: 'Drawing the labels',
+    ready: 'Your sheet is ready. If nothing is saved, open this page in Chrome or Safari.',
+    save: 'Save it (PDF)',
+    share: 'Send it to somebody',
+    failed: 'Your phone could not draw the sheet. Try it on a computer.',
+    file: 'labels',
+    tips: [
+      {
+        title: 'Sticker paper is easiest',
+        text: 'Ask the printing shop for A4 sticker paper. Ordinary paper works too, with glue or clear tape.',
+      },
+      {
+        title: 'Print it at full size',
+        text: 'Choose "actual size" or 100%. Otherwise the printer may make the labels smaller.',
+      },
+      {
+        title: 'Try one first',
+        text: 'Print one sheet, cut out one label and hold it against the soap or the bottle. Then print the rest.',
+      },
+    ],
+    choose: 'Choose the souvenirs, and your list fills itself',
+    places: { soap: 'Soap', sweets: 'Chocolate and biscuits', water: 'Water' },
   },
   visit: {
     title: 'Visit us in Bomso, Kumasi: directions and hours',
