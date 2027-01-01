@@ -16,8 +16,11 @@ attack, block what can be blocked, and make scams easy for customers to spot.
   collecting training material, or for reselling other people's pages, are also told by name to stay out.
   One of the names is `Google-Extended`, which is what Google calls the use of a site for its AI. The names
   are in `src/constants/crawlers.ts`. Honest robots obey, and Cloudflare has to block the others.
-- **Search robots may come in.** Customers find us through Google and Bing. Keeping AI training out does
-  not change our place in their results.
+- **Search robots may come in.** Customers find us through Google and Bing, and keeping AI training out
+  does not change our place in their results. The AI answers that Google shows above its results belong to
+  search, not to training, and they can link to the shop. To switch them off, use the setting for
+  generative AI in Google Search Console
+  ([Google](https://developers.google.com/search/docs/fundamentals/gen-ai-controls)).
 - **A warning for customers.** The Visit page says that we never ask for a PIN, a code or card details.
 
 ## Switch on in Cloudflare
@@ -34,11 +37,6 @@ These need the shop's own domain. Menu names were read in Cloudflare's documenta
 
 Bot fight mode adds a small script of its own, which our security policy may refuse. After switching
 it on, open the site and check that the list, the finder and the films on the home page still work.
-
-Google also writes short AI answers above its search results. They can link to the shop, and they are not
-training. We leave them on because they can send customers. To stop them, use the setting for generative AI
-in Google Search Console. The ordinary results stay as they are
-([Google](https://developers.google.com/search/docs/fundamentals/gen-ai-controls)).
 
 Leave Cloudflare Web Analytics off. The privacy page promises that nobody is counted or followed, and our
 security policy would block its script anyway.
