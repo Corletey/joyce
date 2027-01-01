@@ -52,6 +52,11 @@ export const en = {
   shared: {
     front: "The front of Joyce's Choice, with a red awning over the door",
     window: (goods: string) => `${goods} in the window of Joyce's Choice`,
+    /** The button that sends a page to somebody else, and the message that comes with it. */
+    send: 'Share on WhatsApp',
+    message: (title: string, address: string) => `${title}: ${address}`,
+    product: (name: string) => `${name} at Joyce's Choice in Bomso, Kumasi`,
+    prices: "The prices at Joyce's Choice in Bomso, Kumasi",
   },
   nav: {
     skip: 'Skip to content',
