@@ -9,11 +9,20 @@ const items = [
   { href: link('/find-my-drink/'), label: t.nav.finderShort },
   { href: link('/how-to-order/'), label: t.nav.order },
   // Phones have no room for a sixth word. They find this page on the home page and in the footer.
-  { href: link('/how-many-bottles/'), label: t.nav.party, wideOnly: true },
+  {
+    href: link('/how-many-bottles/'),
+    label: t.nav.party,
+    wideOnly: true,
+    // The tabs on that page lead to these two.
+    also: [link('/invitation/'), link('/labels/')],
+  },
   { href: link('/blog/'), label: t.nav.blog },
   { href: link('/visit/'), label: t.nav.visit },
 ];
-const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : undefined);
+const isHere = (href: string) => Astro.url.pathname.startsWith(href);
+/** "true" means a page that belongs to this one. */
+const current = (href: string, also: string[]) =>
+  isHere(href) ? 'page' : also.some(isHere) ? 'true' : undefined;
 // The "not found" page has no twin, so from there the switch leads to the home page.
 const plain = plainPath(Astro.url.pathname);
 const here = plain.startsWith('/404') ? '/' : plain;
@@ -37,9 +46,9 @@ const others = LANGUAGES.filter((other) => other !== lang);
     </a>
     <nav aria-label={t.nav.main}>
       <ul>
-        {items.map(({ href, label, wideOnly }) => (
+        {items.map(({ href, label, wideOnly, also = [] }) => (
           <li class:list={{ extra: wideOnly }}>
-            <a href={href} aria-current={current(href)}>
+            <a href={href} aria-current={current(href, also)}>
               {label}
             </a>
           </li>

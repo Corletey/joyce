@@ -42,9 +42,14 @@ const drawn = await getImage({ src: crates, width: SCENE_WIDTHS.crates, format: 
           value={PARTY.defaults.guests}
         />
       </label>
-      <a class="button" href={link('/how-many-bottles/')} data-party-link>
-        {t.home.hostingButton}
-      </a>
+      <div class="actions">
+        <a class="button" href={link('/how-many-bottles/')} data-party-link>
+          {t.home.hostingButton}
+        </a>
+        <a class="button button--white" href={link('/invitation/')}>
+          {t.home.hostingInvite}
+        </a>
+      </div>
     </div>
     <ul>
       {piles.map((id) => (
@@ -118,6 +123,12 @@ const drawn = await getImage({ src: crates, width: SCENE_WIDTHS.crates, format: 
     display: flex;
     align-items: baseline;
     gap: var(--space-xs);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
   }
 
   output,
