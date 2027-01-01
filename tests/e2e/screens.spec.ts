@@ -244,14 +244,28 @@ test.describe('screen sizes', () => {
               return width > 0 && (width < 24 || height < 24) && !item.matches('[type=radio]');
             })
             .map((item) => item.outerHTML.slice(0, 80));
+          // The edge of the drawn map must not cut the name of the shop or of a street.
+          const cut = [...document.querySelectorAll('[aria-labelledby=map-title] text')]
+            .filter((name) => {
+              const word = name.getBoundingClientRect();
+              const map = name.closest('svg')!.getBoundingClientRect();
+              return (
+                word.left < map.left ||
+                word.right > map.right ||
+                word.top < map.top ||
+                word.bottom > map.bottom
+              );
+            })
+            .map((name) => name.textContent.trim());
           const menu = document.querySelector('header nav ul')!;
           return {
             wide: Math.max(0, wide),
             small,
+            cut,
             menuHidden: Math.max(0, menu.scrollWidth - menu.clientWidth),
           };
         });
-        expect(problems, path).toEqual({ wide: 0, small: [], menuHidden: 0 });
+        expect(problems, path).toEqual({ wide: 0, small: [], cut: [], menuHidden: 0 });
       }
       await page.goto('/fr/');
       await page.getByRole('button', { name: /Ma liste/ }).click();

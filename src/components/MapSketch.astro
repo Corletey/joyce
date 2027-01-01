@@ -1,54 +1,80 @@
 ---
 /**
- * A drawn map, traced from the shop's pin on Google Maps. Loads nothing from Google. It fills the
- * height of whatever stands beside it. Only streets at the edge are cut off then.
+ * A drawn map of the streets around the shop, traced from OpenStreetMap. One unit is one metre, and the
+ * shop's pin stands at 0,0. The view box holds everything that has to be seen. The streets run on
+ * around it, so they fill a box of any shape and no name is cut off.
  */
-import { site } from '@/constants';
+import { mapDataUrl, site } from '@/constants';
 import { useLanguage } from '@/i18n';
 
 const { t } = useLanguage(Astro.url);
 ---
 
-<svg
-  viewBox="0 0 520 340"
-  preserveAspectRatio="xMidYMid slice"
-  role="img"
-  aria-labelledby="map-title"
->
-  <title id="map-title">{t.visit.map}</title>
-  <rect width="520" height="340" fill="var(--wall-pale)"></rect>
-  <g fill="none" stroke="var(--shelf)" stroke-linecap="square">
-    <path d="M-10 62 530 108" stroke-width="34"></path>
-    <path d="M152 78 118 350" stroke-width="18"></path>
-    <path d="M388 172 356 350" stroke-width="16"></path>
-    <path d="M140 152 530 184" stroke-width="16"></path>
-    <path d="M128 268 530 296" stroke-width="16"></path>
-  </g>
-  <g font-size="15" font-weight="600" fill="var(--ink)">
-    <text transform="translate(300 94) rotate(5)">Accra Road (N6)</text>
-    <text transform="translate(116 322) rotate(-83)">J.K. Acheampong Ave</text>
-    <text transform="translate(386 326) rotate(-80)">Owusu Diaka Ave</text>
-    <text x="166" y="224" font-size="24" font-weight="400" font-family="var(--font-display)">
-      {site.name}
-    </text>
-  </g>
-  <path
-    d="M232 168c-14-20-22-29-22-42a22 22 0 0 1 44 0c0 13-8 22-22 42z"
-    fill="var(--awning)"
-    stroke="var(--shelf)"
-    stroke-width="3"
-  ></path>
-  <circle cx="232" cy="126" r="8" fill="var(--shelf)"></circle>
-</svg>
+<figure>
+  <svg viewBox="-128 -112 278 216" role="img" aria-labelledby="map-title">
+    <title id="map-title">{t.visit.map}</title>
+    <g fill="none" stroke="var(--shelf)" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="26" d="M-303-105-94-88 170-68 398-50 600-34"></path>
+      <path
+        stroke-width="14"
+        d="M-94-82-95-63-93-12-96 8-103 34-109 52-118 92-122 136-123 172-128 359-131 461M137 5 126 108 116 185"
+      ></path>
+      <path
+        stroke-width="9"
+        d="M-93-12 66-1 137 5 297 17 405 26 526 38M-123 172 116 185 331 201 545 218M-109 52-79 61 17 75M126 108 278 128 342 138 423 151M116 185 112 263 115 298 124 334 136 347 276 355M-41 420-43 411-36 331-37 267-23 256 112 263 327 285M-122 136-201 137-212 132-218 128-217 97M403-144 204-154 68-162-15-171-112-177-204-183-215-143-211-131-190-123-144-118-128-97M-15-171-12-220-5-246 32-314 99-425M68-162 73-201 92-250 113-281 176-391M-112-177-106-210-95-257-85-281-40-356-4-409"
+      ></path>
+      <path
+        stroke-width="6"
+        d="M-270-68-193-72-126-69-95-63-54-60 41-54 127-47 199-42 255-37M99-50 100-67M153-76 150-86 135-95 95-103 33-109-76-111-88-108-93-95M174-74 176-105M-199-103-213-113-231-119-291-135"
+      ></path>
+    </g>
+    <g font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">
+      <text transform="translate(18 -75.5) rotate(4.4)">Accra Road (N6)</text>
+      <text transform="translate(-102 42) rotate(-76)">J.K. Acheampong Ave</text>
+      <text transform="translate(136 52) rotate(-83.9)">Owusu Diaka Ave</text>
+      <text x="0" y="39">
+        {t.visit.neighbour}
+      </text>
+      <text x="0" y="24" font-size="20" font-weight="400" font-family="var(--font-display)">
+        {site.name}
+      </text>
+      <text x="-2" y="-34" text-anchor="start">
+        University Hotel
+      </text>
+    </g>
+    <g stroke="var(--shelf)" stroke-width="2">
+      <circle cx="-11" cy="-38.5" r="5" fill="var(--ink)"></circle>
+      <path
+        d="M0 0c-6-8.5-9-12-9-17.5a9 9 0 0 1 18 0c0 5.5-3 9-9 17.500z"
+        fill="var(--awning)"
+      ></path>
+    </g>
+    <circle cy="-17.5" r="3.3" fill="var(--shelf)"></circle>
+  </svg>
+  <figcaption>
+    <a href={mapDataUrl}>{t.visit.mapData}</a>
+  </figcaption>
+</figure>
 
 <style>
+  figure {
+    display: grid;
+    grid-template-rows: minmax(var(--map), 1fr) auto;
+    gap: var(--space-2xs);
+  }
+
   svg {
     width: 100%;
     height: 100%;
-    min-height: var(--map);
     border: var(--space-2xs) solid var(--shelf);
     border-radius: var(--radius);
+    background: var(--wall-pale);
     box-shadow: var(--lift);
     font-family: var(--font);
+  }
+
+  figcaption {
+    color: var(--ink-soft);
+    font-size: var(--text-small);
   }
 </style>

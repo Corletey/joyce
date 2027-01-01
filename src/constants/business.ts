@@ -30,3 +30,6 @@ export const site = {
 
 /** Opens turn-by-turn directions in Google Maps. */
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.geo.latitude},${site.geo.longitude}`;
+
+/** The streets on the drawn map come from here. The licence asks for a link to this page. */
+export const mapDataUrl = 'https://www.openstreetmap.org/copyright';

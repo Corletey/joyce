@@ -13,8 +13,8 @@ This file follows [Keep a Changelog](https://keepachangelog.com) and the project
 - Shopping list that is sent to the shop by WhatsApp or text, with a name, a day and an hour. Customers
   can collect, send a rider, or ask the shop to find one. Orders reach the shop in English.
 - Blog with six posts answering common questions.
-- Visit page with opening hours, directions and a drawn map, a page that explains how to order, and a page
-  about the shop.
+- Visit page with opening hours, landmarks, directions and a map drawn from OpenStreetMap, a page that
+  explains how to order, and a page about the shop.
 - Single days on which the shop is closed, such as a public holiday.
 - Age check, after which the shutter of the shop rolls up, and the health warnings required by the Ghana
   FDA.
