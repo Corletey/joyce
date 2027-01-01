@@ -9,7 +9,7 @@ sources:
   - title: Food Republic, How the two Scotch whiskies differ
     url: https://www.foodrepublic.com/2265248/johnnie-walker-red-vs-black-label-scotch-whisky-difference/
   - title: Johnnie Walker, Types of whisky
-    url: https://www.johnniewalker.com/en-kr/whisky-guide/types-of-whisky
+    url: https://www.johnniewalker.com/en/whisky-guide/types-of-whisky
 ---
 
 **The main difference is age. Every whisky in Black Label has spent at least 12 years in a cask. Red Label does not state an age.** Both are blended Scotch, which means a mix of whiskies from different distilleries in Scotland.
