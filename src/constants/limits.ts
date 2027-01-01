@@ -90,6 +90,17 @@ export const SLIDER = { edge: 8, step: 0.8 } as const;
 
 export const FINDER = { picks: 3, lowBudget: 100, middleBudget: 200 } as const;
 
+/** What fits on an invitation, in letters. All of it travels in the link, so it has to stay short. */
+export const INVITATION = {
+  names: 60,
+  place: 80,
+  /** Lines in the programme, and the letters in each. */
+  lines: 6,
+  line: 40,
+  /** The most chairs that one answer can ask for. */
+  chairs: 10,
+} as const;
+
 /** Party calculator. The defaults match the table in the blog post about wine for a party. */
 export const PARTY = {
   glassesPerWineBottle: 5, // 150 ml from a 750 ml bottle
