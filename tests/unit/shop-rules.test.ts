@@ -27,6 +27,7 @@ import { dayName, pickupDays } from '../../src/lib/pickup.ts';
 import { pictureSizes } from '../../src/lib/pictures.ts';
 import { formatPrice, priceLabel } from '../../src/lib/price.ts';
 import { matchesSearch } from '../../src/lib/search.ts';
+import { siteAddress } from '../../src/lib/site-address.ts';
 import { productData } from '../../src/lib/structured-data.ts';
 import { findDrinks, type Candidate } from '../../src/lib/drink-finder.ts';
 import { crateCount, planParty } from '../../src/lib/party.ts';
@@ -334,6 +335,24 @@ describe('structured data', () => {
       image: ['https://example.com/a.jpg', 'https://example.com/b.jpg'],
     });
     expect(productData(url, '/p/', product)).not.toHaveProperty('image');
+  });
+});
+
+describe('address of the site', () => {
+  const build = 'https://0a1b2c3d.fixture-shop.pages.dev';
+  it('is the one for customers, not the one of a single build', () => {
+    expect(siteAddress({ CF_PAGES_URL: build })).toBe('https://fixture-shop.pages.dev');
+    // In case Cloudflare leaves out the part for the build one day.
+    expect(siteAddress({ CF_PAGES_URL: 'https://fixture-shop.pages.dev' })).toBe(
+      'https://fixture-shop.pages.dev',
+    );
+  });
+  it("is the shop's own domain once there is one", () => {
+    const own = 'https://fixture-shop.example';
+    expect(siteAddress({ SITE_URL: own, CF_PAGES_URL: build })).toBe(own);
+  });
+  it('is unknown on a computer that nobody told', () => {
+    expect(siteAddress({})).toBeUndefined();
   });
 });
 

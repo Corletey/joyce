@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { site } from '../src/constants/index.ts';
 import { productTexts } from '../src/i18n/index.ts';
 import { isValidGhanaPhone } from '../src/lib/phone.ts';
+import { siteAddress } from '../src/lib/site-address.ts';
 
 interface ProductFile {
   id: string;
@@ -28,8 +29,10 @@ if (!isValidGhanaPhone(site.phone)) {
   blockers.push('Phone number in src/constants/business.ts must be +233 followed by nine digits.');
 }
 
-if (!process.env.SITE_URL?.startsWith('https://')) {
-  blockers.push('SITE_URL must be the full address of the site, starting with https://.');
+if (!siteAddress(process.env)?.startsWith('https://')) {
+  blockers.push(
+    'The address of the site is unknown. Cloudflare Pages tells it to the build. Elsewhere, set SITE_URL to the full address, starting with https://.',
+  );
 }
 
 const noPrice = products.flatMap(({ id: product, name, options }) =>

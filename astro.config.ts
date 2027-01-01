@@ -1,13 +1,10 @@
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import { DEFAULT_LANGUAGE, LANGUAGES } from './src/i18n/languages.ts';
-
-// The public address of the site. Search engines need absolute links, so it must be right.
-// SITE_URL is set in Cloudflare. The live build refuses to run without it.
-const site = process.env.SITE_URL ?? 'http://localhost:4321';
+import { siteAddress } from './src/lib/site-address.ts';
 
 export default defineConfig({
-  site,
+  site: siteAddress(process.env) ?? 'http://localhost:4321',
   trailingSlash: 'always',
   integrations: [
     sitemap({
