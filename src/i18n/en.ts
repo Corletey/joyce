@@ -48,6 +48,11 @@ export const en = {
   /** Shown when JavaScript is off. The phone number follows it. */
   noScript:
     'This site is for people aged 18 and over. The list needs JavaScript, which is switched off, but you can still see our prices. To order, call or text',
+  /** Says what is on the picture beside a shared link, for people who cannot see it. */
+  shared: {
+    front: "The front of Joyce's Choice, with a red awning over the door",
+    window: (goods: string) => `${goods} in the window of Joyce's Choice`,
+  },
   nav: {
     skip: 'Skip to content',
     main: 'Main',
