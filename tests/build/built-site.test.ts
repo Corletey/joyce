@@ -153,13 +153,15 @@ describe('built pages', () => {
     expect(joined).toEqual([]);
   });
 
-  it('give search engines the same price as the page', () => {
+  it('give search engines the same price as the page, in the words that people type', () => {
     for (const { path, html } of pages.filter((page) => page.path.includes('/products/'))) {
       const label = first(html, /class="[^"]*sticker[^"]*large[^"]*"[^>]*>([^<]+)</);
-      const asked = Object.values(texts).some(({ price }) => price.ask === label);
-      if (!asked)
-        expect(first(html, /name="description" content="([^"]*)"/), path).toContain(label);
       expect(label, path).not.toBe('');
+      const { price, product } = texts[languageOf(path)];
+      if (label === price.ask) continue;
+      const inSentence = label.replace(price.from, price.from.toLowerCase());
+      expect(first(html, /<title>([^<]*)/)).toContain(product.titleWithPrice('', inSentence));
+      expect(first(html, /name="description" content="([^"]*)"/), path).toContain(label);
     }
   });
 
