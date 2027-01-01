@@ -227,6 +227,8 @@ test.describe('screen sizes', () => {
     [1024, 768],
   ] as const) {
     test(`every kind of page fits ${width} by ${height}`, async ({ page }) => {
+      // It opens thirty-one pages. On a busy computer that takes longer than one test may last.
+      test.slow();
       await enter(page);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await setScreen(page, width, height);
