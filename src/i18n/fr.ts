@@ -38,6 +38,10 @@ export const fr: Text = {
   ],
   noScript:
     'Ce site est réservé aux personnes de 18 ans et plus. La liste a besoin de JavaScript, qui est désactivé, mais vous pouvez voir nos prix. Pour commander, appelez ou écrivez au',
+  shared: {
+    front: "La devanture de Joyce's Choice, avec un auvent rouge au-dessus de la porte",
+    window: (goods) => `${goods} dans la vitrine de Joyce's Choice`,
+  },
   nav: {
     skip: 'Aller au contenu',
     main: 'Principal',
