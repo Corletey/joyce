@@ -1,7 +1,14 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { PARTY } from '../../src/constants/index.ts';
 import { names } from '../../src/i18n/names.fr.ts';
 import { catchOrder, enter } from './helpers.ts';
+
+/** Chooses a bottle on the page of the calculator. The choices show prices, which change. */
+async function choose(page: Page, kind: string, bottle: string) {
+  const choices = page.getByRole('combobox', { name: kind, exact: true });
+  const value = await choices.locator('option', { hasText: bottle }).getAttribute('value');
+  await choices.selectOption(value);
+}
 
 test.describe('age check', () => {
   test('blocks until answered and remembers a yes', async ({ page }) => {
@@ -40,15 +47,60 @@ test('the party calculator follows the numbers', async ({ page }) => {
   await page.goto('/how-many-bottles/');
   const guests = page.getByLabel('Guests', { exact: true });
   await guests.fill('100');
-  await expect(page.locator('[data-plan=wine]')).toHaveText('20');
+  await expect(page.locator('[data-plan=wine]')).toHaveText('20 bottles of wine');
   await page.getByLabel(/Serve spirits/).check();
-  await expect(page.locator('[data-plan=spirits]')).toHaveText('2');
+  await expect(page.locator('[data-plan=spirits]')).toHaveText('2 bottles of spirits');
 
   // Too many guests: the field goes back to the number the answer is really for.
   await guests.fill('90000');
   await guests.blur();
   await expect(guests).toHaveValue(String(PARTY.maxGuests));
-  await expect(page.locator('[data-plan=water]')).toHaveText(String(PARTY.maxGuests));
+  await expect(page.locator('[data-plan=water]')).toHaveText(`${PARTY.maxGuests} bottles of water`);
+});
+
+test('the calculator fills the list, and a new choice takes the place of the old one', async ({
+  page,
+}) => {
+  await enter(page);
+  await page.goto('/how-many-bottles/?guests=100');
+  const lines = page.locator('[data-basket-lines] li');
+  const quantity = (goods: string) =>
+    lines.filter({ hasText: goods }).locator('[data-line-quantity]');
+  const fill = page.getByRole('button', { name: 'Put it all on my list' });
+
+  await choose(page, 'Malts and soft drinks', 'Fanta Orange');
+  await expect(page.locator('[data-kind=soft] img:visible')).toHaveAttribute('alt', 'Fanta Orange');
+  await choose(page, 'Water', 'Leave this out');
+  await expect(page.locator('[data-kind=water] img:visible')).toHaveCount(0);
+  const total = (await page.locator('[data-total]').textContent())!;
+  await fill.click();
+  await expect(lines).toHaveCount(3);
+  // 150 soft drinks are 12 packs of 12, and 6 more.
+  await expect(quantity('Fanta Orange, Pack of 12')).toHaveText('12');
+  await expect(quantity('Fanta Orange, Bottle')).toHaveText('6');
+  await expect(page.locator('[data-basket-total]')).toHaveText(total);
+
+  // The list itself remembers what came from here, so this also works in a later visit.
+  await page.reload();
+  await choose(page, 'Malts and soft drinks', 'Sprite');
+  await choose(page, 'Water', 'Leave this out');
+  await fill.click();
+  await expect(quantity('Sprite')).toHaveText('150');
+  await expect(lines).toHaveCount(2);
+});
+
+test('a party that is too big for one list is sent to the phone', async ({ page }) => {
+  await enter(page);
+  await page.goto(`/how-many-bottles/?guests=${PARTY.maxGuests}`);
+  const fill = page.getByRole('button', { name: 'Put it all on my list' });
+  const note = page.locator('[data-too-many]');
+  await choose(page, 'Malts and soft drinks', 'Sprite');
+  await expect(fill).toBeHidden();
+  await expect(note.getByRole('link')).toHaveAttribute('href', /^tel:\+233\d{9}$/);
+  // In packs the same party does fit.
+  await choose(page, 'Malts and soft drinks', 'Fanta Orange');
+  await expect(fill).toBeVisible();
+  await expect(note).toBeHidden();
 });
 
 test('the shelf tabs and arrows move through the bottles', async ({ page }) => {

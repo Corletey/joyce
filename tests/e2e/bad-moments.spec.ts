@@ -69,7 +69,7 @@ test.describe('what a visitor does before our scripts have arrived', () => {
     await page.goto('/how-many-bottles/?guests=80', { waitUntil: 'commit' });
     await page.getByLabel('Guests', { exact: true }).fill('100');
     await letGo();
-    await expect(page.locator('[data-plan=wine]')).toHaveText('20');
+    await expect(page.locator('[data-plan=wine]')).toHaveText('20 bottles of wine');
   });
 });
 

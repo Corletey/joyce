@@ -48,6 +48,7 @@ for (const path of [
   '/fr/products/johnnie-walker-red-label/',
   '/fr/products/pink-balloon-kaftan/',
   '/fr/find-my-drink/',
+  '/fr/how-many-bottles/',
 ]) {
   test(`${path} is accessible and fits the screen`, async ({ page }) => {
     await enter(page);

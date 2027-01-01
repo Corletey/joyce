@@ -1,12 +1,13 @@
 ---
 import PageHead from '@/components/PageHead.astro';
+import PartyShelf from '@/components/PartyShelf.astro';
 import Scene from '@/components/Scene.astro';
 import { PARTY } from '@/constants';
 import { languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { postPath } from '@/lib/blog';
 import { categoryPath } from '@/lib/catalogue';
-import { planParty } from '@/lib/party';
+import { PARTY_KINDS, planParty } from '@/lib/party';
 
 export const getStaticPaths = languagePaths;
 const { t, link } = useLanguage(Astro.url);
@@ -18,6 +19,7 @@ const choices = Array.from({ length: PARTY.maxDrinksEach }, (_, index) => index 
 const examples = PARTY.examples.map((count) =>
   planParty({ ...PARTY.defaults, guests: count, withSpirits: false }),
 );
+const columns = ['wine', 'soft', 'water'] as const;
 const capitalise = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 ---
 
@@ -28,57 +30,53 @@ const capitalise = (words: string) => words.charAt(0).toUpperCase() + words.slic
   <div class="page">
     <div class="wrap">
       <form data-party>
-        <div class="questions">
-          <label>
-            {text.guests}
-            <input
-              type="number"
-              name="guests"
-              min="1"
-              max={PARTY.maxGuests}
-              value={guests}
-              inputmode="numeric"
-            />
-          </label>
-          <label>
-            <span>
-              {text.drinkers} <strong data-percent>{drinkersPercent}%</strong>
-            </span>
-            <input
-              type="range"
-              name="drinkers"
-              min="0"
-              max="100"
-              step="5"
-              value={drinkersPercent}
-            />
-          </label>
-          <label>
-            {text.each}
-            <select name="each">
-              {choices.map((count) => (
-                <option selected={count === drinksEach}>{count}</option>
-              ))}
-            </select>
-          </label>
-          <label class="tick">
-            <input type="checkbox" name="spirits" /> {text.spirits}
-          </label>
+        <div class="sums">
+          <div class="questions">
+            <label>
+              {text.guests}
+              <input
+                type="number"
+                name="guests"
+                min="1"
+                max={PARTY.maxGuests}
+                value={guests}
+                inputmode="numeric"
+              />
+            </label>
+            <label>
+              <span>
+                {text.drinkers} <strong data-percent>{drinkersPercent}%</strong>
+              </span>
+              <input
+                type="range"
+                name="drinkers"
+                min="0"
+                max="100"
+                step="5"
+                value={drinkersPercent}
+              />
+            </label>
+            <label>
+              {text.each}
+              <select name="each">
+                {choices.map((count) => (
+                  <option selected={count === drinksEach}>{count}</option>
+                ))}
+              </select>
+            </label>
+            <label class="tick">
+              <input type="checkbox" name="spirits" /> {text.spirits}
+            </label>
+          </div>
+          <output class="sign">
+            {PARTY_KINDS.map(({ id }) => (
+              <span class="row" data-plan={id} hidden={id === 'spirits'}>
+                <b>{plan[id]}</b> <span>{text.lines[id](plan[id])}</span>
+              </span>
+            ))}
+          </output>
         </div>
-        <output class="sign">
-          <span class="row">
-            <b data-plan="wine">{plan.wine}</b> {text.wineLine}
-          </span>
-          <span class="row" data-spirits-line hidden>
-            <b data-plan="spirits">{plan.spirits}</b> {text.spiritsLine}
-          </span>
-          <span class="row">
-            <b data-plan="soft">{plan.soft}</b> {text.softLine}
-          </span>
-          <span class="row">
-            <b data-plan="water">{plan.water}</b> {text.waterLine}
-          </span>
-        </output>
+        <PartyShelf plan={plan} />
       </form>
     </div>
   </div>
@@ -91,7 +89,7 @@ const capitalise = (words: string) => words.charAt(0).toUpperCase() + words.slic
         <a href={link(postPath('how-many-bottles-of-wine-for-a-party'))}>{text.tips}</a>.
       </p>
       <div class="actions">
-        <a class="button" href={link(categoryPath('wine'))}>
+        <a class="button button--white" href={link(categoryPath('wine'))}>
           {text.chooseWine}
         </a>
         <a class="button button--white" href={link(categoryPath('soft-drinks'))}>
@@ -104,18 +102,18 @@ const capitalise = (words: string) => words.charAt(0).toUpperCase() + words.slic
       <thead>
         <tr>
           <th scope="col">{text.guests}</th>
-          <th scope="col">{capitalise(text.wineLine)}</th>
-          <th scope="col">{capitalise(text.softLine)}</th>
-          <th scope="col">{capitalise(text.waterLine)}</th>
+          {columns.map((id) => (
+            <th scope="col">{capitalise(text.lines[id](guests))}</th>
+          ))}
         </tr>
       </thead>
       <tbody>
-        {examples.map(({ guests: count, wine, soft, water }) => (
+        {examples.map((example) => (
           <tr>
-            <th scope="row">{count}</th>
-            <td>{wine}</td>
-            <td>{soft}</td>
-            <td>{water}</td>
+            <th scope="row">{example.guests}</th>
+            {columns.map((id) => (
+              <td>{example[id]}</td>
+            ))}
           </tr>
         ))}
       </tbody>
@@ -129,10 +127,11 @@ const capitalise = (words: string) => words.charAt(0).toUpperCase() + words.slic
     background: var(--sun-pale);
   }
 
-  form {
+  .sums {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-half)), 1fr));
     gap: var(--space-xl) var(--column-gap);
+    margin-bottom: var(--space-2xl);
   }
 
   .questions {

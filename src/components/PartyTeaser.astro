@@ -15,11 +15,7 @@ const { min, max, step } = PARTY.teaser;
 const plan = (guests: number) => planParty({ ...PARTY.defaults, guests, withSpirits: false });
 const now = plan(PARTY.defaults.guests);
 const most = plan(max);
-const piles = [
-  { id: 'wine', label: t.party.wineLine },
-  { id: 'soft', label: t.party.softLine },
-  { id: 'water', label: t.party.waterLine },
-] as const;
+const piles = ['wine', 'soft', 'water'] as const;
 const wall = await sceneStyle('wall');
 const drawn = await getImage({ src: crates, width: SCENE_WIDTHS.crates, format: 'webp' });
 ---
@@ -51,10 +47,10 @@ const drawn = await getImage({ src: crates, width: SCENE_WIDTHS.crates, format: 
       </a>
     </div>
     <ul>
-      {piles.map(({ id, label }) => (
+      {piles.map((id) => (
         <li class={id} data-pile={id}>
           <p>
-            <b data-count>{now[id]}</b> {label}
+            <b data-count>{now[id]}</b> {t.party.lines[id](now[id])}
           </p>
           <div class="crates" aria-hidden="true">
             {Array.from({ length: crateCount(id, most[id]) }, (_, index) => (

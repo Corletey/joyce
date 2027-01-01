@@ -1,9 +1,10 @@
-import { ADDED_MESSAGE_MS, DOUBLE_PRESS_MS, site, STORAGE } from '../constants';
+import { ADDED_MESSAGE_MS, DOUBLE_PRESS_MS, FILL_LIST, site, STORAGE } from '../constants';
 import { localPath } from '../i18n/languages';
 import { pageLanguage, pageText as t } from '../i18n/page-text';
 import {
   addToBasket,
   basketTotal,
+  fillBasket,
   isSame,
   parseBasket,
   resolveBasket,
@@ -175,6 +176,15 @@ function showHours() {
   );
 }
 
+function openPanel() {
+  gone.hidden = true;
+  change.textContent = '';
+  showChoice();
+  showDays();
+  void render();
+  panel.showModal();
+}
+
 /**
  * Only a press on the dark area closes the list. The panel's own empty space must not, and neither
  * must selecting text in a field and letting go outside.
@@ -198,15 +208,15 @@ document.addEventListener('click', (event) => {
     label.textContent = t.product.added;
     setTimeout(() => (label.textContent = original), ADDED_MESSAGE_MS);
   } else if (target.closest('[data-basket-open]')) {
-    gone.hidden = true;
-    change.textContent = '';
-    showChoice();
-    showDays();
-    void render();
-    panel.showModal();
+    openPanel();
   } else if (target.closest('[data-basket-close]') || (target === panel && pressedOutside)) {
     panel.close();
   }
+});
+
+document.addEventListener(FILL_LIST, (event) => {
+  update(fillBasket(lines, (event as CustomEvent<BasketLine[]>).detail));
+  openPanel();
 });
 
 order.addEventListener('change', showChoice);
