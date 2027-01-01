@@ -11,6 +11,22 @@ async function expectAccessible(page: Page, where: string) {
   ).toEqual([]);
 }
 
+/** How many pixels of a page lie beside the screen. A scroll bar takes room away from the screen. */
+const tooWide = () => {
+  const { scrollWidth, clientWidth } = document.documentElement;
+  return scrollWidth - clientWidth;
+};
+
+/** From this width on a screen belongs to a computer. */
+const COMPUTER = 1000;
+
+/** Phones and tablets draw the scroll bar over the page. Only on a computer it takes room away. */
+async function setScreen(page: Page, width: number, height: number) {
+  const browser = await page.context().newCDPSession(page);
+  await browser.send('Emulation.setScrollbarsHidden', { hidden: width < COMPUTER });
+  await page.setViewportSize({ width, height });
+}
+
 for (const path of [
   '/',
   '/shop/',
@@ -38,10 +54,7 @@ for (const path of [
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(path);
     await expectAccessible(page, path);
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(tooWide)).toBe(0);
   });
 }
 
@@ -216,7 +229,7 @@ test.describe('screen sizes', () => {
     test(`every kind of page fits ${width} by ${height}`, async ({ page }) => {
       await enter(page);
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.setViewportSize({ width, height });
+      await setScreen(page, width, height);
       for (const path of [
         '/',
         '/shop/',
@@ -235,8 +248,8 @@ test.describe('screen sizes', () => {
         '/no-such-page/',
       ].flatMap((path) => [path, `/fr${path}`])) {
         await page.goto(path);
+        const wide = await page.evaluate(tooWide);
         const problems = await page.evaluate(() => {
-          const wide = document.documentElement.scrollWidth - window.innerWidth;
           // Main controls must be big enough for a finger (WCAG 2.2 asks for 24 pixels).
           const small = [...document.querySelectorAll('button, .button, main input, select')]
             .filter((item) => {
@@ -258,14 +271,14 @@ test.describe('screen sizes', () => {
             })
             .map((name) => name.textContent.trim());
           const menu = document.querySelector('header nav ul')!;
-          return {
-            wide: Math.max(0, wide),
-            small,
-            cut,
-            menuHidden: Math.max(0, menu.scrollWidth - menu.clientWidth),
-          };
+          return { small, cut, menuHidden: Math.max(0, menu.scrollWidth - menu.clientWidth) };
         });
-        expect(problems, path).toEqual({ wide: 0, small: [], cut: [], menuHidden: 0 });
+        expect({ wide, ...problems }, path).toEqual({
+          wide: 0,
+          small: [],
+          cut: [],
+          menuHidden: 0,
+        });
       }
       await page.goto('/fr/');
       await page.getByRole('button', { name: /Ma liste/ }).click();
@@ -286,7 +299,7 @@ test.describe('the opening of the home page', () => {
   ] as const) {
     test(`fits the first screen at ${width} by ${height}`, async ({ page }) => {
       await enter(page);
-      await page.setViewportSize({ width, height });
+      await setScreen(page, width, height);
       for (const path of ['/', '/fr/']) {
         await page.goto(path);
         await page.evaluate(() => document.fonts.ready);

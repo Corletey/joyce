@@ -18,7 +18,14 @@ export default defineConfig({
   },
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'] } },
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'desktop',
+      use: {
+        ...devices['Desktop Chrome'],
+        // Most computers show a scroll bar, and it takes room away from the page. Test browsers hide it.
+        launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] },
+      },
+    },
   ],
   webServer: {
     command: 'npm run preview -- --port 4321',
