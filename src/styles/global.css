@@ -462,6 +462,17 @@ summary {
   transform: none;
 }
 
+/* On paper nobody can press the menu or open the list. */
+@media print {
+  .strip,
+  header.awning,
+  footer,
+  dialog,
+  .skip-link {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
