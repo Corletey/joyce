@@ -5,7 +5,8 @@
   "options": [
     {
       "id": "200-ml",
-      "price": 80
+      "price": 80,
+      "forParty": false
     }
   ],
   "inStock": true,

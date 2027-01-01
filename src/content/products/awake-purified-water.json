@@ -9,7 +9,11 @@
     },
     {
       "id": "pack-of-16",
-      "price": 80
+      "price": 80,
+      "pack": {
+        "of": "bottle-750-ml",
+        "count": 16
+      }
     }
   ],
   "inStock": true,

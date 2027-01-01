@@ -9,7 +9,11 @@
     },
     {
       "id": "pack-of-12",
-      "price": 84
+      "price": 84,
+      "pack": {
+        "of": "bottle-300-ml",
+        "count": 12
+      }
     }
   ],
   "inStock": true,

@@ -9,7 +9,11 @@
     },
     {
       "id": "box-of-24",
-      "price": 528
+      "price": 528,
+      "pack": {
+        "of": "bottle",
+        "count": 24
+      }
     }
   ],
   "inStock": true,

@@ -34,10 +34,21 @@ const products = defineCollection({
             id: z.string().regex(/^[a-z0-9-]+$/),
             /** Price in cedis. Use null, never 0, while the price is not known. */
             price: z.number().positive().nullable(),
+            /** Only for packs: which of the other sizes is in it, and how many of them. */
+            pack: z.strictObject({ of: z.string(), count: z.number().int().min(2) }).optional(),
+            /**
+             * The party calculator counts ordinary bottles. Set this to false for a size that is much
+             * smaller or larger, or that nobody serves to a crowd.
+             */
+            forParty: z.boolean().default(true),
           }),
         )
         .min(1)
-        .refine((o) => new Set(o.map((x) => x.id)).size === o.length, 'Option ids must be unique'),
+        .refine((o) => new Set(o.map((x) => x.id)).size === o.length, 'Option ids must be unique')
+        .refine(
+          (o) => o.every(({ pack }) => !pack || o.some((x) => x.id === pack.of && !x.pack)),
+          'A pack must name another size of the same product',
+        ),
       /** Leave out when there is no correct photo: the site then draws a labelled placeholder. */
       image: z
         .strictObject({

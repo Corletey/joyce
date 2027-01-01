@@ -5,7 +5,8 @@
   "options": [
     {
       "id": "1-litre",
-      "price": 35
+      "price": 35,
+      "forParty": false
     },
     {
       "id": "can",

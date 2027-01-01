@@ -13,7 +13,11 @@
     },
     {
       "id": "box-of-10",
-      "price": 300
+      "price": 300,
+      "pack": {
+        "of": "100-g",
+        "count": 10
+      }
     }
   ],
   "inStock": true,

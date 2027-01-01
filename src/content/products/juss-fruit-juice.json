@@ -5,7 +5,8 @@
   "options": [
     {
       "id": "bottle",
-      "price": 25
+      "price": 25,
+      "forParty": false
     }
   ],
   "inStock": true,

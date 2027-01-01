@@ -9,7 +9,11 @@
     },
     {
       "id": "pack-of-6-330-ml",
-      "price": 125
+      "price": 125,
+      "pack": {
+        "of": "single-330-ml",
+        "count": 6
+      }
     }
   ],
   "inStock": true,
