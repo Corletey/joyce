@@ -1,5 +1,5 @@
 import { FILM } from '../constants';
-import { speedFor, stopAt } from '../lib/film';
+import { speedFor, standingFor, stopAt } from '../lib/film';
 
 const connection = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } })
   .connection;
@@ -15,6 +15,18 @@ export const filmsAllowed = () =>
 
 const happens = (target: EventTarget, name: string) =>
   new Promise((done) => target.addEventListener(name, done, { once: true }));
+
+/**
+ * Fails when a film keeps us waiting. Some phones say that a film is ready and then never start it.
+ * Without a limit, the shop would stay shut for their owners.
+ */
+const soon = (step: Promise<unknown>) =>
+  Promise.race([
+    step,
+    new Promise((_, fail) => {
+      setTimeout(() => fail(new Error('This film does not start.')), FILM.start);
+    }),
+  ]);
 
 /** Resolves when a new picture of the film is on the screen, or after a while when nobody can tell. */
 const nextPicture = (video: HTMLVideoElement) =>
@@ -42,10 +54,10 @@ export async function loadFilm(
   ]);
 }
 
-/** Starts a film and waits until its first picture can be seen. */
+/** Starts a film and waits until its first picture can be seen. Fails if it does not start. */
 export async function startFilm(video: HTMLVideoElement): Promise<void> {
   const picture = nextPicture(video);
-  await video.play();
+  await soon(video.play());
   await picture;
 }
 
@@ -99,17 +111,25 @@ export function createCamera(stage: HTMLElement) {
     const times = direction > 0 ? stops : stops.map((stop) => video.duration - stop).reverse();
     const place = (stop: number) => (direction > 0 ? stop : stops.length - 1 - stop);
     if (Math.abs(video.currentTime - times[place(at)]!) > FILM.exact) {
+      const found = happens(video, 'seeked');
       video.currentTime = times[place(at)]!;
-      await happens(video, 'seeked');
+      await soon(found);
     }
     await startFilm(video);
     show(video);
     let reached = at;
+    let standing = 0;
+    let drawn = performance.now();
     while (reached === at || (goal - reached) * direction > 0) {
       const left = (goal - reached) * direction;
       // When the visitor turns round half way, the move is finished quickly.
       video.playbackRate = left > 0 ? speedFor(left) : FILM.fastest;
-      await new Promise(requestAnimationFrame);
+      const moment = video.currentTime;
+      const now = await new Promise<number>(requestAnimationFrame);
+      // A phone may stop a film, for example when somebody calls. The scene must not hang there.
+      standing = standingFor(standing, video.currentTime !== moment, now - drawn);
+      drawn = now;
+      if (standing > FILM.start) throw new Error('This film has been stopped.');
       reached = place(video.ended ? stops.length - 1 : stopAt(video.currentTime, times));
     }
     video.pause();
@@ -126,6 +146,7 @@ export function createCamera(stage: HTMLElement) {
         at = ready.has(video) && inView() ? await play(video) : goal;
       } catch {
         // For example a phone in low power mode, which refuses to play anything.
+        video.pause();
         ready.clear();
         at = goal;
       }

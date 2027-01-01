@@ -63,6 +63,10 @@ export const FILM = {
   ahead: 1.5,
   /** The longest wait for the first picture of a film, in milliseconds. */
   patience: 800,
+  /** A film that takes more milliseconds than this to start, to find its place or to go on is given up. */
+  start: 1500,
+  /** A screen that somebody is looking at is drawn again within this many milliseconds. */
+  gap: 100,
   /** The shutter takes about 1.6 seconds to roll up. After this many milliseconds we open anyway. */
   shutter: 3000,
 } as const;

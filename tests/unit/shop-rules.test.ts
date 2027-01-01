@@ -21,7 +21,7 @@ import {
 import { en } from '../../src/i18n/en.ts';
 import { fr } from '../../src/i18n/fr.ts';
 import { languageOf, localPath, plainPath } from '../../src/i18n/languages.ts';
-import { panelAt, speedFor, stopAt } from '../../src/lib/film.ts';
+import { panelAt, speedFor, standingFor, stopAt } from '../../src/lib/film.ts';
 import { daysAfter, openStatus } from '../../src/lib/hours.ts';
 import { formatPhone, isValidGhanaPhone } from '../../src/lib/phone.ts';
 import { dayName, pickupDays } from '../../src/lib/pickup.ts';
@@ -348,6 +348,20 @@ describe('films', () => {
   });
   it('run at their own speed for the last stop and faster when there is more to catch up', () => {
     expect([1, 2, 9, -1, -2].map(speedFor)).toEqual([1, 2, FILM.fastest, 1, 2]);
+  });
+  it('that stand still are timed in the same way on slow and fast screens', () => {
+    for (const perSecond of [30, 60, 120]) {
+      let standing = 0;
+      for (let picture = 0; picture < perSecond; picture += 1)
+        standing = standingFor(standing, false, 1000 / perSecond);
+      // One second has passed.
+      expect(standing).toBeCloseTo(1000);
+    }
+  });
+  it('are not given up because they move again or the page was out of sight', () => {
+    const hour = 3_600_000;
+    expect(standingFor(FILM.start - 1, true, FILM.gap)).toBe(0);
+    expect(standingFor(0, false, hour)).toBeLessThan(FILM.start);
   });
   it('know the last stop that they have reached', () => {
     const stops = [0.1, 1.5, 2.9];

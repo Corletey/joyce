@@ -102,6 +102,16 @@ async function expectAtRest(film: Locator, stop: number) {
   expect(width).toBeGreaterThan(0);
 }
 
+/** Goes to the next picture of every scene and back. Each time the camera must come to rest. */
+async function visitScenes(page: Page) {
+  for (const film of await page.locator('[data-film]').all()) {
+    for (const stop of [0, 1, 0]) {
+      await read(film, stop);
+      await expectAtRest(film, stop);
+    }
+  }
+}
+
 const expectLoaded = (video: Locator) =>
   expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).not.toBe(0);
 
@@ -287,12 +297,7 @@ for (const [who, prepare] of [
     await page.goto('/');
     await page.locator('[data-age-yes]').click();
     await expect(page.locator('#age-gate')).toBeHidden();
-    for (const film of await page.locator('[data-film]').all()) {
-      for (const stop of [0, 1, 0]) {
-        await read(film, stop);
-        await expectAtRest(film, stop);
-      }
-    }
+    await visitScenes(page);
     expect(films).toEqual([]);
   });
 }
@@ -305,6 +310,51 @@ test('a film that does not arrive leaves the still pictures', async ({ page }) =
   await read(film, 1);
   await expectAtRest(film, 1);
   await expect(page.locator('[data-trouble]')).toBeHidden();
+});
+
+test.describe('a phone that says it can play a film and then does not', () => {
+  test('still lets the visitor in, and shows the still pictures', async ({ page }) => {
+    await page.addInitScript(() => {
+      HTMLMediaElement.prototype.play = () => new Promise(() => undefined);
+    });
+    await page.goto('/');
+    const gate = page.locator('#age-gate');
+    await expectLoaded(gate.locator('video'));
+    await page.locator('[data-age-yes]').click();
+    await expect(gate).toBeHidden();
+    await visitScenes(page);
+  });
+
+  test('goes on to the next scene when it stops a film half way', async ({ page }) => {
+    await enter(page);
+    await page.goto('/');
+    const film = page.locator('[data-film]').first();
+    await expectLoaded(film.locator('video').first());
+    await read(film, 1);
+    await moving(film).evaluate((video: HTMLVideoElement) => video.pause());
+    await expectAtRest(film, 1);
+  });
+
+  test('gives a film that stutters a moment, also on a fast screen', async ({ page }) => {
+    await page.addInitScript(() => {
+      // About 250 pictures a second.
+      window.requestAnimationFrame = (draw) => window.setTimeout(() => draw(performance.now()), 4);
+    });
+    await enter(page);
+    await page.goto('/');
+    const film = page.locator('[data-film]').first();
+    await expectLoaded(film.locator('video').first());
+    await read(film, 1);
+    const isStillThere = await moving(film).evaluate(async (video: HTMLVideoElement) => {
+      video.pause();
+      await new Promise((done) => setTimeout(done, 700));
+      const isOn = video.matches('.is-on');
+      await video.play();
+      return isOn;
+    });
+    expect(isStillThere).toBe(true);
+    await expectAtRest(film, 1);
+  });
 });
 
 test.describe('without JavaScript', () => {
