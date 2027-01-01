@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { DOUBLE_PRESS_MS } from '../../src/constants/index.ts';
 import { catchOrder, enter, holdBack, line, saveList } from './helpers.ts';
 
 test.beforeEach(({ page }) => enter(page));
@@ -162,6 +163,42 @@ test('an empty list shows the way to the shop', async ({ page }) => {
   await page.getByRole('button', { name: /My list/ }).click();
   await expect(page.locator('[data-basket-lines] li')).toHaveCount(1);
   await expect(wayOn).toBeHidden();
+});
+
+test('one press takes a whole line off the list', async ({ page }) => {
+  await page.goto('/shop/');
+  await saveList(page, [
+    line('gordons-london-dry-gin', 'bottle', 40),
+    line('hunters-gold-cider', 'pack-of-6-330-ml'),
+  ]);
+  await page.reload();
+  await page.getByRole('button', { name: /My list/ }).click();
+  const list = page.getByRole('dialog', { name: 'My list' });
+  await list.getByRole('button', { name: /^Remove: Gordon/ }).click();
+  await expect(page.locator('[data-basket-lines] li')).toHaveCount(1);
+  await expect(page.locator('[data-basket-count]')).toHaveText('1');
+  await expect(list.getByRole('status')).toHaveText(/^Removed: Gordon/);
+  // The keyboard stays in the list, on the same button of the next line.
+  await expect(list.getByRole('button', { name: /^Remove: Hunter/ })).toBeFocused();
+});
+
+test('a double press takes only one line off the list', async ({ page }) => {
+  await page.goto('/shop/');
+  // Short names and equal prices: the buttons of the next line arrive in exactly the same place.
+  await saveList(page, [
+    line('fanta-lemon', 'bottle-300-ml'),
+    line('sprite', 'bottle-300-ml'),
+    line('gordons-london-dry-gin'),
+  ]);
+  await page.reload();
+  await page.getByRole('button', { name: /My list/ }).click();
+  const lines = page.locator('[data-basket-lines] li');
+  await page.getByRole('button', { name: /^Remove: Fanta/ }).dblclick();
+  await expect(lines).toHaveCount(2);
+  await page.waitForTimeout(DOUBLE_PRESS_MS);
+  await page.getByRole('button', { name: /^Remove one: Sprite/ }).dblclick();
+  await expect(lines).toHaveCount(1);
+  await expect(lines).toContainText('Gordon');
 });
 
 test('changes to the list are read aloud while it is open', async ({ page }) => {

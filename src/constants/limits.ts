@@ -10,6 +10,8 @@ export const PICKUP = { days: 7, within: 60 } as const;
 
 /** How long a button says "Added", in milliseconds. */
 export const ADDED_MESSAGE_MS = 1500;
+/** Two presses closer together than this count as one double press. The same as in Windows. */
+export const DOUBLE_PRESS_MS = 500;
 
 /** How many of something a page shows. */
 export const SHOWN = {

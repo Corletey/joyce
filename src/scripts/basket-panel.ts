@@ -1,4 +1,4 @@
-import { ADDED_MESSAGE_MS, site, STORAGE } from '../constants';
+import { ADDED_MESSAGE_MS, DOUBLE_PRESS_MS, site, STORAGE } from '../constants';
 import { localPath } from '../i18n/languages';
 import { pageLanguage, pageText as t } from '../i18n/page-text';
 import {
@@ -38,6 +38,8 @@ let shownLines: ResolvedLine[] = [];
 let catalogue: Promise<CatalogueItem[]> | undefined;
 /** Worked out when the list opens, because the page itself may have been built days ago. */
 let days: PickupDay[] = [];
+/** When a line last left the list, on the clock of the events. */
+let lineGoneAt = -Infinity;
 
 const cedis = (amount: number) => formatPrice(amount, t.formatLocale);
 
@@ -106,22 +108,26 @@ function drawLine(line: ResolvedLine): DocumentFragment {
   part('name').textContent = name;
   part('price').textContent = line.price === null ? t.price.ask : cedis(line.price * line.quantity);
   part('quantity').textContent = String(line.quantity);
-  for (const [action, step] of [
-    ['less', -1],
-    ['more', 1],
+  for (const [action, quantity, label] of [
+    ['less', line.quantity - 1, t.basket.removeOne(name)],
+    ['more', line.quantity + 1, t.basket.addOne(name)],
+    ['remove', 0, t.basket.removeAll(name)],
   ] as const) {
     const button = part(action);
-    button.setAttribute('aria-label', step > 0 ? t.basket.addOne(name) : t.basket.removeOne(name));
-    button.addEventListener('click', async () => {
+    button.setAttribute('aria-label', label);
+    button.addEventListener('click', async ({ timeStamp }) => {
+      // When a line goes, the next one moves up under the finger. A double press must not touch that one.
+      if (timeStamp - lineGoneAt < DOUBLE_PRESS_MS) return;
+      if (quantity === 0) lineGoneAt = timeStamp;
       const place = [...list.children].indexOf(button.closest('li')!);
-      update(setQuantity(lines, line.productId, line.optionId, line.quantity + step));
+      update(setQuantity(lines, line.productId, line.optionId, quantity));
       await render();
       // Redrawing removes the pressed button, so put keyboard focus back in the same place.
       const target = list.children[place]?.querySelector<HTMLElement>(`[data-line-${action}]`);
       (target ?? find('[data-basket-close]')).focus();
-      const quantity = lines.find((kept) => isSame(kept, line))?.quantity;
-      change.textContent = quantity
-        ? t.basket.changed(name, quantity, find('[data-basket-total]').textContent!)
+      const now = lines.find((kept) => isSame(kept, line))?.quantity;
+      change.textContent = now
+        ? t.basket.changed(name, now, find('[data-basket-total]').textContent!)
         : t.basket.removed(name);
     });
   }
