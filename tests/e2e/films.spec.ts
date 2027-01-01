@@ -173,6 +173,8 @@ test('at each stop a film shows the same picture as the still one', async ({ pag
       for (const [stop, place] of places.entries()) {
         film.currentTime = when(stop, film.duration);
         await happens(film, 'seeked');
+        // On a busy computer the picture itself comes a little later.
+        while (film.readyState < film.HAVE_CURRENT_DATA) await new Promise(requestAnimationFrame);
         const [a, b] = [await dots(film), await stillAt(place)];
         // One value in four says how solid a dot is, and that is always the same.
         const sum = a.reduce((total, value, index) => total + Math.abs(value - b[index]!), 0);
