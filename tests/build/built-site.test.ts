@@ -3,6 +3,7 @@ import { basename, join, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { site } from '../../src/constants/index.ts';
 import { languageOf, LANGUAGES, localPath, plainPath, texts } from '../../src/i18n/index.ts';
+import { formatPrice } from '../../src/lib/price.ts';
 
 /** Checks every built page. Run `npm run build` first. */
 const dist = 'dist';
@@ -162,6 +163,35 @@ describe('built pages', () => {
       const inSentence = label.replace(price.from, price.from.toLowerCase());
       expect(first(html, /<title>([^<]*)/)).toContain(product.titleWithPrice('', inSentence));
       expect(first(html, /name="description" content="([^"]*)"/), path).toContain(label);
+    }
+  });
+
+  it('have a price list with every size of everything we sell', () => {
+    const sold = readdirSync('src/content/products').flatMap((file) => {
+      const { options } = readJson(`src/content/products/${file}`);
+      return options.map(({ id, price }: { id: string; price: number | null }) => ({
+        id: `${file.replace('.json', '')}, ${id}`,
+        price,
+      }));
+    });
+    for (const lang of LANGUAGES) {
+      const { html } = pages.find(({ path }) => path === localPath(lang, '/prices/'))!;
+      const { price: words, formatLocale } = texts[lang];
+      const lines = all(html, /<tr\b(.*?)<\/tr>/gs).filter((row) => row.includes('data-add'));
+      expect(
+        lines.map((row) => ({
+          id: `${first(row, /data-add="([^"]*)"/)}, ${first(row, /data-option="([^"]*)"/)}`,
+          price: first(row, /class="amount"[^>]*>\s*([^<]*?)\s*</),
+        })),
+      ).toEqual(
+        expect.arrayContaining(
+          sold.map(({ id, price }) => ({
+            id,
+            price: price === null ? words.ask : formatPrice(price, formatLocale),
+          })),
+        ),
+      );
+      expect(lines).toHaveLength(sold.length);
     }
   });
 

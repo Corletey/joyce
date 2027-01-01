@@ -32,6 +32,7 @@ for (const path of [
   '/',
   '/shop/',
   '/shop/clothes/',
+  '/prices/',
   '/products/johnnie-walker-red-label/',
   '/products/pink-balloon-kaftan/',
   '/blog/which-wine-is-sweet/',
@@ -50,6 +51,7 @@ for (const path of [
   '/no-such-page/',
   '/fr/',
   '/fr/shop/',
+  '/fr/prices/',
   '/fr/products/johnnie-walker-red-label/',
   '/fr/products/pink-balloon-kaftan/',
   '/fr/find-my-drink/',
@@ -108,6 +110,7 @@ test('words painted on a picture are easy to read', async ({ page }) => {
     ['/', '.painted h1, .painted p, [data-party-teaser] :is(h2, p, label span)'],
     ['/shop/', '.head :is(h1, p)'],
     ['/fr/shop/wine/', '.head :is(h1, p)'],
+    ['/prices/', '.head :is(h1, p):visible'],
     ['/blog/which-wine-is-sweet/', '.head :is(h1, p)'],
   ] as const) {
     await page.goto(path);
@@ -127,6 +130,7 @@ test('the keyboard position is always easy to see', async ({ page }) => {
   for (const path of [
     '/',
     '/shop/',
+    '/prices/',
     '/visit/',
     '/find-my-drink/',
     '/how-many-bottles/',

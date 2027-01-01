@@ -43,6 +43,15 @@ test('a customer can search, build a list and get a WhatsApp order', async ({ pa
   await expect(page.locator('[data-basket-lines] li')).toHaveCount(1);
 });
 
+test('the price list fills the list', async ({ page }) => {
+  await page.goto('/prices/');
+  const wine = page.locator('#wine');
+  await wine.getByRole('button', { name: 'Condor Peak' }).click();
+  await wine.getByRole('button', { name: 'Strawberry' }).click();
+  await page.locator('[data-basket-open]').click();
+  await expect(page.locator('[data-line-name]')).toHaveText([/^Condor Peak/, /Strawberry$/]);
+});
+
 test('the chosen day and hour can be read in full', async ({ page }) => {
   for (const path of ['/shop/', '/fr/shop/']) {
     await page.goto(path);
