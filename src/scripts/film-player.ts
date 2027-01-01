@@ -69,8 +69,10 @@ export function createCamera(stage: HTMLElement) {
 
   /** Puts a film over the still pictures, or takes it away. */
   const show = (film?: HTMLVideoElement) => {
+    // Under a film the still pictures change places at once. Asking for a size makes the browser do it
+    // now. Otherwise they would fade after the film has left, and the last scene would show through.
+    if (!film) stage.getBoundingClientRect();
     for (const video of [ahead!, back!]) video.classList.toggle('is-on', video === film);
-    // Under a film the still pictures change places at once. Fading would show through at the end.
     stage.classList.toggle('is-filming', Boolean(film));
   };
   const inView = () => {

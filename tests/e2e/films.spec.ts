@@ -80,6 +80,36 @@ test('the camera travels from stop to stop and back, and always ends on a sharp 
   }
 });
 
+test('nothing of the last scene shows through when a film leaves', async ({ page }) => {
+  await enter(page);
+  await page.goto('/');
+  for (const film of await page.locator('[data-film]').all()) {
+    await read(film, 0);
+    await expectAtRest(film, 0);
+    await expectLoaded(film.locator('video').first());
+    // How solid the first two still pictures are at the very moment the film is taken away.
+    const solid = await film.evaluate(
+      (section) =>
+        new Promise<string[]>((done) => {
+          const stage = section.querySelector('[data-stage]')!;
+          let filming = false;
+          new MutationObserver((_, observer) => {
+            if (stage.matches('.is-filming')) filming = true;
+            else if (filming) {
+              observer.disconnect();
+              const stills = [...stage.querySelectorAll('[data-still]')].slice(0, 2);
+              done(stills.map((still) => getComputedStyle(still).opacity));
+            }
+          }).observe(stage, { attributeFilter: ['class'] });
+          section
+            .querySelectorAll('[data-panel]')[1]!
+            .scrollIntoView({ block: 'center', behavior: 'instant' });
+        }),
+    );
+    expect(solid).toEqual(['0', '1']);
+  }
+});
+
 test('no film is downloaded before it is needed', async ({ page }) => {
   const films: string[] = [];
   page.on('request', (request) => {
