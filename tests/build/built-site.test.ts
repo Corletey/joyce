@@ -175,6 +175,18 @@ describe('links that people share', () => {
     }
   });
 
+  it('are easy to send on, with the address of the page in the message', () => {
+    const shown = pages.filter(({ path }) =>
+      /^\/(products\/.|blog\/.|prices)/.test(plainPath(path)),
+    );
+    expect(shown.length).toBeGreaterThan(90);
+    for (const { path, html } of shown) {
+      const message = new URL(first(html, /href="(https:\/\/wa\.me\/\?text=[^"]*)"/)).searchParams;
+      const address = first(html, /rel="canonical" href="([^"]*)"/);
+      expect(message.get('text')!.endsWith(`: ${address}`), path).toBe(true);
+    }
+  });
+
   it('tell social sites the price of goods and the day of a post', () => {
     for (const { path, html } of pages) {
       const kind = /^\/products\//.test(plainPath(path)) ? 'product' : 'website';
