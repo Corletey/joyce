@@ -8,8 +8,8 @@ export const ORDER_LIMITS = { name: 60, where: 120, note: 200 } as const;
  */
 export const PICKUP = { days: 7, within: 60 } as const;
 
-/** How long a button says "Added", in milliseconds. */
-export const ADDED_MESSAGE_MS = 1500;
+/** How long a button says "Copied", in milliseconds. */
+export const COPIED_MESSAGE_MS = 1500;
 /** Two presses closer together than this count as one double press. The same as in Windows. */
 export const DOUBLE_PRESS_MS = 500;
 

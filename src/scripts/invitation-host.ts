@@ -1,4 +1,4 @@
-import { ADDED_MESSAGE_MS, site } from '../constants';
+import { COPIED_MESSAGE_MS, site } from '../constants';
 import { localPath } from '../i18n/languages';
 import { pageLanguage, pageText as t } from '../i18n/page-text';
 import { daysAfter, shopClock } from '../lib/hours';
@@ -133,7 +133,7 @@ form.addEventListener('submit', async (event) => {
     try {
       await navigator.clipboard.writeText(page.href);
       button.textContent = t.invitation.copied;
-      setTimeout(() => (button.textContent = t.invitation.copy), ADDED_MESSAGE_MS);
+      setTimeout(() => (button.textContent = t.invitation.copy), COPIED_MESSAGE_MS);
     } catch {
       // Some browsers inside other apps do not let a page copy. Then people can do it themselves.
       prompt(t.invitation.copy, page.href);

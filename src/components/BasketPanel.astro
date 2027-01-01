@@ -130,6 +130,19 @@ const {
 </dialog>
 <p class="visually-hidden" role="status" data-basket-status></p>
 
+{/* Takes the place of a button "Add to list" while its goods are on the list. */}
+<template id="counter">
+  <div class="quantity counter" role="group" data-counter>
+    <button type="button" data-step="-1">
+      −
+    </button>
+    <span data-counter-quantity></span>
+    <button type="button" data-step="1">
+      +
+    </button>
+  </div>
+</template>
+
 <template id="basket-line">
   <li class="line">
     <div>
@@ -141,7 +154,7 @@ const {
     </div>
     <div class="quantity">
       <button type="button" data-line-less>
-        -
+        −
       </button>
       <span data-line-quantity></span>
       <button type="button" data-line-more>
@@ -267,6 +280,31 @@ const {
   .quantity button:active {
     box-shadow: none;
     translate: 0 var(--press);
+  }
+
+  /* Green says yes: these goods are on the list. It stands above the link that covers a card. */
+  .counter {
+    --step: var(--tap);
+    position: relative;
+    z-index: 1;
+    justify-content: center;
+  }
+
+  .counter span {
+    min-width: calc(2ch + var(--space-s));
+    font: 400 var(--text-heading) / 1 var(--font-display);
+  }
+
+  .counter button {
+    width: var(--step);
+    height: var(--step);
+    background: var(--leaf);
+    box-shadow: 0 var(--press) 0 var(--leaf-shade);
+    color: var(--shelf);
+  }
+
+  .counter button:hover {
+    background: var(--leaf-deep);
   }
 
   .total {

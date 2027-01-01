@@ -1,12 +1,12 @@
-import { ADDED_MESSAGE_MS, DOUBLE_PRESS_MS, FILL_LIST, site, STORAGE } from '../constants';
+import { DOUBLE_PRESS_MS, FILL_LIST, site, STORAGE } from '../constants';
 import { localPath } from '../i18n/languages';
 import { pageLanguage, pageText as t } from '../i18n/page-text';
 import {
-  addToBasket,
   basketTotal,
   fillBasket,
   isSame,
   parseBasket,
+  quantityOf,
   resolveBasket,
   setQuantity,
   type BasketLine,
@@ -17,6 +17,7 @@ import {
 import { dayName, pickupDays, type PickupDay } from '../lib/pickup';
 import { formatPrice } from '../lib/price';
 import { orderMessage, smsUrl, whatsappUrl, type Handover } from '../lib/whatsapp';
+import { goodsOf, showCounters } from './counters';
 import { readStored, writeStored } from './storage';
 
 /** Connects the basket rules in src/lib/basket.ts to the page. */
@@ -60,6 +61,7 @@ function loadCatalogue(): Promise<CatalogueItem[]> {
 function showCount() {
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
   find('[data-basket-count]').textContent = String(count);
+  showCounters(lines);
 }
 
 function update(next: BasketLine[]) {
@@ -187,6 +189,31 @@ function openPanel() {
   panel.showModal();
 }
 
+/** The last button that a counter replaced, or the other way round, and when that was. */
+let swapped = { add: null as HTMLElement | null, at: -Infinity };
+
+/** A press on "Add to list", or on a counter that stands in its place. */
+function changeOnPage(pressed: HTMLElement, at: number) {
+  const counter = pressed.closest('[data-counter]');
+  const add = (counter?.previousElementSibling ?? pressed) as HTMLElement;
+  // The second half of a double press would hit what has just appeared under the finger.
+  if (add === swapped.add && at - swapped.at < DOUBLE_PRESS_MS) return;
+  const goods = goodsOf(add);
+  const before = quantityOf(lines, goods);
+  const hadFocus = document.activeElement === pressed;
+  const wanted = before + Number(pressed.dataset.step ?? 1);
+  update(setQuantity(lines, goods.productId, goods.optionId, wanted));
+  const after = quantityOf(lines, goods);
+
+  const name = add.dataset.name!;
+  status.textContent = after > 0 ? `${name}: ${t.product.onList(after)}` : t.basket.removed(name);
+  if (before > 0 && after > 0) return;
+  swapped = { add, at };
+  // What was pressed is gone, so the keyboard goes on with what stands there now.
+  if (hadFocus)
+    (after > 0 ? (add.nextElementSibling!.lastElementChild as HTMLElement) : add).focus();
+}
+
 /**
  * Only a press on the dark area closes the list. The panel's own empty space must not, and neither
  * must selecting text in a field and letting go outside.
@@ -200,15 +227,9 @@ panel.addEventListener('pointerdown', ({ clientX, clientY }) => {
 // One listener for the whole page, so cards need no script of their own.
 document.addEventListener('click', (event) => {
   const target = event.target as HTMLElement;
-  const add = target.closest<HTMLElement>('[data-add]');
-  if (add) {
-    update(addToBasket(lines, add.dataset.add!, add.dataset.option!));
-    status.textContent = t.product.addedStatus;
-    const label = add.firstChild!;
-    const original = add.dataset.label ?? label.textContent!;
-    add.dataset.label = original;
-    label.textContent = t.product.added;
-    setTimeout(() => (label.textContent = original), ADDED_MESSAGE_MS);
+  const pressed = target.closest<HTMLElement>('[data-add], [data-step]');
+  if (pressed) {
+    changeOnPage(pressed, event.timeStamp);
   } else if (target.closest('[data-basket-open]')) {
     openPanel();
   } else if (target.closest('[data-basket-close]') || (target === panel && pressedOutside)) {

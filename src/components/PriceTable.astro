@@ -39,6 +39,7 @@ const text = t.prices;
                 type="button"
                 data-add={id}
                 data-option={option.id}
+                data-name={`${name}, ${option.label}`}
                 aria-label={`${t.product.add}: ${name}, ${option.label}`}
               >
                 {text.add}
@@ -55,7 +56,7 @@ const text = t.prices;
 
 <style>
   table {
-    --column-add: calc(var(--label) * 0.6);
+    --column-add: calc(var(--label) * 0.77);
     width: 100%;
     border-collapse: collapse;
   }
@@ -121,6 +122,17 @@ const text = t.prices;
     color: var(--ink);
   }
 
+  .action :global([data-counter]) {
+    justify-content: end;
+  }
+
+  /* A mouse needs less room than a finger. */
+  @media (pointer: fine) {
+    .action :global([data-counter]) {
+      --step: var(--tick);
+    }
+  }
+
   @media print {
     .action {
       display: none;
@@ -145,6 +157,12 @@ const text = t.prices;
     tr {
       grid-template-columns: 1fr auto auto;
       align-items: center;
+    }
+
+    /* Room for a counter with buttons that a finger can hit. */
+    .action {
+      width: auto;
+      min-width: calc(var(--label) / 2);
     }
 
     tbody th {

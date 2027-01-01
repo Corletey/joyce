@@ -99,10 +99,9 @@ export function fillBasket(
   ];
 }
 
-export function addToBasket(lines: readonly BasketLine[], productId: string, optionId: string) {
-  const current = lines.find((line) => isSame(line, { productId, optionId }))?.quantity ?? 0;
-  return setQuantity(lines, productId, optionId, current + 1);
-}
+/** How many of these goods are on the list. */
+export const quantityOf = (lines: readonly BasketLine[], goods: LineId): number =>
+  lines.find((line) => isSame(line, goods))?.quantity ?? 0;
 
 /**
  * Reads saved data defensively: anything damaged or edited by hand is dropped. Where only the note about

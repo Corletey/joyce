@@ -130,6 +130,7 @@ const notes = [
                   type="button"
                   data-add={product.id}
                   data-option={option.id}
+                  data-name={`${data.name}, ${option.label}`}
                   aria-label={`${t.product.add}: ${data.name}, ${option.label}`}
                 >
                   {t.product.add}

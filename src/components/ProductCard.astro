@@ -49,12 +49,15 @@ const searchText = [name, shopName, brand ?? '', categoryTitle, ...labels].join(
       type="button"
       data-add={product.id}
       data-option={onlyOption.id}
+      data-name={name}
       aria-label={`${t.product.add}: ${name}`}
     >
       {t.product.add}
     </button>
   ) : (
-    <p class="note">{t.product.choices(options.length)}</p>
+    <p class="note" data-choices={product.id}>
+      {t.product.choices(options.length)}
+    </p>
   )}
 </li>
 
@@ -145,5 +148,10 @@ const searchText = [name, shopName, brand ?? '', categoryTitle, ...labels].join(
   .note {
     color: var(--ink-soft);
     line-height: var(--tap);
+  }
+
+  .note[data-on-list] {
+    color: var(--leaf);
+    font-weight: 600;
   }
 </style>
