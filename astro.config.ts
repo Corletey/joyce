@@ -8,8 +8,8 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      // Pages that only appear when something is wrong.
-      filter: (page) => !/\/(404|offline|error)\/?$/.test(page),
+      // Pages that only appear when something is wrong, and the one that opens with an invitation.
+      filter: (page) => !/\/(404|offline|error|invited)\/?$/.test(page),
       i18n: {
         defaultLocale: DEFAULT_LANGUAGE,
         locales: Object.fromEntries(LANGUAGES.map((lang) => [lang, lang])),

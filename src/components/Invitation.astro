@@ -1,0 +1,256 @@
+---
+/**
+ * An invitation: a canopy in front of a painted wall, and under it a sign with the names, the day, the
+ * place and the programme. Guests see it as wide as their screen, and a host as a small preview. The
+ * words come out of a link, so src/scripts/invitation-card.ts writes them on the sign.
+ */
+import Canopy from './Canopy.astro';
+import { INVITATION } from '@/constants';
+import { useLanguage } from '@/i18n';
+import { EVENT_KINDS } from '@/lib/invitation';
+import { sceneStyle } from '@/lib/scenes';
+
+interface Props {
+  /** What the sign says until the link has been read. */
+  title: string;
+  /** A preview inside another page is no heading. */
+  as?: 'h1' | 'p';
+}
+const { title, as: Names = 'h1' } = Astro.props;
+const text = useLanguage(Astro.url).t.invited;
+---
+
+<div class="event" data-invitation data-event={EVENT_KINDS[0]} style={await sceneStyle('wall')}>
+  <div class="venue">
+    <div class="roof">
+      <Canopy lamps />
+    </div>
+    <div class="under">
+      <div class="sign">
+        <p class="line" data-above hidden></p>
+        <Names class="names lettered" data-names>
+          {title}
+        </Names>
+        <p class="line" data-below hidden></p>
+        <div class="facts" data-facts hidden>
+          <p class="leaf">
+            <span data-weekday></span> <b data-day></b> <span data-month></span>
+          </p>
+          <div>
+            <p class="starts" data-starts></p>
+            <p data-place></p>
+            <a href="/" target="_blank" rel="noopener" data-map>
+              {text.map}
+            </a>
+          </div>
+        </div>
+        <slot name="sign" />
+      </div>
+      <div class="sign programme" data-programme hidden>
+        <h2>{text.programme}</h2>
+        <ol>
+          {Array.from({ length: INVITATION.lines }, () => (
+            <li hidden>
+              <b></b> <span></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <slot />
+    </div>
+  </div>
+</div>
+
+<style>
+  /* From the bottom up: the pavement, the darker foot of the wall, and the wall with its shadows. */
+  .event {
+    --ground:
+      linear-gradient(0deg, var(--ink-soft) var(--band), var(--clear) 0),
+      linear-gradient(0deg, var(--wall-deep) var(--foot), var(--clear) 0);
+    container-type: inline-size;
+    isolation: isolate;
+    display: grid;
+    overflow: hidden;
+    background:
+      var(--ground),
+      var(--picture) 50% 0 / cover;
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    .event {
+      background:
+        var(--ground),
+        var(--picture-tall) 50% 0 / cover;
+    }
+  }
+
+  .venue {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    width: min(var(--venue), 100%);
+    margin-inline: auto;
+    padding-top: var(--space-s);
+  }
+
+  /* In front of the signs, so that its scallops hang over them. */
+  .roof {
+    position: relative;
+    z-index: 1;
+    height: var(--roof);
+    filter: drop-shadow(0 var(--space-2xs) var(--space-2xs) var(--shadow-hard));
+  }
+
+  /* Nobody hangs up lamps for a funeral. */
+  [data-event='funeral'] .roof :global(.lamps) {
+    display: none;
+  }
+
+  /* Between two white poles. */
+  .under {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-m);
+    margin-top: calc(var(--roof) * -0.06);
+    margin-inline: calc(var(--pole) * 1.5);
+    padding: calc(var(--roof) * 0.3) calc(var(--pole) * 1.5 + 1.5cqi)
+      calc(var(--foot) + var(--space-s));
+  }
+
+  .under::before,
+  .under::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto calc(var(--band) * 0.5) 0;
+    width: var(--pole);
+    background: linear-gradient(90deg, var(--shelf) 30%, var(--line-day));
+    box-shadow: var(--space-3xs) 0 var(--space-3xs) var(--shadow-soft);
+  }
+
+  .under::after {
+    inset-inline: auto 0;
+  }
+
+  .sign {
+    --box-padding: clamp(var(--space-m), 5cqi, var(--space-2xl));
+    text-align: center;
+  }
+
+  .names {
+    font-size: var(--text-names);
+    overflow-wrap: anywhere;
+  }
+
+  /* The longest names need smaller letters, or one name would fill the screen of a phone. */
+  .names[data-long] {
+    font-size: calc(var(--text-names) * 0.66);
+  }
+
+  .line {
+    margin: 0 auto var(--space-2xs);
+    font-size: var(--text-lead);
+    font-weight: 600;
+  }
+
+  .names + .line {
+    margin-block: var(--space-xs) 0;
+  }
+
+  .facts {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+    text-align: left;
+  }
+
+  /* A leaf of the calendar that hangs in so many homes. */
+  .leaf {
+    display: grid;
+    flex: none;
+    width: var(--calendar);
+    border-radius: var(--radius);
+    background: var(--shelf);
+    box-shadow:
+      inset 0 0 0 var(--stroke) var(--line),
+      var(--lift-small);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .leaf span {
+    padding: var(--space-3xs) var(--space-3xs) var(--space-2xs);
+    font-size: var(--text-small);
+  }
+
+  .leaf span:first-child {
+    padding-block: var(--space-2xs);
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--awning);
+    color: var(--shelf);
+  }
+
+  .leaf b {
+    font: 400 var(--text-figure) / 1.1 var(--font-display);
+  }
+
+  .starts {
+    font: 400 var(--text-subtitle) / 1.1 var(--font-display);
+  }
+
+  .facts [data-place] {
+    margin-block: var(--space-2xs);
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .programme h2 {
+    font-size: var(--text-subtitle);
+  }
+
+  .programme li {
+    display: grid;
+    grid-template-columns: 5.5em 1fr;
+    align-items: baseline;
+    gap: var(--space-s);
+    padding-block: var(--space-xs);
+    line-height: 1.3;
+    text-align: left;
+  }
+
+  .programme li + li {
+    border-top: var(--hairline) solid var(--line);
+  }
+
+  .programme li b {
+    font: 400 var(--text-heading) / 1.2 var(--font-display);
+    text-align: right;
+  }
+
+  /* The smallest phones have no room for a long place beside the calendar. */
+  @container (max-width: 21.5rem) {
+    .facts {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  @container (min-width: 50rem) {
+    .under {
+      grid-template-columns: 3fr 2fr;
+    }
+
+    .sign {
+      align-content: center;
+    }
+
+    /* The answer, and the names when there is no programme beside them, are as wide as the canopy. */
+    .under > :global(form),
+    .sign:has(+ .programme[hidden]) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -22,6 +22,8 @@ const all = (html: string, pattern: RegExp) => [...html.matchAll(pattern)].map((
 
 const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const isHidden = (page: { html: string }) => page.html.includes('name="robots" content="noindex"');
+/** The guests of a customer may be children. See docs/compliance.md. */
+const isForGuests = (path: string) => plainPath(path) === '/invited/';
 
 /**
  * Megabytes for all films that everybody gets. The ones that run backwards come later and only to
@@ -174,14 +176,29 @@ describe('built pages', () => {
     }
   });
 
-  it('are offered to search engines, except those for bad moments', () => {
+  it('are offered to search engines, except those for guests and for bad moments', () => {
     const pathsOf = (list: typeof pages) => list.map(({ path }) => path).sort();
-    const hidden = ['/404.html', '/error/', '/fr/error/', '/fr/offline/', '/offline/'];
+    const twins = ['/error/', '/invited/', '/offline/'];
+    const hidden = ['/404.html', ...twins, ...twins.map((path) => `/fr${path}`)].sort();
     expect(pathsOf(pages.filter(isHidden))).toEqual(hidden);
     const sitemap = readFileSync(join(dist, 'sitemap-0.xml'), 'utf8');
     expect(all(sitemap, /<loc>[^<]*?\/\/[^/<]*([^<]*)/g).sort()).toEqual(
       pathsOf(pages.filter((page) => !isHidden(page))),
     );
+  });
+
+  it('for guests show no drinks, and no way to them that skips the question about age', () => {
+    const open = pages.filter(({ path }) => isForGuests(path));
+    expect(open).toHaveLength(LANGUAGES.length);
+    for (const { html } of open) {
+      const body = html.slice(html.indexOf('<body'));
+      expect(body).not.toMatch(/wine|whisky|beer|drink|\bvins?\b|bière|boisson|<img/i);
+      // Every other page asks.
+      for (const target of all(body, /<a\b[^>]*href="(\/[^"]+)"/g)) {
+        const page = pages.find((other) => other.path === target)!;
+        expect(isForGuests(target) || page.html.includes('id="age-gate"'), target).toBe(true);
+      }
+    }
   });
 
   it.each(pages)('$path is complete', ({ path, html }) => {
@@ -196,18 +213,21 @@ describe('built pages', () => {
       expect(image).toMatch(/\salt(=|\s|>)/);
     }
 
-    // The required alcohol warnings in English on every page, and in the language of the page.
     const text = html.replace(/&#39;|&apos;/g, "'");
     const lang = languageOf(path);
-    for (const warning of [...texts.en.healthWarnings, ...texts[lang].healthWarnings]) {
-      expect(text).toContain(warning);
-    }
+    const note = first(text, /<noscript>(.*?)<\/noscript>/s);
     expect(first(html, /<html lang="([^"]*)/)).toBe(texts[lang].locale);
-
-    // Without JavaScript the list does nothing, so the page has to say how to order instead.
-    const note = first(html, /<noscript>(.*?)<\/noscript>/s);
-    expect(note).toContain(texts[lang].noScript);
-    expect(note).toContain(`tel:${site.phone}`);
+    if (isForGuests(path)) {
+      expect(note).toContain(texts[lang].invited.noScript);
+    } else {
+      // The required alcohol warnings in English on every page, and in the language of the page.
+      for (const warning of [...texts.en.healthWarnings, ...texts[lang].healthWarnings]) {
+        expect(text).toContain(warning);
+      }
+      // Without JavaScript the list does nothing, so the page has to say how to order instead.
+      expect(note).toContain(texts[lang].noScript);
+      expect(note).toContain(`tel:${site.phone}`);
+    }
 
     // The security policy blocks scripts written inside the page.
     const inline = all(html, /<script\b([^>]*)>/g).filter(

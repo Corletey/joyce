@@ -1,0 +1,26 @@
+---
+/**
+ * The frame around a page that the guests of a customer open. Some of them are children. So there is no
+ * drink on it, no list and no way into the shop that skips the question about age. The question itself is
+ * not asked here: somebody of seventeen may go to a wedding. See docs/compliance.md.
+ */
+import '@/styles/global.css';
+import Head, { type Props as HeadProps } from '@/components/Head.astro';
+import Trouble from '@/components/Trouble.astro';
+import { useLanguage } from '@/i18n';
+
+type Props = Pick<HeadProps, 'title' | 'description' | 'image'>;
+const { t } = useLanguage(Astro.url);
+---
+
+<!doctype html>
+<html lang={t.locale}>
+  <head>
+    {/* No search engine can show an invitation: it is in the link, and every guest has another one. */}
+    <Head {...Astro.props} noindex arrival={false} />
+  </head>
+  <body>
+    <slot />
+    <Trouble />
+  </body>
+</html>
