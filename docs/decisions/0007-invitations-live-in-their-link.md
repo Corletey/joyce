@@ -50,7 +50,8 @@ PDF.
 - The rule about web addresses knows the usual endings, not all of them, and it lets "Opp.Top Oil" and
   "St.Peter" pass. Refusing an honest host is as bad as letting a trick through, so add an example of both
   kinds to the tests before you change it.
-- Whatever replaces the part after the # sign loses the invitation. The link "Back to top" does that, and so
-  would an address for search engines, which some browsers share in the place of the one on the screen. The
-  pages for hosts put their part back, and the page for guests has neither.
+- Whatever replaces the part after the # sign loses the invitation. The link "Back to top" does that. So
+  would an address for search engines: Safari on an iPhone shares that one in the place of the one on the
+  screen, without the part after the # sign ([WebKit bug 250317](https://bugs.webkit.org/show_bug.cgi?id=250317)).
+  The pages for hosts put their part back, and the page for guests has neither.
 - We do not know how often these pages are used, because the site counts nobody.
