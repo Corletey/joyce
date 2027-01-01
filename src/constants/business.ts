@@ -26,6 +26,11 @@ export const site = {
   timeZone: 'Africa/Accra',
   /** Full profile links (Google Business Profile, Facebook, Instagram). Search engines use them. */
   profiles: [] as string[],
+  /**
+   * The code by which Google Search Console knows that the site is ours. It is not a secret.
+   * docs/seo-and-google.md says where to find it.
+   */
+  googleCheck: '' as string,
 } as const;
 
 /** Opens turn-by-turn directions in Google Maps. */

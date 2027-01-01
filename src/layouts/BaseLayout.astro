@@ -60,6 +60,7 @@ const toJson = (block: object) => JSON.stringify(block).replace(/</g, '\\u003c')
     <meta property="og:image" content={address(image)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content={THEME_COLOUR} />
+    {site.googleCheck && <meta name="google-site-verification" content={site.googleCheck} />}
     <script
       is:inline
       src={first}

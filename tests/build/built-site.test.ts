@@ -99,6 +99,12 @@ describe('robots', () => {
     // A rule for workers.dev would hide it. Cloudflare itself hides the test copies of branches.
     expect(readFileSync(join(dist, '_headers'), 'utf8')).not.toMatch(/noindex/i);
   });
+
+  it('of Google find the code that says who owns the site, once there is one', () => {
+    const home = pages.find(({ path }) => path === '/')!;
+    const code = first(home.html, /name="google-site-verification" content="([^"]*)"/);
+    expect(code).toBe(site.googleCheck);
+  });
 });
 
 describe('built pages', () => {
