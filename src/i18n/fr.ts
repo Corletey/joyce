@@ -99,10 +99,12 @@ export const fr: Text = {
     wear: 'Idées de tenue',
     ask: 'Poser une question sur WhatsApp',
     more: (category) => `Dans le même rayon : ${category.toLowerCase()}`,
-    title: (name) => `${name} à Kumasi`,
-    titleWithPrice: (name) => `${name}, prix à Kumasi`,
+    title: (name) => `${name} à Kumasi, Ghana`,
+    titleWithPrice: (name, price) => `${name}, prix au Ghana : ${price}`,
     askForPrice: 'Prix sur demande',
-    metaEnd: "chez Joyce's Choice, Bomso, Kumasi.",
+    description: (name, price, summary) =>
+      `${name} : ${price} chez Joyce's Choice, Bomso, Kumasi. ${summary}`,
+    prices: (count) => (count < 2 ? 'Notre prix en cedis ghanéens' : 'Nos prix en cedis ghanéens'),
   },
   signs: {
     finder: {
@@ -165,7 +167,7 @@ export const fr: Text = {
     removed: (name) => `Retiré : ${name}.`,
   },
   home: {
-    title: "Joyce's Choice | Vins et spiritueux à Bomso, Kumasi",
+    title: "Vins et spiritueux à Bomso, Kumasi | Joyce's Choice",
     heading: 'Vins et spiritueux, tout près de vous à Kumasi',
     lead: 'Voyez tous les prix, faites votre liste et venez la chercher à Sissanso, Bomso.',
     browse: 'Voir la boutique',
@@ -210,7 +212,7 @@ export const fr: Text = {
     ordering: 'Voir comment commander',
   },
   shop: {
-    title: 'Boissons et prix à Kumasi',
+    title: 'Commander des boissons à Kumasi : vin, whisky, bière, malt',
     description:
       "Vins, whiskies, spiritueux, bières, sodas, biscuits, kente et vêtements chez Joyce's Choice à Bomso, Kumasi. Prix en cedis. Envoyez-nous votre liste.",
     heading: 'Toute la boutique',

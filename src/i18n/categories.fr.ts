@@ -3,73 +3,73 @@ import type { categories as english } from './categories.en.ts';
 export const categories: typeof english = {
   wine: {
     title: 'Vins',
-    seoTitle: 'Vin à Kumasi : rouge, blanc et doux',
+    seoTitle: 'Prix du vin au Ghana : rouge, blanc et doux',
     description:
-      "Vins rouges, blancs, doux et aromatisés aux fruits chez Joyce's Choice à Bomso, Kumasi. Prix en cedis. Envoyez-nous votre liste.",
+      'Vins rouges, blancs, doux et aromatisés aux fruits, avec tous les prix en cedis ghanéens. Envoyez-nous votre liste : nous sommes à Bomso, Kumasi.',
   },
   'alcohol-free-wine': {
     title: 'Vins sans alcool',
-    seoTitle: 'Vin sans alcool et vin de communion à Kumasi',
+    seoTitle: 'Prix du vin sans alcool et de communion au Ghana',
     description:
-      "Vin sans alcool Festival et vin de communion San Simon chez Joyce's Choice à Bomso, Kumasi. Prix en cedis. Envoyez-nous votre liste.",
+      'Vin sans alcool Festival et vin de communion San Simon, avec les prix en cedis ghanéens. Envoyez-nous votre liste : nous sommes à Bomso, Kumasi.',
   },
   whisky: {
     title: 'Whisky',
-    seoTitle: 'Prix du whisky à Kumasi',
+    seoTitle: 'Prix du whisky au Ghana, du Legend au Black Label',
     description:
-      "Johnnie Walker, Jack Daniel's, Black & White et d'autres chez Joyce's Choice, Kumasi. Prix en cedis. Envoyez-nous votre liste.",
+      "Johnnie Walker, Jack Daniel's, Black & White, Legend et d'autres, avec les prix en cedis ghanéens. Envoyez-nous votre liste : nous sommes à Bomso, Kumasi.",
   },
   spirits: {
     title: 'Spiritueux et liqueurs',
-    seoTitle: 'Baileys, Amarula, vodka, gin et rhum à Kumasi',
+    seoTitle: 'Prix au Ghana : Baileys, Amarula, vodka, gin et rhum',
     description:
-      "Baileys, Amarula, Smirnoff, Gordon's, Captain Morgan et Adega Velha chez Joyce's Choice, Kumasi. Prix en cedis. Envoyez-nous votre liste.",
+      "Baileys, Amarula, Smirnoff, Gordon's, Captain Morgan et Adega Velha, avec les prix en cedis ghanéens, chez Joyce's Choice à Bomso, Kumasi.",
   },
   bitters: {
     title: 'Bitters',
-    seoTitle: 'Bitters à Kumasi : Orijin, Joy Dadi',
+    seoTitle: 'Prix des bitters au Ghana : Orijin et Joy Dadi',
     description:
-      "Orijin, Joy Dadi, Joy One Tym et Hi-Spid chez Joyce's Choice à Bomso, Kumasi. Prix en cedis. Envoyez-nous votre liste.",
+      'Orijin, Joy Dadi, Joy One Tym et Hi-Spid, avec les prix en cedis ghanéens. Envoyez-nous votre liste : nous sommes à Bomso, Kumasi.',
   },
   'beer-cider': {
     title: 'Bières, cidre et mélanges',
-    seoTitle: 'Bières, cidre et cocktails prêts à boire à Kumasi',
+    seoTitle: 'Prix de la bière au Ghana : Club, Guinness, Heineken',
     description:
-      "Guinness, Club, Heineken, Hunter's Gold, Bel Ice et d'autres chez Joyce's Choice à Bomso, Kumasi. Envoyez-nous votre liste.",
+      "Club, Guinness, Heineken, Hunter's Gold, Bel Ice et d'autres, à la bouteille ou au carton, avec les prix en cedis ghanéens. Nous sommes à Bomso, Kumasi.",
   },
   'soft-drinks': {
     title: 'Boissons sans alcool',
-    seoTitle: 'Sodas, malt et jus à Kumasi',
+    seoTitle: 'Prix des sodas au Ghana : Coca-Cola, malt et jus',
     description:
-      "Coca-Cola, Fanta, Sprite, Malta Guinness, Alvaro et jus chez Joyce's Choice à Bomso, Kumasi. Envoyez-nous votre liste.",
+      'Coca-Cola, Fanta, Sprite, Malta Guinness, Alvaro et jus, en bouteille, en canette ou par pack, avec les prix en cedis ghanéens. Nous sommes à Bomso, Kumasi.',
   },
   water: {
     title: 'Eau',
-    seoTitle: 'Eau en bouteille et en sachet à Kumasi',
+    seoTitle: "Prix de l'eau en bouteille et en sachet au Ghana",
     description:
-      "Eaux Bel-Aqua, Perla, Awake, Mobile, Voltic Cool Pac, Special Ice, Pasky et Everpure chez Joyce's Choice à Bomso, Kumasi. Bouteilles, sachets et sacs.",
+      'Eaux Bel-Aqua, Perla, Awake, Voltic Cool Pac, Mobile, Special Ice, Pasky et Everpure à Bomso, Kumasi. Prix des bouteilles, packs, sachets et sacs.',
   },
   'snacks-pantry': {
     title: 'Biscuits et épicerie',
-    seoTitle: 'Gaufrettes, chocolat et biscuits à Kumasi',
+    seoTitle: 'Prix au Ghana : chocolat Golden Tree, gaufrettes, Pringles',
     description:
-      "Gaufrettes Lago, chocolat Golden Tree, Pringles, café et crème à café chez Joyce's Choice à Bomso, Kumasi.",
+      "Chocolat Golden Tree, gaufrettes Lago, Pringles, café et crème à café, avec les prix en cedis ghanéens, chez Joyce's Choice à Bomso, Kumasi.",
   },
   toiletries: {
     title: 'Savons, soins et maison',
-    seoTitle: 'Savons, soin des lèvres et insecticide à Kumasi',
+    seoTitle: 'Prix au Ghana : savons, soin des lèvres, insecticide',
     description:
-      "Savons Lux, Lifebuoy et Sunlight, baume à lèvres Vaseline et spray insecticide Holy chez Joyce's Choice à Bomso, Kumasi.",
+      "Savons Lux, Lifebuoy et Sunlight, baume à lèvres Vaseline et spray insecticide Holy, avec les prix en cedis ghanéens, chez Joyce's Choice à Bomso, Kumasi.",
   },
   'kente-cloth': {
     title: 'Pagnes kente',
-    seoTitle: 'Pagnes kente tissés main et prix à Kumasi',
+    seoTitle: 'Prix du kente à Kumasi, Ghana : uni, à motifs, ombré',
     description:
-      "Kente tissé à la main à Morso, uni, à motifs ou ombré, chez Joyce's Choice à Bomso, Kumasi. Prix en cedis. Demandez-nous les couleurs du jour.",
+      'Kente tissé à la main à Morso, uni, à motifs ou ombré, avec les prix en cedis ghanéens. Demandez-nous les couleurs du jour : nous sommes à Bomso, Kumasi.',
   },
   clothes: {
     title: 'Vêtements',
-    seoTitle: 'Robes, caftans et ensembles à Kumasi',
+    seoTitle: 'Robes, caftans et ensembles à Kumasi, avec les prix',
     description:
       "Robes, caftans avec foulard, chemise en coton, chino et ensembles chez Joyce's Choice à Bomso, Kumasi. Prix en cedis. Demandez-nous votre taille.",
   },
