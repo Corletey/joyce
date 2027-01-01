@@ -57,6 +57,19 @@ test.describe('the shutter', () => {
     });
   }
 
+  test('keeps the page where it is until the shop is open', async ({ page }) => {
+    const place = () => page.evaluate(() => scrollY);
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expectLoaded(page.locator('#age-gate video'));
+    await page.locator('[data-age-yes]').click();
+    await expect(page.locator('#age-gate')).toHaveClass(/is-opening/);
+    await page.mouse.wheel(0, 500);
+    await expect(page.locator('#age-gate')).toBeHidden();
+    expect(await place()).toBe(0);
+    await page.mouse.wheel(0, 500);
+    await expect.poll(place).toBeGreaterThan(0);
+  });
+
   test('never makes a visitor wait', async ({ page }) => {
     await page.route(FILMS, () => {
       // No answer, as on a connection that has stopped.

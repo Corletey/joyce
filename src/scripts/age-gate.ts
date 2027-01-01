@@ -60,13 +60,15 @@ if (gate && readStored(KEY) !== 'yes') {
 
   /** Lets the visitor in. */
   const enter = async () => {
-    // The scroll bar comes back first. At the end it would push the whole page aside.
-    page.style.overflow = '';
+    // The page makes room for its scroll bar now. At the end the bar would push everything aside.
+    page.style.scrollbarGutter = 'stable';
     if (ready) await rollUp().catch(() => undefined);
     settle();
     gate.classList.add('is-open');
     await stopped(gate);
     gate.close();
+    page.style.overflow = '';
+    page.style.scrollbarGutter = '';
     // The shutter opens once, so its film need not stay in memory.
     film.removeAttribute('src');
     film.load();
