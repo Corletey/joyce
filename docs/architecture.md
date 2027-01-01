@@ -101,8 +101,8 @@ page is a slow one. This is what keeps the pages light:
   keep free, so that the page does not jump.
 - **Films come last,** as described above.
 - **Pictures and films of the shop keep only the detail that people can see.** With the settings in
-  `PHONE_QUALITY` (`src/lib/scenes.ts`) and `SHAPES` (`studio/pack.mjs`) the files are between a third and
-  a half lighter, and look the same on a screen. After a change, compare the old and the new file at full
+  `PHONE_QUALITY` (`src/lib/scenes.ts`) and `SHAPES` (`studio/pack.mjs`) the files became 30 to 45 percent
+  lighter, and they look the same on a screen. After a change, compare the old and the new file at full
   size.
 
 `tests/e2e/weight.spec.ts` fails when a page, or the first visit to the home page, becomes heavier than it
