@@ -693,6 +693,8 @@ describe('design tokens', () => {
     ['ink-soft', 'shelf'],
     ['ink-soft', 'shade'],
     ['awning-deep', 'shelf'],
+    ['awning-deep', 'sun-pale'],
+    ['ink-soft', 'sun-pale'],
     ['wall-deep', 'shelf'],
     ['shelf', 'awning'],
     ['shelf', 'awning-deep'],

@@ -101,6 +101,26 @@ export const INVITATION = {
   chairs: 10,
 } as const;
 
+/** Labels for souvenirs, in millimetres on a sheet of A4. */
+export const LABELS = {
+  sheet: { width: 210, height: 297 },
+  /** Printers cannot reach the edge of the paper, and scissors need a gap between two labels. */
+  edge: 10,
+  gap: 2,
+  shapes: {
+    /** Fits on a bar of soap and on the wrapper of a chocolate. */
+    sticker: { width: 80, height: 50 },
+    /** Goes round a bottle that holds half a litre. */
+    band: { width: 190, height: 44 },
+  },
+  /** Dots per millimetre, which makes 300 dots per inch: what printing shops ask for. */
+  sharpness: 11.811,
+  /** Letters in the message. */
+  message: 40,
+  /** The souvenir that stands on the shelf first. If it is sold out, the cheapest soap does. */
+  suggest: 'lux-botanicals-soap',
+} as const;
+
 /** Party calculator. The defaults match the table in the blog post about wine for a party. */
 export const PARTY = {
   glassesPerWineBottle: 5, // 150 ml from a 750 ml bottle

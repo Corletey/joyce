@@ -6,6 +6,7 @@
  */
 import { mkdirSync, readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+import { BLOCKS } from '../src/constants/index.ts';
 
 const out = process.argv[2] ?? 'studio/out/art';
 const file = (path) => readFileSync(new URL(`../${path}`, import.meta.url));
@@ -23,16 +24,8 @@ const styles = `
 const tick = (colour, size) =>
   `<svg viewBox="0 0 40 32" width="${size}" fill="none" stroke="${colour}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l10 10L35 5"/></svg>`;
 
-/** The pierced concrete blocks that shade so many walls in Kumasi, drawn flat. */
-const BLOCKS = {
-  petal:
-    '<path d="M0 0C28 6 44 22 50 50C22 44 6 28 0 0ZM100 0C72 6 56 22 50 50C78 44 94 28 100 0ZM0 100C28 94 44 78 50 50C22 56 6 72 0 100ZM100 100C72 94 56 78 50 50C78 56 94 72 100 100Z"/>',
-  diamond: '<path d="M50 4L96 50L50 96L4 50ZM50 30L30 50L50 70L70 50Z" fill-rule="evenodd"/>',
-  arch: '<path d="M8 100V50a42 42 0 0184 0V100H66V52a16 16 0 00-32 0V100Z"/>',
-  sun: '<path d="M0 0H100V12A88 88 0 0012 100H0ZM40 100A60 60 0 01100 40V66A34 34 0 0066 100Z"/>',
-};
 const blocks = (kind, colour, size) =>
-  `background-image:url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="${colour}">${BLOCKS[kind]}</svg>`)}');background-size:${size}px`;
+  `background-image:url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="${colour}"><path d="${BLOCKS[kind]}" fill-rule="evenodd"/></svg>`)}');background-size:${size}px`;
 
 const colours = Object.fromEntries(
   [...styles.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/g)].map(([, name, value]) => [name, value]),

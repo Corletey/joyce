@@ -20,6 +20,38 @@
   --leaf: #2c6e49;
   --shelf: #f3f7f8;
   --ink: #0f2a35;
+  /* Only for what people print. A printer leaves white paper as it is. */
+  --paper: #ffffff;
+
+  /* The same tins, thinned with white or darkened with ink */
+  --wall-lit: #9dc3e0;
+  --wall-pale: #d3e5ef;
+  --awning-deep: #a82a10;
+  --awning-shade: #7a1d09;
+  --sun-pale: #ffdc94;
+  --sun-shade: #b87400;
+  --leaf-deep: #1f5236;
+  --leaf-shade: #143825;
+  --shade: #dbe5ea;
+  --ink-soft: #45606c;
+  --line-day: #a9bfca;
+  --night: #0a1f2b;
+  --night-soft: #14323f;
+  --mist: #bccfd8;
+
+  /* Words and lines. Dark areas below give these other values. */
+  --words: var(--ink);
+  --words-soft: var(--ink-soft);
+  --line: var(--line-day);
+  --ring: var(--ink);
+  /* The drop shade that sign painters put behind big letters */
+  --lettering: var(--wall);
+
+  /* Light and shadow. The sun is low and comes from the left, as in the films. */
+  --shadow-soft: rgb(15 42 53 / 0.16);
+  --shadow-hard: rgb(15 42 53 / 0.38);
+  --shadow-dark: rgb(6 20 28 / 0.72);
+  --gloss: rgb(255 255 255 / 0.75);
   --sun-glow: rgb(255 182 39 / 0.45);
   --clear: rgb(255 255 255 / 0);
   --lift: 0 0.75rem 1.75rem -0.75rem var(--shadow-hard);
