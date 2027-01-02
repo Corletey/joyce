@@ -29,10 +29,11 @@ This file follows [Keep a Changelog](https://keepachangelog.com) and the project
 - "Find my drink", which suggests bottles from three answers.
 - A party drinks calculator. Visitors choose the bottles, see what they cost together and put them all on
   their list with one press. It counts in full packs where the shop sells them.
-- Invitations for a wedding, an engagement, an outdooring, a birthday, a funeral or a party. The host types
-  the details and sends a link on WhatsApp. Guests see a page with the day, the place, the programme and a
-  map, choose how many chairs they need, and answer on WhatsApp. Everything stays in the link, so the shop
-  learns and keeps nothing.
+- Invitations for a wedding, an engagement, an outdooring, a birthday, a funeral or a party, each with a
+  design of its own: flowers, kente, cut paper, a record sleeve, adinkra and a printed poster. The host types
+  the details and sends a link on WhatsApp, where a sealed envelope stands beside it. It opens on the phone
+  of the guest, who sees the day, the place, the programme and a map, chooses how many chairs to keep, and
+  answers on WhatsApp. Names, day and place stay in the link, so the shop learns and keeps none of them.
 - Labels for souvenirs, for soap and sweets or round a bottle of water, in four colours. They are saved as a
   sheet of A4, ready to print, and the souvenirs themselves go on the list with one press.
 - Pictures in the size in which each screen shows them, films that load only when they are needed, and a

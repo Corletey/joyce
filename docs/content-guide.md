@@ -73,8 +73,10 @@ price, so most new drinks appear there by themselves. Three things decide the re
   has a place for soap, one for chocolate and biscuits, and one for water.
 - **Another kind of event,** such as a graduation. Add its name at the end of `EVENT_KINDS` in
   `src/lib/invitation.ts`. Only there: every link holds a place in that list, and links that people have
-  already sent would change their meaning. Then add its words under `kinds` in both languages, and the two
-  colours of its canopy beside the others in `tokens.css`.
+  already sent would change their meaning. Then add its words under `kinds` in both languages. It also needs
+  a look: colours and letters in `src/styles/looks/tokens.css`, a style file beside the others there, a
+  seal in `src/components/Envelope.astro`, its first files in `src/lib/looks.ts`, and its pictures, as
+  [studio/invitations](../studio/invitations/README.md) explains. `npm run check` and the build point out most of what is missing.
 - **The size of the labels** is under `LABELS` in `src/constants/limits.ts`, in millimetres. After a change
   print one sheet and try it on a real bar of soap.
 

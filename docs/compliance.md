@@ -14,9 +14,10 @@ Source: FDA, _Guidelines for Advertisement of Regulated Products_, FDA/DRI/DMS/G
 | 3.11.5: at the bottom, at least 30% of the largest text | `--text-warning` in `tokens.css` is tied to the largest heading                                  |
 | 3.12: no appeal to people under 18                      | Age check before entry                                                                           |
 
-**The page that the guests of a customer open, `/invited/`, is different.** Children are invited to weddings
-and outdoorings too, so it does not ask for an age. In return it shows no drinks, no prices and no list, and
-every link on it leads to a page that does ask. A test checks this. Keep drinks away from that page.
+**The pages that the guests of a customer open, `/invited/` and everything below it, are different.** Children
+are invited to weddings and outdoorings too, so these pages do not ask for an age. In return they show no
+drinks, no prices and no list, and every link on them leads to a page that does ask. A test checks this. Keep
+drinks away from these pages and from the pictures that WhatsApp shows beside their links.
 
 ## What the owner should confirm with the FDA
 

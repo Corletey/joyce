@@ -55,3 +55,19 @@ PDF.
   screen, without the part after the # sign ([WebKit bug 250317](https://bugs.webkit.org/show_bug.cgi?id=250317)).
   The pages for hosts put their part back, and the page for guests has neither.
 - We do not know how often these pages are used, because the site counts nobody.
+
+## Amendment, 2 January 2027: a page for every kind of event
+
+All guests used to open the same page, `/invited/`. Now a wedding opens `/invited/wedding/`, a funeral
+`/invited/funeral/`, and so on.
+
+**Why.** WhatsApp shows a picture and a title beside a link. It fetches them from our server, which never
+sees the part after the # sign, so one page could only have one picture for weddings and funerals alike. Now
+each link comes with its own envelope, and its page loads only the letters and the cloth of its own card.
+
+**What it costs.** The server now learns which kind of event somebody opens. It still learns no name, no
+day and no place, and a test checks that.
+
+**What stays.** Links that people have already sent go on working: `/invited/` reads the kind from the part
+after the # sign and passes the guest on. So does a page whose address names another kind than its
+invitation.

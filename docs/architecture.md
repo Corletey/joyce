@@ -58,8 +58,13 @@ the name of the page lead from one to the next (`PlanTabs.astro`).
 - **An invitation is written in its link,** after the # sign, and never reaches a server.
   [Decision 0007](decisions/0007-invitations-live-in-their-link.md) says why. `src/lib/invitation.ts` has all
   rules: what may stand in an invitation, and how it gets into the link and out again.
-- The host writes it at `/invitation/`. The guests open `/invited/`. Both show the same sign,
-  `Invitation.astro`, and `src/scripts/invitation-card.ts` writes the words on it.
+- The host writes it at `/invitation/`. The guests open a page of their own for every kind of event, such as
+  `/invited/wedding/`. Both show the same card, `Invitation.astro`, and `src/scripts/invitation-card.ts`
+  writes the words on it.
+- **Every kind of event has a look of its own** in `src/styles/looks/`. `card.css` holds what they share.
+  `src/scripts/lettering.ts` breaks names into lines and makes them as large as the card allows, with the
+  rules in `src/lib/lettering.ts`. An envelope opens first, `Envelope.astro`, without any script. What the
+  looks are made of and where it comes from is in [studio/invitations](../studio/invitations/README.md).
 - The page for guests has a frame of its own, `GuestLayout.astro`, without the menu, the list and the
   question about age. [compliance.md](compliance.md) says why. What search engines and other apps need to
   know about a page is in `Head.astro`, which both frames use.
