@@ -687,7 +687,7 @@ export const fr: Text = {
       },
       {
         heading: 'Invitations et étiquettes',
-        text: "Si vous créez une invitation ici, tout ce que vous écrivez est inscrit dans son lien, après le signe #. Les navigateurs ne nous envoient pas cette partie : nous ne la voyons donc jamais et ne pouvons pas la garder. Toute personne qui a le lien peut la lire, ainsi que votre numéro WhatsApp si vous l'avez donné. Ne l'envoyez donc qu'à vos invités. Leurs réponses vous parviennent sur WhatsApp, elles ne passent pas par nous. Votre navigateur peut garder le lien dans son historique. Les étiquettes sont dessinées sur votre propre téléphone ou ordinateur, et personne d'autre ne les voit.",
+        text: "Si vous créez une invitation ici, tout ce que vous écrivez est inscrit dans son lien, après le signe #. Les navigateurs ne nous envoient pas cette partie : nous ne la voyons donc jamais et ne pouvons pas la garder. Nous savons seulement si quelqu'un ouvre un mariage, des funérailles ou un autre événement. Toute personne qui a le lien peut la lire, ainsi que votre numéro WhatsApp si vous l'avez donné. Ne l'envoyez donc qu'à vos invités. Leurs réponses vous parviennent sur WhatsApp, elles ne passent pas par nous. Votre navigateur peut garder le lien dans son historique. Les étiquettes sont dessinées sur votre propre téléphone ou ordinateur, et personne d'autre ne les voit.",
       },
       {
         heading: 'Vos droits',
