@@ -37,7 +37,7 @@ const trail = [
   imageAlt={t.shared.window(data.title)}
   data={[breadcrumbData(Astro.site!, trail)]}
 >
-  <PageHead title={data.title} lead={data.description} />
+  <PageHead title={data.title} />
   <ShopBrowser products={products} currentCategory={id} />
   <SectionAnswer category={category} products={products} />
 </BaseLayout>

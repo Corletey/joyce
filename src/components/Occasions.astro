@@ -25,7 +25,6 @@ const scenes = await Promise.all(
         <h3>
           <span>{t.home.need}</span> {t.finder.occasions[id]}
         </h3>
-        <p>{t.home.scenes[id]}</p>
         <a class="button" href={link(`/find-my-drink/?for=${id}`)}>
           {t.home.pick}
         </a>
@@ -71,8 +70,8 @@ const scenes = await Promise.all(
     font: 600 var(--text-body) / 1.3 var(--font);
   }
 
-  p {
-    margin-block: var(--space-xs) var(--space-m);
+  .button {
+    margin-top: var(--space-m);
   }
 
   /* Whisky: a dark label with a checked cloth. */
@@ -154,8 +153,8 @@ const scenes = await Promise.all(
       padding: calc(var(--pattern) * 2 + var(--space-s)) var(--space-m) var(--space-m);
     }
 
-    p {
-      margin-bottom: var(--space-s);
+    .button {
+      margin-top: var(--space-s);
     }
   }
 </style>

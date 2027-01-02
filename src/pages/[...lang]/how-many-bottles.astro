@@ -37,7 +37,7 @@ const capitalise = (words: string) => words.charAt(0).toUpperCase() + words.slic
 ---
 
 <BaseLayout title={text.title} description={text.description} image={scenePicture('party')}>
-  <PageHead title={text.heading} lead={text.lead}>
+  <PageHead title={text.heading}>
     <Scene slot="picture" name="party" sizes="(min-width: 62rem) 42vw, 100vw" priority />
   </PageHead>
   <PlanTabs />

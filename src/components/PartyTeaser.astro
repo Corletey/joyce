@@ -28,7 +28,6 @@ const drawn = await getImage({ src: crates, width: SCENE_WIDTHS.crates, format: 
   <div class="wrap">
     <div class="words">
       <h2 id="hosting-title">{t.home.hosting}</h2>
-      <p>{t.home.hostingLead}</p>
       <label>
         <span>
           {t.home.hostingGuests} <output data-guests>{PARTY.defaults.guests}</output>
@@ -105,11 +104,6 @@ const drawn = await getImage({ src: crates, width: SCENE_WIDTHS.crates, format: 
   /* Ends above the darker foot of the wall. */
   .words {
     padding-block: var(--section) calc(var(--foot) + var(--space-l));
-  }
-
-  .words p {
-    margin-top: var(--space-s);
-    font-size: var(--text-lead);
   }
 
   label {

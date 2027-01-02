@@ -23,7 +23,7 @@ const { products, row = false, sign = 'finder' } = Astro.props;
 const { lang, t, link } = useLanguage(Astro.url);
 const categories = await getCategories(lang);
 const titles = new Map(categories.map(({ id, data }) => [id as string, data.title]));
-const { title, text, button } = t.signs[sign];
+const { title, button } = t.signs[sign];
 const { href, label, choices, note } = {
   finder: {
     href: link('/find-my-drink/'),
@@ -62,7 +62,6 @@ const mayBeWide = !row || products.length <= SHOWN.halfShelf;
     <div class="sign">
       <div>
         <p class="lettered">{title}</p>
-        <p class="more">{text}</p>
         <a class="button" href={href}>
           {button}
         </a>
@@ -134,7 +133,6 @@ const mayBeWide = !row || products.length <= SHOWN.halfShelf;
     line-height: 1.1;
   }
 
-  .more,
   .choices {
     display: none;
   }
@@ -144,16 +142,9 @@ const mayBeWide = !row || products.length <= SHOWN.halfShelf;
     padding-inline: var(--space-s);
   }
 
-  /* Two places or more: there is room for a sentence. */
   @container place (min-width: 24rem) {
     .lettered {
       font-size: var(--text-subtitle);
-    }
-
-    .more {
-      display: block;
-      max-width: none;
-      margin-top: var(--space-2xs);
     }
   }
 
@@ -161,10 +152,6 @@ const mayBeWide = !row || products.length <= SHOWN.halfShelf;
   @container place (min-width: 36rem) {
     .lettered {
       font-size: var(--text-title);
-    }
-
-    .more {
-      font-size: var(--text-lead);
     }
 
     .button {

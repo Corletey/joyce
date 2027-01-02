@@ -65,9 +65,7 @@ const text = t.invited;
   </main>
   <footer class="night">
     <p>{text.credit(site.name)}</p>
-    <p>
-      {text.own} <a href={link('/invitation/')}>{text.ownLink}</a>
-    </p>
+    <a href={link('/invitation/')}>{text.ownLink}</a>
     {LANGUAGES.filter((other) => other !== lang).map((other) => (
       <a href={localPath(other, '/invited/')} lang={other} hreflang={other} data-same-invitation>
         {texts[other].languageName}

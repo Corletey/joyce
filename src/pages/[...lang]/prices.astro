@@ -43,7 +43,6 @@ const trail = [
   data={[breadcrumbData(Astro.site!, trail)]}
 >
   <PageHead title={text.heading}>
-    <p class="how">{text.lead}</p>
     <p>
       <time datetime={site.pricesChecked}>
         {text.checked(longDate(new Date(site.pricesChecked), t.formatLocale))}
@@ -152,7 +151,6 @@ const trail = [
       font-size: 50%;
     }
 
-    .how,
     .contents,
     .actions {
       display: none;

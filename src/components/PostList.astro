@@ -20,7 +20,6 @@ const { link } = useLanguage(Astro.url);
         <h3>
           <a href={link(postPath(slug))}>{data.title}</a>
         </h3>
-        <p>{data.description}</p>
       </div>
     </li>
   ))}
@@ -75,11 +74,6 @@ const { link } = useLanguage(Astro.url);
     content: '';
     position: absolute;
     inset: 0;
-  }
-
-  p {
-    margin-top: var(--space-2xs);
-    color: var(--words-soft);
   }
 
   /* When the posts do not fill all rows, the newest one gets more room, so that no place is empty. */

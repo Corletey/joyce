@@ -13,7 +13,7 @@ const posts = await getPosts(lang);
 ---
 
 <BaseLayout title={t.blog.title} description={t.blog.description} image={scenePicture('dinner')}>
-  <PageHead title={t.blog.heading} lead={t.blog.lead}>
+  <PageHead title={t.blog.heading}>
     <Scene slot="picture" name="dinner" sizes="(min-width: 62rem) 42vw, 100vw" priority />
   </PageHead>
   <div class="wrap section">

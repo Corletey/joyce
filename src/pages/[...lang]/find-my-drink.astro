@@ -22,7 +22,7 @@ const capitalise = (words: string) => words.charAt(0).toUpperCase() + words.slic
 ---
 
 <BaseLayout title={text.title} description={text.description} image={scenePicture('home')}>
-  <PageHead title={t.nav.finder} lead={text.lead}>
+  <PageHead title={t.nav.finder}>
     <Scene slot="picture" name="inside" sizes="(min-width: 62rem) 42vw, 100vw" priority />
   </PageHead>
   <div class="wrap">
