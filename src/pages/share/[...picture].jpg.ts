@@ -5,7 +5,18 @@ import { productPicture, sectionPicture, shopPicture, scenePicture } from '@/lib
 import { drawPrints, drawScene, drawWindow } from '@/lib/share-picture';
 
 /** The scenes that stand for a page or a blog post. */
-const SCENES = ['inside', 'open', 'home', 'party', 'dinner', 'wedding', 'gift', 'cloth'];
+const SCENES = [
+  'inside',
+  'open',
+  'home',
+  'party',
+  'dinner',
+  'wedding',
+  'gift',
+  'cloth',
+  'chocolate',
+  'souvenirs',
+];
 
 const file = (folder: string, name: string) => `src/assets/${folder}/${name}.webp`;
 const inWindow = (products: Product[]) =>

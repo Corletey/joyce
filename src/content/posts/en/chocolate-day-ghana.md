@@ -2,7 +2,7 @@
 title: What can I give on 14 February?
 seoTitle: 'Chocolate Day in Ghana: Golden Tree prices and gifts'
 description: In Ghana 14 February is also National Chocolate Day. What Golden Tree chocolate costs today, who might like what, and when to buy it.
-scene: gift
+scene: chocolate
 published: 2027-01-02
 prices: Chocolate. In Ghana 14 February is also National Chocolate Day, and ours starts at {from}.
 products: [golden-tree-kingsbite, golden-tree-pebbles, lago-mini-party-cacao, lago-roll]

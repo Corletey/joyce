@@ -98,7 +98,17 @@ const posts = defineCollection({
     seoTitle: z.string().max(60),
     description: z.string().min(70).max(160),
     /** The picture that goes with the post, from src/assets/scenes. */
-    scene: z.enum(['inside', 'home', 'party', 'dinner', 'wedding', 'gift', 'cloth']),
+    scene: z.enum([
+      'inside',
+      'home',
+      'party',
+      'dinner',
+      'wedding',
+      'gift',
+      'cloth',
+      'chocolate',
+      'souvenirs',
+    ]),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     /**

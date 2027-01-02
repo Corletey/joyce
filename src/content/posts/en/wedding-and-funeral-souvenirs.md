@@ -2,7 +2,7 @@
 title: Which souvenirs do guests really use?
 seoTitle: 'Souvenirs for a wedding or funeral in Ghana: ideas'
 description: Soap, chocolate, wafers and water are souvenirs that guests use at home. What they cost today, and how many to order for a wedding or a funeral.
-scene: party
+scene: souvenirs
 published: 2027-01-02
 prices: The ones they can eat, drink or wash with. Ours start at {from} each.
 products:

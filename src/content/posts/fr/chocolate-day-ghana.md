@@ -2,7 +2,7 @@
 title: Que peut-on offrir le 14 février ?
 seoTitle: 'Journée du chocolat au Ghana : le prix de Golden Tree'
 description: Au Ghana, le 14 février est aussi la Journée nationale du chocolat. Le prix du jour du chocolat Golden Tree, quoi offrir à qui, et quand l'acheter.
-scene: gift
+scene: chocolate
 published: 2027-01-02
 prices: Du chocolat. Au Ghana, le 14 février est aussi la Journée nationale du chocolat, et le nôtre coûte à partir de {from}.
 products: [golden-tree-kingsbite, golden-tree-pebbles, lago-mini-party-cacao, lago-roll]

@@ -2,7 +2,7 @@
 title: Quels souvenirs les invités utilisent-ils vraiment ?
 seoTitle: 'Souvenirs de mariage ou de funérailles au Ghana : idées'
 description: 'Savon, chocolat, gaufrettes, eau : des souvenirs qui servent à la maison. Leur prix du jour, et combien en prévoir pour un mariage ou des funérailles.'
-scene: party
+scene: souvenirs
 published: 2027-01-02
 prices: Ceux qui se mangent, se boivent ou servent à se laver. Les nôtres coûtent à partir de {from} pièce.
 products:
