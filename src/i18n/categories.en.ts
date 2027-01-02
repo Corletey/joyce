@@ -1,27 +1,28 @@
 /**
  * Shop sections. The order and the alcohol flag are in src/content/categories.json. The question is the
- * one that people ask a search engine. The page answers it from the prices in the shop.
+ * one that people ask a search engine. The page answers it from the prices in the shop. The descriptions
+ * are for search engines only.
  */
 export const categories = {
   wine: {
     title: 'Wine',
     seoTitle: 'Wine prices in Ghana cedis: red, white and sweet',
     description:
-      'Red, white, sweet and fruit-flavoured wine, with every price in Ghana cedis. Choose yours and send us your list: we are in Bomso, Kumasi.',
+      'Red, white, sweet and fruit-flavoured wine, with prices in Ghana cedis. Order on WhatsApp, pick up in Bomso, Kumasi.',
     question: 'How much is a bottle of wine in Ghana?',
   },
   'alcohol-free-wine': {
     title: 'Non-alcoholic wine',
     seoTitle: 'Non-alcoholic and communion wine prices in Ghana',
     description:
-      'Festival non-alcoholic wine and San Simon communion wine, with prices in Ghana cedis. Send us your list: we are in Bomso, Kumasi.',
+      'Festival non-alcoholic wine and San Simon communion wine, with prices in Ghana cedis. Order on WhatsApp, pick up in Bomso, Kumasi.',
     question: 'How much is non-alcoholic wine in Ghana?',
   },
   whisky: {
     title: 'Whisky',
     seoTitle: 'Whisky prices in Ghana cedis, from Legend to Black Label',
     description:
-      "Johnnie Walker, Jack Daniel's, Black & White, Legend and more, with prices in Ghana cedis. Send us your list: we are in Bomso, Kumasi.",
+      "Johnnie Walker, Jack Daniel's, Black & White, Legend and more, with prices in Ghana cedis. Order on WhatsApp, pick up in Bomso, Kumasi.",
     question: 'How much is a bottle of whisky in Ghana?',
   },
   spirits: {
@@ -35,21 +36,21 @@ export const categories = {
     title: 'Bitters',
     seoTitle: 'Bitters prices in Ghana cedis: Orijin and Joy Dadi',
     description:
-      'Orijin, Joy Dadi, Joy One Tym and Hi-Spid, with prices in Ghana cedis. Send us your list: we are in Bomso, Kumasi.',
+      'Orijin, Joy Dadi, Joy One Tym and Hi-Spid, with prices in Ghana cedis. Order on WhatsApp, pick up in Bomso, Kumasi.',
     question: 'How much is a bottle of bitters in Ghana?',
   },
   'beer-cider': {
     title: 'Beer, cider and mixes',
     seoTitle: 'Beer prices in Ghana cedis: Club, Guinness, Heineken',
     description:
-      "Club, Guinness, Heineken, Hunter's Gold, Bel Ice and more, by the bottle or the box, with prices in Ghana cedis. We are in Bomso, Kumasi.",
+      "Club, Guinness, Heineken, Hunter's Gold, Bel Ice and more, by the bottle or the box, with prices in Ghana cedis. Pick up in Bomso, Kumasi.",
     question: 'How much is a beer in Ghana?',
   },
   'soft-drinks': {
     title: 'Soft drinks',
     seoTitle: 'Soft drinks prices in Ghana cedis: Coca-Cola and malt',
     description:
-      'Coca-Cola, Fanta, Sprite, Malta Guinness, Alvaro and juice, by the bottle, can or pack, with prices in Ghana cedis. We are in Bomso, Kumasi.',
+      'Coca-Cola, Fanta, Sprite, Malta Guinness, Alvaro and juice, by the bottle, can or pack, with prices in Ghana cedis. Pick up in Bomso, Kumasi.',
     question: 'How much is a soft drink in Ghana?',
   },
   water: {
@@ -70,7 +71,7 @@ export const categories = {
     title: 'Soap, care and home',
     seoTitle: 'Soap, lip balm and insect spray prices in Ghana',
     description:
-      'Lux, Lifebuoy and Sunlight soap, Vaseline lip balm and Holy insect spray, with prices in Ghana cedis. Send us your list: we are in Bomso, Kumasi.',
+      'Lux, Lifebuoy and Sunlight soap, Vaseline lip balm and Holy insect spray, with prices in Ghana cedis. Order on WhatsApp, pick up in Bomso, Kumasi.',
     question: 'How much are soap and lip balm in Ghana?',
   },
   'kente-cloth': {
