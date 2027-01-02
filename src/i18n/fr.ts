@@ -675,7 +675,7 @@ export const fr: Text = {
     title: 'Confidentialité',
     description:
       "Ce que ce site garde sur votre appareil, et ce qui se passe quand vous envoyez une commande à Joyce's Choice.",
-    lead: "Ce site n'a ni comptes, ni traceurs publicitaires, ni mesure d'audience.",
+    lead: "Ce site n'a ni comptes ni traceurs publicitaires. Nous comptons combien de fois une page est ouverte, sans pouvoir voir par qui.",
     sections: [
       {
         heading: 'Sur votre appareil',
@@ -690,12 +690,16 @@ export const fr: Text = {
         text: "Si vous créez une invitation ici, tout ce que vous écrivez est inscrit dans son lien, après le signe #. Les navigateurs ne nous envoient pas cette partie : nous ne la voyons donc jamais et ne pouvons pas la garder. Nous savons seulement si quelqu'un ouvre un mariage, des funérailles ou un autre événement. Toute personne qui a le lien peut la lire, ainsi que votre numéro WhatsApp si vous l'avez donné. Ne l'envoyez donc qu'à vos invités. Leurs réponses vous parviennent sur WhatsApp, elles ne passent pas par nous. Votre navigateur peut garder le lien dans son historique. Les étiquettes sont dessinées sur votre propre téléphone ou ordinateur, et personne d'autre ne les voit.",
       },
       {
+        heading: 'Compter les visites',
+        text: "Cloudflare, la société qui héberge ce site, compte pour nous combien de fois chaque page est ouverte, dans quel pays, sur quel type d'appareil et de navigateur, à quelle vitesse elle s'est affichée et quel site y a mené. Elle ne dépose pas de cookies pour cela et ne cherche pas à vous reconnaître. Nous ne voyons que des totaux, sur les six derniers mois. Les pages qu'ouvrent les invités d'une invitation ne sont pas comptées.",
+      },
+      {
         heading: 'Vos droits',
         text: "La loi ghanéenne sur la protection des données (Data Protection Act, 2012, Act 843) vous permet de demander ce que nous détenons sur vous, et de le faire corriger ou supprimer. Contactez Joyce's Choice par téléphone, sur WhatsApp ou à la boutique.",
       },
       {
         heading: 'Hébergement',
-        text: 'La société qui héberge ce site peut garder pendant une courte durée des journaux techniques, comme les adresses IP, pour assurer son fonctionnement et sa sécurité.',
+        text: 'Cloudflare peut aussi garder pendant une courte durée des journaux techniques, comme les adresses IP, pour assurer son fonctionnement et sa sécurité.',
       },
     ],
   },
