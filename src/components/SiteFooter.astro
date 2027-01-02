@@ -26,7 +26,8 @@ const help = [
   <div class="wrap">
     <div class="columns">
       <div class="shop-name">
-        <Logo />
+        <Logo again />
+        <p>{t.descriptor}</p>
         <div class="contact">
           <a class="button" href={`tel:${site.phone}`}>
             {t.footer.call(formatPhone(site.phone))}

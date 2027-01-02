@@ -131,6 +131,8 @@
   --window: clamp(20rem, 48svh, 30rem);
   --map: 18rem;
   --drawing: 17rem;
+  --logo: clamp(9.75rem, 46vw, 15rem);
+  --logo-large: 21rem;
   --crate: clamp(2.6rem, 13vw, 5.6rem);
   --foot: 3.25rem;
   --pattern: 1.5rem;
