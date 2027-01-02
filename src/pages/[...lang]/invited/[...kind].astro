@@ -51,7 +51,7 @@ const text = t.invited;
         <Chairs count={INVITATION.chairs} />
         <div class="count" role="group" aria-labelledby="chairs">
           <button type="button" aria-label={text.fewer} data-fewer>
-            -
+            −
           </button>
           <output data-chairs>1</output>
           <button type="button" aria-label={text.more} data-more>
@@ -128,7 +128,8 @@ const text = t.invited;
     border: var(--stroke) solid var(--pale);
     border-radius: 50%;
     background: none;
-    font: 400 var(--text-title) / 0.8 var(--font);
+    /* The small letters of the card, because those of the shop would be another file to wait for. */
+    font: 400 var(--text-title) / 0.8 var(--small);
   }
 
   .count button:active {

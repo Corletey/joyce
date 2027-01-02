@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { EVENT_KINDS } from '../../src/lib/invitation.ts';
 import { enter, invitation, linkTo, openFully } from './helpers.ts';
 
 /**
@@ -51,14 +52,16 @@ for (const [path, limit] of Object.entries(PICTURES)) {
   });
 }
 
-/** Everything that a guest downloads to read an invitation, in kilobytes. */
-const INVITATION = 160;
+/** Everything that a guest downloads to read an invitation, in kilobytes: two typefaces, a cloth, the page. */
+const INVITATION = 190;
 
-test('an invitation costs a guest very little data', async ({ page }) => {
-  await page.goto(linkTo(), { waitUntil: 'networkidle' });
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(invitation.names);
-  expect(weigh(await files(page), /./)).toBeLessThan(INVITATION);
-});
+for (const kind of EVENT_KINDS) {
+  test(`an invitation (${kind}) costs a guest very little data`, async ({ page }) => {
+    await page.goto(linkTo({ kind }), { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(invitation.names);
+    expect(weigh(await files(page), /./)).toBeLessThan(INVITATION);
+  });
+}
 
 test('every screen gets product pictures of the right size', async ({ page }) => {
   await enter(page);
