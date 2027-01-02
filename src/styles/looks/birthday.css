@@ -1,0 +1,123 @@
+/* Birthday: the sleeve of a highlife record. The day stands on the label in the middle of the record. */
+[data-event='birthday'] .art {
+  align-content: start;
+  padding: 7cqi 6cqi;
+  background: var(--sheet);
+}
+
+[data-event='birthday'] .art::before {
+  content: '';
+  position: absolute;
+  inset: 3.4cqi;
+  z-index: -2;
+  background: var(--rays);
+}
+
+/* White scuffs all over, as if it had stood in a box for fifty years. Only the name stays clean. */
+[data-event='birthday'] .art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--scuffs) 50% 0 / 100% 100%;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+[data-event='birthday'] .face {
+  color: var(--sheet);
+}
+
+[data-event='birthday'] .above {
+  justify-self: start;
+  margin: 2cqi 0 0 3cqi;
+  padding: 0 3cqi;
+  background: var(--print);
+  color: var(--bright);
+  font: 400 5.6cqi/1.5 var(--type);
+}
+
+[data-event='birthday'] .names {
+  --near: calc(0.25cqi * var(--fit));
+  z-index: 1;
+  width: 76cqi;
+  margin-top: 4cqi;
+  color: var(--bright);
+  font: 400 calc(21cqi * var(--fit)) / 0.94 var(--type);
+  rotate: -5deg;
+  /* Letters as thick as a plank: red at the side, and black where it is dark */
+  text-shadow:
+    calc(1 * var(--near)) calc(1 * var(--near)) var(--label),
+    calc(2 * var(--near)) calc(2 * var(--near)) var(--label),
+    calc(3 * var(--near)) calc(3 * var(--near)) var(--label),
+    calc(4 * var(--near)) calc(4 * var(--near)) var(--label),
+    calc(5 * var(--near)) calc(5 * var(--near)) var(--label),
+    calc(6 * var(--near)) calc(6 * var(--near)) var(--label),
+    calc(7 * var(--near)) calc(7 * var(--near)) var(--print),
+    calc(8 * var(--near)) calc(8 * var(--near)) var(--print),
+    calc(9 * var(--near)) calc(9 * var(--near)) var(--print);
+}
+
+[data-event='birthday'] .names span {
+  width: max-content;
+  margin-inline: auto;
+  font-size: min(25cqi, calc(10cqi * var(--wide, 2) * var(--fit)));
+  white-space: nowrap;
+}
+
+[data-event='birthday'] .below {
+  margin-top: 4cqi;
+  font: 400 5.6cqi/1.3 var(--type);
+}
+
+/* The label, and around it the record */
+[data-event='birthday'] .when {
+  position: relative;
+  grid-template-columns: none;
+  align-content: center;
+  justify-items: center;
+  gap: 0;
+  width: 37cqi;
+  margin: 25cqi;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(var(--print) 1.1cqi, var(--clear) 1.2cqi),
+    radial-gradient(var(--clear) 16.6cqi, var(--print) 16.8cqi 17.1cqi, var(--clear) 17.3cqi),
+    var(--label);
+  font: 400 4.2cqi/1.15 var(--type);
+}
+
+[data-event='birthday'] .when::before {
+  content: '';
+  position: absolute;
+  inset: -21.5cqi;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--grooves);
+  box-shadow: 0 1cqi 3cqi var(--fall);
+}
+
+[data-event='birthday'] .when b {
+  margin-bottom: 3cqi;
+  color: var(--bright);
+  font: 400 12cqi/0.9 var(--type);
+}
+
+/* A long month and its year get a line each, or they would leave the label. */
+[data-event='birthday'] .when span {
+  max-width: 27cqi;
+  text-align: center;
+}
+
+[data-event='birthday'] .starts {
+  color: var(--bright);
+  font: 400 7cqi/1.2 var(--type);
+}
+
+[data-event='birthday'] .place {
+  font: 400 5.6cqi/1.25 var(--type);
+}
+
+[data-event='birthday'] .map {
+  font: 400 4.8cqi/1.3 var(--type);
+}

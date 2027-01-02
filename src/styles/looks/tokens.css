@@ -1,0 +1,203 @@
+/*
+ * Colours, cloths and letters of the invitations. Every kind of event has a look of its own, and only
+ * pages with an invitation load them. What the names stand for:
+ *   sheet, print, accent       the paper of the card and of the programme, its words, and small marks
+ *   deep, pale, bright, dark   the part with the answer: its ground, its words, the button that says yes,
+ *                              and the words on that button
+ *   type, small                the letters of the names, and those of longer texts. Not every typeface has the
+ *                              letters of Twi, Ga and Ewe. Then those of the second one stand in
+ *   still                      the largest size of longer texts. Some letters are small for their size
+ */
+[data-event] {
+  /* Some of the typefaces have a single weight. A browser would make up a fat one, which looks smeared. */
+  font-synthesis: none;
+  /* A card on a table, on screens that are wider than a phone */
+  --table-edge: 2rem;
+  --on-table: 0 1.5rem 3rem -1rem var(--shadow-dark);
+  --card-words: 30rem;
+  /* The envelope: how long it takes to open, and light from above on its paper and its wax */
+  --opening: 2.6s;
+  --side-light: linear-gradient(90deg, #ffffff1f, #0000 22%, #00000038 50%);
+  --bottom-light: linear-gradient(#0000 45%, #ffffff3d 46%, #ffffff12 62%, #0000001f);
+  --flap-light: linear-gradient(#ffffff1a, #0000 30%, #00000024 52%);
+  --wax-light: #ffffff80;
+  --wax-dark: #00000059;
+  --wax-rim: #00000038;
+  --chair: clamp(2.6rem, 15cqi, 4.75rem);
+}
+
+[data-event='wedding'] {
+  --sheet: #fffdf5;
+  --print: #17402e;
+  --accent: #b9402a;
+  --deep: #17402e;
+  --pale: #fffdf5;
+  --bright: #f7b3a0;
+  --dark: #102d20;
+  --type: 'EB Garamond', Georgia, serif;
+  --small: 'EB Garamond', Georgia, serif;
+  --still: 1.35rem;
+  --envelope: #dfe6d3;
+  --flap: var(--garden-top) 50% 0 / max(100vmin, 62vmax) auto repeat-x, #f4f4e6;
+  --flap-print: multiply;
+  --wax: #c9503a;
+  --garden-top: url('../../assets/invitations/garden-top.webp');
+  --garden-bottom: url('../../assets/invitations/garden-bottom.webp');
+}
+
+[data-event='engagement'] {
+  --sheet: #fbf2de;
+  --sheet-lit: #fffaf0;
+  --sheet-dim: #f7ebd0;
+  --print: #5d1712;
+  --accent: #8a5710;
+  --deep: #48100c;
+  --pale: #fbf2de;
+  --bright: #ecc458;
+  --dark: #3a0d0a;
+  --gold: #b27a1a;
+  --leaf-gold: linear-gradient(
+    112deg,
+    #8a5a10,
+    #f2ca62 18%,
+    #b27a1a 36%,
+    #fbe9a6 52%,
+    #a76d14 70%,
+    #ecc458 86%,
+    #8f5f12
+  );
+  --ink-gold: linear-gradient(100deg, #9a6312, #c98d22 50%, #8a5710);
+  /* Cloth hangs in soft folds. */
+  --folds: linear-gradient(
+    97deg,
+    #0009,
+    #0000 14%,
+    #fff2 24%,
+    #0000 36%,
+    #0005 52%,
+    #0000 64%,
+    #fff2 76%,
+    #0000 88%,
+    #0009
+  );
+  --fall: #0009;
+  --type: 'Noto Serif Display', Georgia, serif;
+  --small: 'Noto Serif Display', Georgia, serif;
+  --still: 1.2rem;
+  --envelope: #6d1a15;
+  --flap: var(--kente) 50% 0 / 40vmin;
+  --wax: #c8932b;
+  --kente: url('../../assets/invitations/kente.webp');
+}
+
+[data-event='funeral'] {
+  --sheet: #0e0a0a;
+  --sheet-lit: #231918;
+  --print: #f1e7d8;
+  --accent: #e57f73;
+  --deep: #36100e;
+  --pale: #f1e7d8;
+  --bright: #f1e7d8;
+  --dark: #0e0a0a;
+  --rule: #a3261e;
+  /* The bright stitches between the strips of a mourning cloth */
+  --stitches:
+    repeating-linear-gradient(115deg, #0000 0 0.25cqi, #0007 0.25cqi 0.5cqi),
+    repeating-linear-gradient(
+      90deg,
+      #d99a24 0 9cqi,
+      #1f6b3e 9cqi 18cqi,
+      #ddd2bc 18cqi 27cqi,
+      #24437f 27cqi 36cqi
+    );
+  --dusk: radial-gradient(#0000 40%, #000a);
+  --fall: #000c;
+  --type: 'Bona Nova SC', 'EB Garamond', Georgia, serif;
+  --small: 'Bona Nova SC', 'EB Garamond', Georgia, serif;
+  --still: 1.25rem;
+  --envelope: #1c1413;
+  --flap: var(--adinkra) 50% 0 / 76vmin;
+  --wax: #8e1f18;
+  --adinkra: url('../../assets/invitations/adinkra.webp');
+}
+
+[data-event='outdooring'] {
+  --sheet: #331233;
+  --print: #fff3cf;
+  --accent: #ffcb78;
+  --deep: #6b2653;
+  --pale: #fff3cf;
+  --bright: #ffcb78;
+  --dark: #331233;
+  /* The name in the sun, and the small words around it */
+  --in-sun: #b3322f;
+  --near-sun: #6b1d3f;
+  --type: 'Londrina Solid', 'Anton Low', 'Trebuchet MS', sans-serif;
+  --small: var(--font);
+  --still: 1.125rem;
+  --envelope: #e98a5c;
+  /* The sheets around the sun, each with the shadow of the one above it */
+  --flap: radial-gradient(
+    circle at 50% 58%,
+    #fff3cf 15%,
+    #dcb274 15.3%,
+    #ffe2a0 17%,
+    #ffe2a0 24%,
+    #d99c58 24.3%,
+    #ffcb78 26%,
+    #ffcb78 34%,
+    #d18046 34.3%,
+    #fdb061 36%,
+    #fdb061 45%,
+    #c4663f 45.3%,
+    #f7925a 47%,
+    #f7925a 57%,
+    #b34f43 57.3%,
+    #ec7458 59%
+  );
+  --wax: #6b2653;
+  --sunrise: url('../../assets/invitations/sunrise.webp');
+}
+
+[data-event='birthday'] {
+  --sheet: #fbeecb;
+  --print: #1b1512;
+  --accent: #b02a1c;
+  --deep: #0a5557;
+  --pale: #fbeecb;
+  --bright: #ffce3a;
+  --dark: #1b1512;
+  --label: #bd2e20;
+  --rays: repeating-conic-gradient(from 3deg at 50% 92cqi, #0a6467 0 9deg, #085356 0 18deg);
+  /* Light on the grooves of a record */
+  --grooves:
+    conic-gradient(from 20deg, #fff0 0 8%, #fff3 12%, #fff0 17% 56%, #fff2 62%, #fff0 68%),
+    repeating-radial-gradient(#16110f 0 0.42cqi, #2b2422 0.5cqi 0.62cqi);
+  --fall: #0008;
+  --type: 'Shrikhand', 'Anton Low', 'Arial Black', sans-serif;
+  --small: var(--font);
+  --still: 1.125rem;
+  --envelope: #f3e0ae;
+  --flap: repeating-conic-gradient(from 3deg at 50% -10%, #0a6467 0 6deg, #085356 0 12deg);
+  --wax: #d63a2a;
+  --scuffs: url('../../assets/invitations/scuffs.webp');
+}
+
+[data-event='party'] {
+  --sheet: #16110d;
+  --print: #ffd91f;
+  --accent: #ff8a7d;
+  --deep: #a11259;
+  --pale: #fff6d6;
+  --bright: #ffd91f;
+  --dark: #16110d;
+  /* Two inks that run into each other on the roller of the press */
+  --inks: linear-gradient(#ffd91f, #ff9d1e 38%, #ff5a66 72%, #e8408f);
+  --type: 'Anton', 'Arial Narrow', sans-serif;
+  --small: var(--font);
+  --still: 1.125rem;
+  --envelope: #1f1813;
+  --flap: linear-gradient(#ffd91f, #ff9d1e 22%, #ff5a66 44%, #e8408f 60%);
+  --wax: #ffd02a;
+  --worn: url('../../assets/invitations/ink.webp');
+}

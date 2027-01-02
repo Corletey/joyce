@@ -1,0 +1,51 @@
+/* Outdooring: the first sunrise of a child, cut out of paper, with the name in the sun. */
+[data-event='outdooring'] .art {
+  align-content: start;
+  padding: 0 5cqi 6cqi;
+  background: var(--sunrise) 50% 0 / 100% auto no-repeat var(--sheet);
+}
+
+[data-event='outdooring'] .head {
+  display: grid;
+  grid-template-columns: 100%;
+  align-content: center;
+  justify-items: center;
+  width: 60cqi;
+  height: 62cqi;
+  margin-top: 36.5cqi;
+  color: var(--near-sun);
+}
+
+[data-event='outdooring'] :is(.above, .below) {
+  font: 400 5.4cqi/1.15 var(--type);
+}
+
+[data-event='outdooring'] .names {
+  margin-block: 1cqi 2cqi;
+  color: var(--in-sun);
+  font: 900 calc(18cqi * var(--fit)) / 0.92 var(--type);
+}
+
+[data-event='outdooring'] .when {
+  display: block;
+  margin-top: 18cqi;
+  font: 400 6.8cqi/1.1 var(--type);
+}
+
+[data-event='outdooring'] .when b {
+  font: 900 12cqi/1 var(--type);
+}
+
+[data-event='outdooring'] .starts {
+  font: 400 7.4cqi/1.2 var(--type);
+}
+
+[data-event='outdooring'] .place {
+  max-width: 68cqi;
+  margin-top: 2cqi;
+  font: 400 6.2cqi/1.15 var(--type);
+}
+
+[data-event='outdooring'] .map {
+  font: 400 5.6cqi/1.2 var(--type);
+}

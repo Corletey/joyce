@@ -1,0 +1,75 @@
+/* Party: a poster from a press with letters of wood. Every line is as wide as the paper. */
+[data-event='party'] .art {
+  align-items: stretch;
+  padding: 6cqi;
+  background: var(--inks);
+}
+
+/* The mask has holes where the ink did not take. */
+[data-event='party'] .face {
+  align-content: space-between;
+  padding: 5cqi 4.4cqi 3cqi;
+  border: 0.9cqi solid;
+  outline: 0.35cqi solid;
+  outline-offset: -2cqi;
+  color: var(--dark);
+  mask: var(--worn) 0 0 / 64cqi;
+  text-transform: uppercase;
+}
+
+/* No holes in the ring that shows where the keyboard is */
+[data-event='party'] .face:has(:focus-visible) {
+  mask: none;
+}
+
+[data-event='party'] .above {
+  font: 400 8cqi/1.15 var(--type);
+  letter-spacing: 0.02em;
+}
+
+[data-event='party'] .names {
+  font: 400 calc(20cqi * var(--fit)) / 1.1 var(--type);
+}
+
+[data-event='party'] .names span {
+  width: max-content;
+  margin-inline: auto;
+  font-size: min(62cqi, calc(10cqi * var(--wide, 2) * var(--fit)));
+  white-space: nowrap;
+}
+
+[data-event='party'] .below {
+  font: 400 5.4cqi/1.15 var(--type);
+  letter-spacing: 0.02em;
+}
+
+[data-event='party'] .when {
+  display: flex;
+  justify-content: center;
+  gap: 2.4cqi;
+  padding: 2cqi;
+  background: var(--dark);
+  color: var(--bright);
+  font: 400 6.1cqi/1.1 var(--type);
+}
+
+[data-event='party'] .when b {
+  font: 400 16cqi/1 var(--type);
+}
+
+/* The programme and the answer are printed in the same large letters. */
+[data-event='party'] :is(h2, .programme b, .button) {
+  text-transform: uppercase;
+}
+
+[data-event='party'] .starts {
+  font: 400 11cqi/1.15 var(--type);
+}
+
+[data-event='party'] .place {
+  font: 400 6.6cqi/1.15 var(--type);
+}
+
+[data-event='party'] .map {
+  font: 400 5cqi/1.2 var(--type);
+}

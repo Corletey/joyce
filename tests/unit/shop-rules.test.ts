@@ -661,6 +661,8 @@ describe('languages', () => {
 describe('design tokens', () => {
   const read = (path: string) => readFileSync(path, 'utf8');
   const tokens = read('src/styles/tokens.css');
+  /** Only pages with an invitation load these. */
+  const looks = read('src/styles/looks/tokens.css');
   const token = (name: string) => tokens.match(new RegExp(`--${name}: (#\\w{6})`))![1]!;
   const files = readdirSync('src', { recursive: true, encoding: 'utf8' })
     .filter((file) => /\.(astro|css|ts)$/.test(file) && !/tokens\.css|constants/.test(file))
@@ -687,9 +689,10 @@ describe('design tokens', () => {
   });
   it('are all defined', () => {
     // A misspelt name is not an error in CSS, it is silently ignored. A file may also use names of its
-    // own, and those of global.css.
+    // own, and those of the styles that whole pages share.
     const names = (code: string) => [...code.matchAll(/(--[\w-]+):/g)].map((match) => match[1]);
-    const known = [...names(tokens), ...names(read('src/styles/global.css'))];
+    const shared = ['global.css', 'looks/card.css'].map((file) => read(`src/styles/${file}`));
+    const known = [tokens, looks, ...shared].flatMap(names);
     const unknown = files.flatMap(({ file, code }) => {
       const own = [...known, ...names(code)];
       return [...code.matchAll(/var\((--[\w-]+)\)/g)]

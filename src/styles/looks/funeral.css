@@ -1,0 +1,62 @@
+/* Funeral: a black band across adinkra, the cloth that people wear to say farewell. */
+[data-event='funeral'] .art {
+  align-content: center;
+  background:
+    var(--dusk),
+    var(--adinkra) 50% 50% / 58cqi;
+}
+
+[data-event='funeral'] .face {
+  padding: 13cqi 8cqi 11cqi;
+  background: radial-gradient(100% 120% at 50% 0, var(--sheet-lit), var(--sheet));
+  box-shadow: 0 0 6cqi var(--fall);
+}
+
+/* Sewn to the cloth along both edges */
+[data-event='funeral'] .trim i:nth-child(-n + 2) {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2.4cqi;
+  background: var(--stitches);
+}
+
+[data-event='funeral'] .trim i:nth-child(2) {
+  inset: auto 0 0;
+}
+
+[data-event='funeral'] .above {
+  font: 400 5.2cqi/1.3 var(--type);
+  letter-spacing: 0.1em;
+}
+
+[data-event='funeral'] .names {
+  margin-block: 4cqi;
+  font: 700 calc(15.5cqi * var(--fit)) / 1.02 var(--type);
+}
+
+[data-event='funeral'] :is(.below, .place) {
+  font: 400 5cqi/1.35 var(--type);
+}
+
+[data-event='funeral'] .when {
+  margin-block: 7cqi 5cqi;
+  padding-block: 3cqi;
+  border-block: 0.3cqi solid var(--rule);
+  font: 400 4.8cqi/1.25 var(--type);
+}
+
+[data-event='funeral'] .when b {
+  font: 700 15cqi/0.9 var(--type);
+}
+
+[data-event='funeral'] .starts {
+  font: 700 5.6cqi/1.3 var(--type);
+}
+
+[data-event='funeral'] .place {
+  margin-top: 1cqi;
+}
+
+[data-event='funeral'] .map {
+  font: 400 4.6cqi/1.3 var(--type);
+}

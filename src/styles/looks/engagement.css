@@ -1,0 +1,118 @@
+/* Engagement: a cream card with a stepped gold frame, laid on kente. */
+[data-event='engagement'] .art {
+  align-items: center;
+  padding: 13cqi 9cqi;
+  background:
+    var(--folds),
+    var(--kente) 50% 0 / 34cqi;
+}
+
+[data-event='engagement'] .face {
+  align-content: center;
+  min-height: 86%;
+  padding: 13cqi 6cqi 11cqi;
+  filter: drop-shadow(0 1.5cqi 2.5cqi var(--fall));
+}
+
+/* Four sheets on top of each other, each a little smaller: gold, paper, a thin line of gold, paper. Their
+   corners go in three steps, like the patterns in the cloth. */
+[data-event='engagement'] .trim i {
+  --step: 3.4cqi;
+  --one: var(--step);
+  --two: calc(2 * var(--step));
+  --three: calc(3 * var(--step));
+  --end: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--leaf-gold);
+  clip-path: polygon(
+    var(--three) 0,
+    calc(var(--end) - var(--three)) 0,
+    calc(var(--end) - var(--three)) var(--one),
+    calc(var(--end) - var(--two)) var(--one),
+    calc(var(--end) - var(--two)) var(--two),
+    calc(var(--end) - var(--one)) var(--two),
+    calc(var(--end) - var(--one)) var(--three),
+    var(--end) var(--three),
+    var(--end) calc(var(--end) - var(--three)),
+    calc(var(--end) - var(--one)) calc(var(--end) - var(--three)),
+    calc(var(--end) - var(--one)) calc(var(--end) - var(--two)),
+    calc(var(--end) - var(--two)) calc(var(--end) - var(--two)),
+    calc(var(--end) - var(--two)) calc(var(--end) - var(--one)),
+    calc(var(--end) - var(--three)) calc(var(--end) - var(--one)),
+    calc(var(--end) - var(--three)) var(--end),
+    var(--three) var(--end),
+    var(--three) calc(var(--end) - var(--one)),
+    var(--two) calc(var(--end) - var(--one)),
+    var(--two) calc(var(--end) - var(--two)),
+    var(--one) calc(var(--end) - var(--two)),
+    var(--one) calc(var(--end) - var(--three)),
+    0 calc(var(--end) - var(--three)),
+    0 var(--three),
+    var(--one) var(--three),
+    var(--one) var(--two),
+    var(--two) var(--two),
+    var(--two) var(--one),
+    var(--three) var(--one)
+  );
+}
+
+[data-event='engagement'] .trim i:nth-child(2) {
+  inset: 1cqi;
+  background: var(--sheet);
+}
+
+[data-event='engagement'] .trim i:nth-child(3) {
+  inset: 2.2cqi;
+}
+
+[data-event='engagement'] .trim i:nth-child(4) {
+  inset: 2.55cqi;
+  background: radial-gradient(var(--sheet-lit), var(--sheet-dim));
+}
+
+[data-event='engagement'] :is(.above, .starts) {
+  font: 600 4.1cqi/1.3 var(--type);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-event='engagement'] .names {
+  margin-block: 4cqi 3cqi;
+  font: 700 calc(17.5cqi * var(--fit)) / 1 var(--type);
+  letter-spacing: -0.02em;
+}
+
+[data-event='engagement'] .names i::before {
+  background: var(--ink-gold);
+  background-clip: text;
+  color: transparent;
+  font-size: calc(11cqi * var(--fit));
+}
+
+[data-event='engagement'] .below {
+  font: 600 5cqi/1.3 var(--type);
+}
+
+[data-event='engagement'] .when {
+  gap: 2cqi;
+  margin-block: 7cqi 4cqi;
+  font: 600 4.05cqi/1.25 var(--type);
+}
+
+[data-event='engagement'] .when b {
+  padding-inline: 2.4cqi;
+  border-inline: 0.35cqi solid var(--gold);
+  font: 700 14cqi/1 var(--type);
+}
+
+[data-event='engagement'] .place {
+  margin-top: 1.5cqi;
+  font: 600 4.9cqi/1.3 var(--type);
+}
+
+[data-event='engagement'] .map {
+  color: var(--accent);
+  font: 600 4.4cqi/1.3 var(--type);
+}
