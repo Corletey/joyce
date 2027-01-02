@@ -32,7 +32,9 @@ scenes here are text files that can be reviewed like any other code. There is no
 | `pack.mjs`     | Turns the frames into the files the website uses                           |
 | `make.mjs`     | Runs all the steps, with the settings that were used for the site          |
 | `invited.mjs`  | The picture that WhatsApp shows beside an invitation. Needs no Blender     |
-| `share.mjs`    | The painted words in the pictures beside all other links. Needs no Blender |
+| `share.mjs`    | The signs in the pictures beside all other links. Needs no Blender         |
+| `logo.mjs`     | Hands out the logo in other colours. The drawings are in `src/assets/logo` |
+| `icons.mjs`    | The icons for browser tabs, phones and search engines. Needs no Blender    |
 
 ## Making everything again
 
