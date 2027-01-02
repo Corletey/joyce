@@ -1,6 +1,9 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { DOUBLE_PRESS_MS } from '../../src/constants/index.ts';
 import { catchOrder, enter, holdBack, line, saveList } from './helpers.ts';
+
+/** The list itself. Buttons of the page behind it can have the same names. */
+const listOn = (page: Page) => page.getByRole('dialog', { name: 'My list' });
 
 test.beforeEach(({ page }) => enter(page));
 
@@ -16,7 +19,9 @@ test('a customer can search, build a list and get a WhatsApp order', async ({ pa
   await expect(page.locator('[data-basket-count]')).toHaveText('2');
 
   await page.getByRole('button', { name: /My list/ }).click();
-  await page.getByRole('button', { name: /Add one: Gordon/ }).click();
+  await listOn(page)
+    .getByRole('button', { name: /Add one: Gordon/ })
+    .click();
   await expect(page.locator('[data-basket-count]')).toHaveText('3');
 
   const order = await catchOrder(page);
@@ -39,7 +44,9 @@ test('a customer can search, build a list and get a WhatsApp order', async ({ pa
   expect(text).toContain('I will send my own rider');
   expect(text).toMatch(/When: \w+day \d+ \w+, between 4pm and 5pm/);
 
-  await page.getByRole('button', { name: /Remove one: Hunter/ }).click();
+  await listOn(page)
+    .getByRole('button', { name: /Remove one: Hunter/ })
+    .click();
   await expect(page.locator('[data-basket-lines] li')).toHaveCount(1);
 });
 
@@ -211,9 +218,7 @@ test('a slow connection never looks like an empty list', async ({ page }) => {
 test('an empty list shows the way to the shop', async ({ page }) => {
   await page.goto('/visit/');
   await page.getByRole('button', { name: /My list/ }).click();
-  const wayOn = page
-    .getByRole('dialog', { name: 'My list' })
-    .getByRole('link', { name: 'Browse the shop' });
+  const wayOn = listOn(page).getByRole('link', { name: 'Browse the shop' });
   await wayOn.click();
   await expect(page).toHaveURL(/\/shop\/$/);
   await page.getByRole('button', { name: /^Add to list: Gordon/ }).click();
@@ -230,7 +235,7 @@ test('one press takes a whole line off the list', async ({ page }) => {
   ]);
   await page.reload();
   await page.getByRole('button', { name: /My list/ }).click();
-  const list = page.getByRole('dialog', { name: 'My list' });
+  const list = listOn(page);
   await list.getByRole('button', { name: /^Remove: Gordon/ }).click();
   await expect(page.locator('[data-basket-lines] li')).toHaveCount(1);
   await expect(page.locator('[data-basket-count]')).toHaveText('1');
@@ -253,7 +258,9 @@ test('a double press takes only one line off the list', async ({ page }) => {
   await page.getByRole('button', { name: /^Remove: Fanta/ }).dblclick();
   await expect(lines).toHaveCount(2);
   await page.waitForTimeout(DOUBLE_PRESS_MS);
-  await page.getByRole('button', { name: /^Remove one: Sprite/ }).dblclick();
+  await listOn(page)
+    .getByRole('button', { name: /^Remove one: Sprite/ })
+    .dblclick();
   await expect(lines).toHaveCount(1);
   await expect(lines).toContainText('Gordon');
 });
@@ -264,11 +271,12 @@ test('changes to the list are read aloud while it is open', async ({ page }) => 
   await page.reload();
   await page.getByRole('button', { name: /My list/ }).click();
   // It has to be inside the dialog: browsers ignore everything outside an open one.
-  const spoken = page.getByRole('dialog', { name: 'My list' }).getByRole('status');
-  await page.getByRole('button', { name: /Add one: Gordon/ }).click();
+  const list = listOn(page);
+  const spoken = list.getByRole('status');
+  await list.getByRole('button', { name: /Add one: Gordon/ }).click();
   await expect(spoken).toHaveText(/Gordon.*: 2\. Total GH₵/);
-  await page.getByRole('button', { name: /Remove one: Gordon/ }).click();
-  await page.getByRole('button', { name: /Remove one: Gordon/ }).click();
+  await list.getByRole('button', { name: /Remove one: Gordon/ }).click();
+  await list.getByRole('button', { name: /Remove one: Gordon/ }).click();
   await expect(spoken).toHaveText(/^Removed: Gordon/);
 });
 
@@ -276,7 +284,7 @@ test('only the dark area beside the list closes it', async ({ page, isMobile }) 
   test.skip(isMobile, 'On a phone the list covers the whole screen');
   await page.goto('/shop/');
   await page.getByRole('button', { name: /My list/ }).click();
-  const list = page.getByRole('dialog', { name: 'My list' });
+  const list = listOn(page);
   const box = (await list.boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height - 40);
   await expect(list).toBeVisible();
