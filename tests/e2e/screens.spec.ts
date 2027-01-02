@@ -123,6 +123,23 @@ test('words painted on a picture are easy to read', async ({ page }) => {
   }
 });
 
+test('words on an invitation are easy to read', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const kind of EVENT_KINDS) {
+    await page.goto(linkTo({ kind, place: 'FIXTURE Hall, near the FIXTURE junction, Kumasi' }));
+    await page.evaluate(() => document.fonts.ready);
+    // The worn ink of a poster has as many holes in the letters as beside them.
+    await page.addStyleTag({ content: '[data-event] .face { mask: none }' });
+    const names = '.names:not(:has(i)), .names:has(i) span';
+    const facts = '.above, .below, .when span, .when b, .starts, .place, .map';
+    for (const part of await page.locator(`.face :is(${names}, ${facts})`).all()) {
+      const text = (await part.textContent())!.trim().slice(0, 40);
+      const { contrast, needed } = await wordContrast(page, part);
+      expect.soft(contrast, `${kind} "${text}"`).toBeGreaterThanOrEqual(needed);
+    }
+  }
+});
+
 test('the keyboard position is always easy to see', async ({ page }) => {
   const reachable = 'main a, main button, main select, aside a, header a, footer a';
   await enter(page);
@@ -136,7 +153,7 @@ test('the keyboard position is always easy to see', async ({ page }) => {
     '/how-many-bottles/',
     '/invitation/',
     '/labels/',
-    linkTo(),
+    ...EVENT_KINDS.map((kind) => linkTo({ kind })),
     '/fr/',
   ]) {
     await page.goto(path);

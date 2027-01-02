@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test';
 import { site, STORAGE } from '../../src/constants/index.ts';
 import type { BasketLine } from '../../src/lib/basket.ts';
 import { daysAfter, shopClock } from '../../src/lib/hours.ts';
-import { writeInvitation, type Invitation } from '../../src/lib/invitation.ts';
+import { guestPath, writeInvitation, type Invitation } from '../../src/lib/invitation.ts';
 
 /**
  * Answers the age question and skips the picture at the start of a visit, so a test can start at the
@@ -100,5 +100,7 @@ export const invitation: Invitation = {
   phone: '+233244000111',
 };
 /** The link to an invitation, without the address of the site. */
-export const linkTo = (changes: Partial<Invitation> = {}, folder = '') =>
-  `${folder}/invited/#${writeInvitation({ ...invitation, ...changes })}`;
+export function linkTo(changes: Partial<Invitation> = {}, folder = '') {
+  const changed = { ...invitation, ...changes };
+  return `${folder}${guestPath(changed.kind)}#${writeInvitation(changed)}`;
+}

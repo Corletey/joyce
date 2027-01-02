@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { INVITATION } from '../../src/constants/index.ts';
 import { en } from '../../src/i18n/en.ts';
 import { fr } from '../../src/i18n/fr.ts';
-import { writtenDay } from '../../src/lib/invitation.ts';
+import { EVENT_KINDS, guestPath, writtenDay, type EventKind } from '../../src/lib/invitation.ts';
 import {
   catchMessage,
   catchOrder,
@@ -31,7 +31,7 @@ async function fillIn(page: Page) {
   await field(page, en.invitation.place).fill(place);
 }
 
-test('a host invites, a guest answers, and our host learns nothing about it', async ({
+test('a host invites, a guest answers, and our server learns only the kind of event', async ({
   page,
   browser,
 }) => {
@@ -52,7 +52,7 @@ test('a host invites, a guest answers, and our host learns nothing about it', as
   expect(number).toBe('');
   expect(text).toContain(invitation.names);
   const link = text.split('\n').at(-1)!;
-  expect(link).toMatch(new RegExp(`^${host.address}/invited/#[\\w.-]+$`));
+  expect(link).toMatch(new RegExp(`^${host.address}/invited/engagement/#[\\w.-]+$`));
 
   // The guest has never been on the site, and is not asked for an age.
   const guest = await (await browser.newContext()).newPage();
@@ -101,6 +101,8 @@ test('a guest who cannot come says so, in the language of the guest', async ({ p
 });
 
 test('chairs stop at one and at the most we can draw', async ({ page }) => {
+  // No envelope, which would catch the presses that are not waited for.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(linkTo());
   const chairs = page.locator('[data-chair]:visible');
   // At both ends the button is switched off, but it can still be reached and pressed.
@@ -114,7 +116,7 @@ test('chairs stop at one and at the most we can draw', async ({ page }) => {
 
 test('a damaged link and a day that has passed are explained', async ({ page }) => {
   const isComing = button(page, 'I am coming');
-  await page.goto('/invited/');
+  await page.goto(guestPath(invitation.kind));
   await expect(title(page)).toHaveText(en.invited.broken);
   await expect(isComing).toBeHidden();
   // The whole link, opened in the same tab.
@@ -133,6 +135,78 @@ test('a damaged link and a day that has passed are explained', async ({ page }) 
   // The day itself has not passed.
   await page.goto(linkTo({ date: dayFromNow(0) }));
   await expect(isComing).toBeVisible();
+});
+
+test('an envelope opens by itself, and at once for somebody who taps', async ({ page }) => {
+  const envelope = page.locator('[data-envelope]');
+  await page.goto(linkTo());
+  await expect(envelope).toBeVisible();
+  await expect(envelope).toBeHidden();
+  // Nobody has to watch it twice.
+  await page.reload();
+  await expect(envelope).toBeHidden({ timeout: 1000 });
+
+  await page.goto(linkTo({ kind: 'party' }));
+  await envelope.click();
+  await expect(envelope).toBeHidden({ timeout: 1000 });
+  await page.goto(linkTo({ kind: 'funeral' }));
+  await expect(envelope).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(envelope).toBeHidden({ timeout: 1000 });
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(linkTo({ kind: 'birthday' }));
+  await expect(title(page)).toHaveText(invitation.names);
+  await expect(envelope).toBeHidden({ timeout: 1000 });
+});
+
+test('a link without a kind, or with another one, leads to the right card', async ({ page }) => {
+  const right = linkTo({ kind: 'outdooring' }, '/fr');
+  // The first links had no kind in their address, and some of them may still be in a chat.
+  for (const address of ['/invited/', '/invited/funeral/']) {
+    await page.goto(right.replace('/invited/outdooring/', address));
+    await expect(page).toHaveURL(right);
+    await expect(title(page)).toHaveText(invitation.names);
+    await expect(page.locator('body')).toHaveAttribute('data-event', 'outdooring');
+  }
+});
+
+test('no name is cut in two, and nothing leaves the card', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const names: Record<EventKind, string[]> = {
+    wedding: ['Wolfgang-Emmanuel and Gwendolyn-Nyamekyewaa', 'FIXTURE'],
+    engagement: ['Wolfgang-Emmanuel and Gwendolyn-Nyamekyewaa', 'FIXTURE'],
+    outdooring: ['Emmanuella Nhyira', 'Nyamekyewaa-Gwendolyn', 'Nyameky\u025b \u0186d\u0254'],
+    birthday: ['Grandma Comfort turns seventy-five', 'Mawuli'],
+    funeral: ['Nana Adwoa Serwaa Boatemaa Prempeh, aged 84', 'Nyamekyewaa-Gwendolyn'],
+    party: ['FIXTURE School: fifteen years on', 'Party'],
+  };
+  for (const kind of EVENT_KINDS) {
+    for (const name of names[kind]) {
+      await page.goto(linkTo({ kind, names: name, date: '2037-09-30' }));
+      await expect(title(page)).toHaveText(name);
+      await page.evaluate(() => document.fonts.ready);
+      const problems = await page.locator('.face').evaluate((face) => {
+        const card = face.getBoundingClientRect();
+        const found: string[] = [];
+        const texts = document.createTreeWalker(face, NodeFilter.SHOW_TEXT);
+        while (texts.nextNode()) {
+          const text = texts.currentNode as Text;
+          for (const { index, 0: word } of text.data.matchAll(/[^\s-]+/g)) {
+            const range = document.createRange();
+            range.setStart(text, index);
+            range.setEnd(text, index + word.length);
+            const parts = [...range.getClientRects()].filter(({ width }) => width > 0);
+            if (new Set(parts.map(({ top }) => top)).size > 1) found.push(`${word} is cut`);
+            if (parts.some(({ left, right }) => left < card.left || right > card.right))
+              found.push(`${word} leaves the card`);
+          }
+        }
+        return found;
+      });
+      expect(problems, `${kind}: ${name}`).toEqual([]);
+    }
+  }
 });
 
 test('words in a link that look like code stay words', async ({ page }) => {
@@ -247,7 +321,7 @@ test('the link can be copied, also where a page may not do that by itself', asyn
   await enter(page);
   await page.goto('/invitation/');
   await fillIn(page);
-  const link = new RegExp(`/invited/#[\\w.-]+$`);
+  const link = new RegExp(`/invited/wedding/#[\\w.-]+$`);
   const copy = button(page, en.invitation.copy);
   const pretend = (isAllowed: boolean) =>
     page.evaluate((isAllowed) => {

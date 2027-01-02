@@ -2,8 +2,10 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join, sep } from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { SHARE_PICTURE, site } from '../../src/constants/index.ts';
+import { INDEX_NOW, SHARE_PICTURE, site } from '../../src/constants/index.ts';
 import { languageOf, LANGUAGES, localPath, plainPath, texts } from '../../src/i18n/index.ts';
+import type { PageList } from '../../src/lib/index-now.ts';
+import { EVENT_KINDS, guestPath } from '../../src/lib/invitation.ts';
 import { formatPrice } from '../../src/lib/price.ts';
 
 /** Checks every built page. Run `npm run build` first. */
@@ -25,7 +27,7 @@ const all = (html: string, pattern: RegExp) => [...html.matchAll(pattern)].map((
 const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const isHidden = (page: { html: string }) => page.html.includes('name="robots" content="noindex"');
 /** The guests of a customer may be children. See docs/compliance.md. */
-const isForGuests = (path: string) => plainPath(path) === '/invited/';
+const isForGuests = (path: string) => plainPath(path).startsWith(guestPath());
 
 /**
  * Megabytes for all films that everybody gets. The ones that run backwards come later and only to
@@ -187,6 +189,19 @@ describe('links that people share', () => {
     }
   });
 
+  it('show the envelope and the name of the event that guests are invited to', () => {
+    for (const lang of LANGUAGES) {
+      for (const kind of EVENT_KINDS) {
+        const page = pages.find(({ path }) => path === localPath(lang, guestPath(kind)))!;
+        expect(pictureOf(page)).toBe(`/invited/${kind}.jpg`);
+        expect(fact(page.html, 'og:title')).toContain(texts[lang].invitation.kinds[kind].page);
+        expect(page.html).toContain(`<body data-event="${kind}"`);
+      }
+      const forHosts = pages.find(({ path }) => path === localPath(lang, '/invitation/'))!;
+      expect(pictureOf(forHosts)).toBe(`/invited/cards-${lang}.jpg`);
+    }
+  });
+
   it('tell social sites the price of goods and the day of a post', () => {
     for (const { path, html } of pages) {
       const kind = /^\/products\//.test(plainPath(path)) ? 'product' : 'website';
@@ -204,8 +219,10 @@ describe('built pages', () => {
   it('found the whole site', () => expect(pages.length).toBeGreaterThan(120));
 
   it('have unique titles and descriptions', () => {
+    // Search engines do not see the pages for guests, which all need the same words.
+    const shown = pages.filter(({ path }) => !isForGuests(path));
     for (const pattern of [/<title>([^<]*)/, /name="description" content="([^"]*)"/]) {
-      const values = pages.map(({ html }) => first(html, pattern));
+      const values = shown.map(({ html }) => first(html, pattern));
       expect(values).not.toContain('');
       expect(new Set(values).size).toBe(values.length);
     }
@@ -278,7 +295,8 @@ describe('built pages', () => {
 
   it('are offered to search engines, except those for guests and for bad moments', () => {
     const pathsOf = (list: typeof pages) => list.map(({ path }) => path).sort();
-    const twins = ['/error/', '/invited/', '/offline/'];
+    const forGuests = [undefined, ...EVENT_KINDS].map(guestPath);
+    const twins = ['/error/', '/offline/', ...forGuests];
     const hidden = ['/404.html', ...twins, ...twins.map((path) => `/fr${path}`)].sort();
     expect(pathsOf(pages.filter(isHidden))).toEqual(hidden);
     const sitemap = readFileSync(join(dist, 'sitemap-0.xml'), 'utf8');
@@ -287,9 +305,30 @@ describe('built pages', () => {
     );
   });
 
+  it('have the day of their last change in the sitemap, if they show that day', () => {
+    const entries = all(readFileSync(join(dist, 'sitemap-0.xml'), 'utf8'), /<url>(.*?)<\/url>/gs);
+    const dated = entries.filter((entry) => entry.includes('<lastmod>'));
+    expect(dated.length).toBeGreaterThan(10);
+    for (const entry of dated) {
+      const path = new URL(first(entry, /<loc>([^<]*)/)).pathname;
+      const { html } = pages.find((page) => page.path === path)!;
+      const days = all(html, /<time\b[^>]*datetime="([\d-]{10})/g);
+      expect(days, path).toContain(first(entry, /<lastmod>([\d-]{10})/));
+    }
+  });
+
+  it('are announced to search engines, except the hidden ones', () => {
+    const { pages: marks } = readJson(join(dist, 'pages.json')) as PageList;
+    const shown = pages.filter((page) => !isHidden(page)).map(({ path }) => path);
+    expect(Object.keys(marks).sort()).toEqual(shown.sort());
+    // A mark that is the same for many pages would mean that it does not look at their words.
+    expect(new Set(Object.values(marks)).size).toBe(shown.length);
+    expect(readFileSync(join(dist, `${INDEX_NOW.key}.txt`), 'utf8')).toBe(INDEX_NOW.key);
+  });
+
   it('for guests show no drinks, and no way to them that skips the question about age', () => {
     const open = pages.filter(({ path }) => isForGuests(path));
-    expect(open).toHaveLength(LANGUAGES.length);
+    expect(open).toHaveLength(LANGUAGES.length * (EVENT_KINDS.length + 1));
     for (const { html } of open) {
       const body = html.slice(html.indexOf('<body'));
       expect(body).not.toMatch(/wine|whisky|beer|drink|\bvins?\b|bière|boisson|<img/i);
