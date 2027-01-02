@@ -22,6 +22,9 @@ Open the product's file in `src/content/products/` and change `price`:
 - A pack has a price of its own. We worked most of them out as the price of one times the number in the
   pack, so change them when the shop charges less for a full pack.
 
+When you have compared all prices with the shop, set `pricesChecked` in `src/constants/business.ts` to that
+day. The price list, the sections and some blog posts show it, and search engines come back sooner.
+
 `npm run check:launch` lists every price and photo still missing.
 
 ## Add a product
@@ -150,8 +153,12 @@ same file name. Then:
 
 - Answer the question in the first two sentences. Details come after.
 - List the products to show in `products`. Do not type prices in the text, because they go stale.
+- Is the question a price? Then write the first sentence in `prices`. `{from}` and `{to}` become the lowest
+  and the highest price of the day, and a table of the products follows.
+- Choose the picture with `scene`. The last three show our own goods: `cloth`, `chocolate`, `souvenirs`.
 - Give sources for facts.
-- Set `updated` when you change something that matters.
+- Set `updated` when you change something that matters. The post about 14 February names the day of the week,
+  so change it each January.
 - Read [compliance.md](compliance.md) first. No health benefits, and nothing that links alcohol to
   success, sport or driving.
 
