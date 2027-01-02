@@ -718,7 +718,7 @@ export const en = {
       },
       {
         heading: 'Invitations and labels',
-        text: 'If you make an invitation here, everything you type is written inside its link, after the # sign. Browsers do not send that part to us, so we never see it and cannot keep it. Everybody who has the link can read it, also your WhatsApp number if you gave one, so send it only to your guests. Their answers go to you on WhatsApp, not to us. Your browser may keep the link in its history. Labels are drawn on your own phone or computer, and nobody else sees them.',
+        text: 'If you make an invitation here, everything you type is written inside its link, after the # sign. Browsers do not send that part to us, so we never see it and cannot keep it. We only learn whether somebody opens a wedding, a funeral or another event. Everybody who has the link can read it, also your WhatsApp number if you gave one, so send it only to your guests. Their answers go to you on WhatsApp, not to us. Your browser may keep the link in its history. Labels are drawn on your own phone or computer, and nobody else sees them.',
       },
       {
         heading: 'Your rights',
