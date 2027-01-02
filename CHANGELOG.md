@@ -13,7 +13,8 @@ This file follows [Keep a Changelog](https://keepachangelog.com) and the project
 - Shopping list that is sent to the shop by WhatsApp or text, with a name, a day and an hour. Customers
   can collect, send a rider, or ask the shop to find one. Orders reach the shop in English. One press
   takes a whole line off the list.
-- Blog with six posts answering common questions.
+- Blog with ten posts answering common questions, such as what is on an Akan marriage list. Posts about a
+  price begin with the prices of the day.
 - Visit page with opening hours, landmarks, directions and a map drawn from OpenStreetMap, a page that
   explains how to order, and a page about the shop.
 - Single days on which the shop is closed, such as a public holiday.
@@ -42,4 +43,8 @@ This file follows [Keep a Changelog](https://keepachangelog.com) and the project
 - Tests of searching, ordering and inviting in the engine of Safari, which every browser on an iPhone uses.
 - Hosting on Cloudflare Pages, at a free address with only the shop's name, and a guide to protecting the
   site from robots and scams. Robots are told that nobody may train AI on the site.
-- Search engine data, sitemap and link previews.
+- Search engine data, sitemap and link previews. The sitemap says when prices and posts changed, and Bing and
+  other search engines are told about every change by themselves.
+- A logo: a bottle that is also the J of Joyce.
+- Cloudflare can count visits, without cookies and without knowing who came. The guests of an invitation are
+  left out.
