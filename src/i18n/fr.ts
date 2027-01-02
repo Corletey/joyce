@@ -367,6 +367,7 @@ export const fr: Text = {
     kinds: {
       wedding: {
         name: 'Mariage',
+        page: 'Une invitation à un mariage',
         above: 'Nous vous invitons',
         example: 'Esi et Kwame',
         below: 'se marient',
@@ -379,6 +380,7 @@ export const fr: Text = {
       },
       engagement: {
         name: 'Fiançailles',
+        page: 'Une invitation à des fiançailles',
         above: 'Nous vous invitons',
         example: 'Akua et Yaw',
         below: 'se fiancent',
@@ -391,6 +393,7 @@ export const fr: Text = {
       },
       outdooring: {
         name: 'Cérémonie du nom',
+        page: 'Une invitation à une cérémonie du nom',
         above: 'Nous vous invitons',
         example: 'Bébé Nhyira',
         below: 'reçoit son nom',
@@ -402,6 +405,7 @@ export const fr: Text = {
       },
       birthday: {
         name: 'Anniversaire',
+        page: 'Une invitation à un anniversaire',
         above: 'Anniversaire',
         example: 'Les 40 ans de Mawuli',
         below: 'Venez faire la fête avec nous',
@@ -414,6 +418,7 @@ export const fr: Text = {
       },
       funeral: {
         name: 'Funérailles',
+        page: 'Une invitation à des funérailles',
         above: 'En hommage à sa vie',
         example: 'Nana Adwoa',
         below: 'Venez lui dire adieu avec nous',
@@ -426,6 +431,7 @@ export const fr: Text = {
       },
       party: {
         name: 'Fête',
+        page: 'Une invitation à une fête',
         above: 'Nous vous invitons',
         example: "Notre fête de fin d'année",
         below: 'Venez faire la fête avec nous',
