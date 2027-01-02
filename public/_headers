@@ -1,14 +1,22 @@
 # Sent with every page by Cloudflare. Kept here so hosting settings are reviewed like any other code.
 # The line with an exclamation mark takes a header away: Cloudflare would let other sites read our files.
+# The two addresses in the policy belong to Cloudflare's counter of visits. See docs/decisions/0008.
 /*
   ! Access-Control-Allow-Origin
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
+
+# The guests of an invitation are not counted. These pages get both policies, and a browser obeys the
+# stricter one.
+/invited/*
+  Content-Security-Policy: script-src 'self'; connect-src 'self'
+/fr/invited/*
+  Content-Security-Policy: script-src 'self'; connect-src 'self'
 
 # File names here contain a hash of their content, so they can be kept for a year.
 /_astro/*

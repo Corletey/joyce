@@ -27,10 +27,15 @@ const rules = readFileSync('public/_headers', 'utf8')
       });
     return { start: address.replace('*', ''), headers };
   });
-const headersFor = (path: string) =>
-  Object.fromEntries(
-    rules.filter(({ start }) => path.startsWith(start)).flatMap(({ headers }) => headers),
-  );
+/** All rules for an address count. Cloudflare puts a comma between two values of the same header. */
+const headersFor = (path: string) => {
+  const sent: Record<string, string> = {};
+  for (const { start, headers } of rules)
+    if (path.startsWith(start))
+      for (const [name, value] of headers)
+        sent[name!] = [sent[name!], value].filter(Boolean).join(', ');
+  return sent;
+};
 
 /**
  * A small copy of our host. The preview server does not send the headers in public/_headers, and this
