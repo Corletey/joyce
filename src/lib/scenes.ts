@@ -4,7 +4,8 @@ import stops from '../assets/films/stops.json';
 
 /**
  * The pictures and films made in studio/. Each comes in two shapes: wide for computers and tall for
- * phones. Pages ask for them by name.
+ * phones. Only what never fills a phone, such as the picture of a post, may do without the tall one.
+ * Pages ask for them by name.
  */
 const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/scenes/*.webp', {
   eager: true,
@@ -15,13 +16,19 @@ const films = import.meta.glob<{ default: string }>('../assets/films/*.mp4', {
 });
 
 function find<T>(files: Record<string, { default: T }>, name: string, ending: string) {
-  const [wide, tall] = ['wide', 'tall'].map((shape) => {
+  const get = (shape: string) => {
     const key = Object.keys(files).find((path) => path.endsWith(`/${name}-${shape}.${ending}`));
     if (!key)
       throw new Error(`src/assets has no ${name}-${shape}.${ending}. See studio/README.md.`);
     return files[key]!.default;
-  });
-  return { wide: wide!, tall: tall! };
+  };
+  return {
+    wide: get('wide'),
+    /** Looked up only when somebody asks for it. */
+    get tall() {
+      return get('tall');
+    },
+  };
 }
 
 export const scene = (name: string) => find(pictures, name, 'webp');
