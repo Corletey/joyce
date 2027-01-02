@@ -1,0 +1,158 @@
+---
+/**
+ * An envelope over the whole screen that opens by itself and then sinks out of sight, so that the card
+ * comes out of it. A tap opens it at once. Without movement, as some people set their phone, there is no
+ * envelope at all: it is hidden unless its animation runs. Its paper, its flap and its wax are those of the
+ * event, from src/styles/looks/tokens.css.
+ */
+import type { EventKind } from '@/lib/invitation';
+
+interface Props {
+  kind: EventKind;
+}
+const { kind } = Astro.props;
+
+/** What is pressed into the wax, in a square of 48. */
+const SEALS: Record<EventKind, string> = {
+  // Two rings
+  wedding: 'M10 24a9 9 0 1 0 18 0a9 9 0 1 0-18 0M20 24a9 9 0 1 0 18 0a9 9 0 1 0-18 0',
+  // The diamond of the cloth
+  engagement: 'M24 6 42 24 24 42 6 24ZM24 15 33 24 24 33 15 24Z',
+  // A sun
+  outdooring:
+    'M17 24a7 7 0 1 0 14 0a7 7 0 1 0-14 0M24 5v7M24 36v7M5 24h7M36 24h7M10.600 10.600l5 5M32.400 32.400l5 5M37.400 10.600l-5 5M15.600 32.400l-5 5',
+  // A star
+  birthday:
+    'M24 6l5.300 11.700 12.800 1.400-9.600 8.500 2.700 12.600L24 33.800 12.800 40.200l2.700-12.600-9.600-8.500 12.800-1.400Z',
+  // Adinkrahene, the first of the adinkra symbols
+  funeral:
+    'M7 24a17 17 0 1 0 34 0a17 17 0 1 0-34 0M14 24a10 10 0 1 0 20 0a10 10 0 1 0-20 0M21 24a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+  // A flash of light
+  party: 'M27 5 12 27h11l-3 16 16-23H25Z',
+};
+---
+
+<div class="envelope" data-envelope aria-hidden="true">
+  <i class="side"></i>
+  <i class="side"></i>
+  <i class="bottom"></i>
+  <div class="flap">
+    <i></i>
+    <svg viewBox="0 0 48 48">
+      <path d={SEALS[kind]}></path>
+      <path d={SEALS[kind]}></path>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .envelope {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    visibility: hidden;
+    overflow: hidden;
+    perspective: 130vmax;
+    cursor: pointer;
+    animation: sink var(--opening) both;
+  }
+
+  .envelope i {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(0 0 1.2vmin var(--shadow-hard));
+  }
+
+  .envelope i::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--side-light), var(--envelope);
+    clip-path: polygon(0 0, 53% 50%, 0 100%);
+  }
+
+  .side + .side {
+    scale: -1 1;
+  }
+
+  .envelope .bottom::before {
+    background: var(--bottom-light), var(--envelope);
+    clip-path: polygon(0 100%, 46% 48%, 48% 46.4%, 50% 46%, 52% 46.4%, 54% 48%, 100% 100%);
+  }
+
+  /* The flap with the seal turns on the upper edge, towards the one who opens it. */
+  .flap {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 0;
+    backface-visibility: hidden;
+    animation: open var(--opening) both;
+  }
+
+  .envelope .flap i::before {
+    background: var(--flap-light), var(--flap);
+    background-blend-mode: normal, var(--flap-print, normal);
+    clip-path: polygon(0 0, 100% 0, 54% 53%, 52% 54.6%, 50% 55%, 48% 54.6%, 46% 53%);
+  }
+
+  /* Wax: a drop that somebody has pressed flat, with light from above on its edge */
+  svg {
+    position: absolute;
+    top: 53%;
+    left: 50%;
+    width: 23vmin;
+    translate: -50% -50%;
+    rotate: -8deg;
+    border-radius: 47% 53% 50% 50% / 52% 48% 53% 47%;
+    background:
+      radial-gradient(circle at 50% 50%, var(--clear) 62%, var(--wax-rim) 64%, var(--clear) 70%),
+      var(--wax);
+    box-shadow:
+      inset 0 0.5vmin 0.7vmin var(--wax-light),
+      inset 0 -0.7vmin 1vmin var(--wax-dark),
+      0 0.6vmin 1.4vmin var(--shadow-dark);
+    fill: none;
+    stroke-width: 2.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  path {
+    scale: 0.86;
+    transform-origin: center;
+    stroke: var(--wax-light);
+    translate: 0 var(--hairline);
+  }
+
+  path + path {
+    stroke: var(--wax-dark);
+    translate: none;
+  }
+
+  @keyframes open {
+    0%,
+    36% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.4);
+    }
+
+    62%,
+    100% {
+      transform: rotateX(96deg);
+    }
+  }
+
+  @keyframes sink {
+    0%,
+    58% {
+      visibility: visible;
+      transform: none;
+      animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+    }
+
+    100% {
+      visibility: hidden;
+      transform: translateY(104%);
+    }
+  }
+</style>
