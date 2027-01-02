@@ -15,7 +15,6 @@ export const fr: Text = {
   formatLocale: 'fr-FR',
   languageName: 'Français',
   descriptor: 'Vins et spiritueux',
-  tagline: 'De bonnes bouteilles, tout près de chez vous.',
   description: `Joyce's Choice, vins et spiritueux à Sissanso, Bomso, Kumasi. Voyez les prix, faites votre liste et envoyez-la-nous. Ouvert ${openingHours}.`,
   landmark,
   streets: "Juste au sud d'Accra Road (N6), près de J.K. Acheampong Avenue",
@@ -51,7 +50,7 @@ export const fr: Text = {
     main: 'Principal',
     home: 'Accueil',
     stripLabel: 'Horaires et langue',
-    strip: 'Venez chercher votre commande, ou demandez-nous un livreur.',
+    strip: 'À emporter, ou demandez-nous un livreur.',
     shop: 'Boutique',
     finder: 'Trouver ma boisson',
     finderShort: 'Me guider',
@@ -76,7 +75,7 @@ export const fr: Text = {
     privacy: 'Confidentialité',
     top: 'Haut de la page',
   },
-  arriving: 'Nous sortons les bouteilles',
+  arriving: 'La boutique ouvre',
   trouble: {
     text: 'Quelque chose ne marche pas sur cette page.',
     help: 'Rechargez-la, ou appelez-nous au',
@@ -85,11 +84,10 @@ export const fr: Text = {
   },
   age: {
     question: 'Avez-vous 18 ans ou plus ?',
-    why: "Nous vendons de l'alcool, nous devons donc vous le demander.",
+    why: "Nous vendons de l'alcool, nous devons vous le demander.",
     yes: "Oui, j'ai 18 ans ou plus",
     no: "Non, j'ai moins de 18 ans",
-    refused:
-      'Désolé, ce site est réservé aux personnes de 18 ans et plus. Vous pouvez fermer cette page.',
+    refused: 'Désolé, ce site est réservé aux personnes de 18 ans et plus.',
   },
   price: { ask: 'Prix sur demande', from: 'Dès' },
   product: {
@@ -101,10 +99,10 @@ export const fr: Text = {
     noPhoto: (name) => `${name}, photo à venir`,
     photoBy: 'Photo :',
     resized: 'redimensionnée',
-    taste: 'Quel goût ?',
-    serve: 'Comment le servir',
+    taste: 'Goût',
+    serve: 'À servir',
     details: 'En détail',
-    wear: 'Idées de tenue',
+    wear: 'À porter',
     ask: 'Poser une question sur WhatsApp',
     more: (category) => `Dans le même rayon : ${category.toLowerCase()}`,
     title: (name) => `${name} à Kumasi, Ghana`,
@@ -117,43 +115,39 @@ export const fr: Text = {
   signs: {
     finder: {
       title: 'Vous hésitez ?',
-      text: "Dites-nous l'occasion, le goût et votre budget.",
       button: 'Aidez-moi à choisir',
     },
     ask: {
       title: 'Vous cherchez autre chose ?',
-      text: "Demandez-nous, et nous vous disons si nous l'avons.",
       button: 'Demander à la boutique',
     },
     shop: {
       title: 'Il y a encore des rayons',
-      text: 'Voyez toute la boutique, du vin au kente.',
       button: 'Voir la boutique',
     },
   },
   basket: {
     title: 'Ma liste',
     close: 'Fermer',
-    empty: 'Votre liste est vide. Ajoutez un article de la boutique et il apparaîtra ici.',
+    empty: 'Votre liste est vide.',
     loading: 'Chargement de votre liste.',
-    failed: 'Impossible de charger votre liste. Vérifiez votre connexion et ouvrez-la de nouveau.',
+    failed: 'Impossible de charger votre liste. Vérifiez votre connexion et réessayez.',
     gone: 'Un ou plusieurs articles de votre liste ne sont plus disponibles. Nous les avons retirés.',
     total: 'Total',
-    unknownPrices: 'Certains prix manquent encore. Nous les confirmerons dans notre réponse.',
+    unknownPrices: 'Nous vous donnerons les prix manquants dans notre réponse.',
     name: 'Votre nom',
     nameMissing: 'Veuillez écrire votre nom.',
     how: 'Comment voulez-vous recevoir votre commande ?',
     collect: 'Je viens la chercher',
     rider: "J'envoie un livreur",
     riderNote:
-      'Réservez et payez votre propre livreur, mais attendez que nous confirmions la commande. La personne qui vient doit avoir 18 ans ou plus.',
+      'Réservez et payez votre propre livreur, après notre confirmation. Il doit avoir 18 ans ou plus.',
     findRider: 'Merci de me trouver un livreur',
     findRiderNote:
-      "Vous payez d'abord votre commande à la boutique. Ensuite nous cherchons un livreur et vous donnons le prix de la course, que vous payez au livreur quand votre commande arrive. Nous n'avons pas nos propres livreurs, nous ne pouvons donc pas toujours en promettre un. Une personne de 18 ans ou plus doit recevoir l'alcool.",
+      "Vous payez d'abord votre commande à la boutique. Ensuite nous cherchons un livreur et vous donnons le prix de la course, que vous payez à l'arrivée. Nous ne pouvons pas toujours promettre un livreur. Une personne de 18 ans ou plus doit recevoir l'alcool.",
     where: 'Où doit aller le livreur ? (quartier et point de repère)',
     whereExample: 'Adum, près de la poste',
-    whereMissing:
-      'Indiquez le quartier et un point de repère, pour que le livreur puisse vous trouver.',
+    whereMissing: 'Indiquez le quartier et un point de repère.',
     when: 'Pour quand ?',
     day: 'Jour',
     time: 'Heure',
@@ -164,7 +158,7 @@ export const fr: Text = {
     sendWhatsapp: 'Envoyer la commande sur WhatsApp',
     sendText: 'Envoyer par SMS',
     final:
-      "Votre commande n'est définitive qu'après notre réponse. Vous réglez directement auprès de la boutique, pas sur ce site.",
+      "Votre commande n'est définitive qu'après notre réponse. Vous payez la boutique, pas ce site.",
     call: 'Vous préférez parler ? Appelez le',
     english: 'Votre message est écrit en anglais, car la boutique travaille en anglais.',
     addOne: (name) => `Ajouter un : ${name}`,
@@ -176,13 +170,12 @@ export const fr: Text = {
   },
   home: {
     title: "Vins et spiritueux à Bomso, Kumasi | Joyce's Choice",
-    heading: 'Vins et spiritueux, tout près de vous à Kumasi',
-    lead: 'Voyez tous les prix, faites votre liste et venez la chercher à Sissanso, Bomso.',
+    heading: 'Vins et spiritueux à Bomso, Kumasi',
+    lead: 'Voyez nos prix et commandez sur WhatsApp.',
     browse: 'Voir la boutique',
     help: 'Me guider',
-    secondLine: 'Connaissez le prix avant de sortir de chez vous.',
-    secondLead:
-      'Envoyez-nous votre liste et nous vous disons ce qui est en stock. Ensuite, venez, ou demandez-nous un livreur.',
+    secondLine: 'Venez, ou demandez un livreur',
+    secondLead: 'Nous vous disons ce qui est en stock avant que vous payiez.',
     shelves: 'Dans nos rayons',
     chooseShelf: 'Choisir un rayon',
     earlier: 'Voir les produits précédents',
@@ -197,34 +190,22 @@ export const fr: Text = {
     },
     occasions: 'Une boisson pour chaque occasion',
     need: 'Il me faut une bouteille pour',
-    scenes: {
-      home: 'Un bon verre, beaucoup de glace et nulle part où aller.',
-      party:
-        'Une bassine de glace, des bouteilles bien fraîches, et de quoi boire sans alcool pour ceux qui conduisent.',
-      dinner: 'Un rouge qui tient tête au jollof, à la chèvre et au light soup.',
-      wedding: 'Des bulles pour le toast, et assez pour la belle-famille.',
-      gift: "Une bouteille qui dit merci mieux qu'une carte.",
-    },
     pick: 'Aidez-moi à en choisir une',
     hosting: 'Combien de personnes viennent ?',
-    hostingLead:
-      'Déplacez le curseur et regardez les casiers monter. Choisissez les bouteilles à la page suivante, et votre liste se remplit toute seule.',
     hostingGuests: 'Invités',
-    hostingButton: 'Faire le calcul complet',
+    hostingButton: 'Choisir les bouteilles',
     hostingInvite: 'Inviter vos proches',
     wall: 'Ce que nous vendons',
-    come: 'Passez en rentrant chez vous',
-    comeLead: `La lumière reste allumée jusqu'à ${clock(site.hours.closes)}.`,
-    questions: 'Les questions que vous nous posez',
+    come: 'Nous trouver à Bomso',
+    questions: 'Sur le blog',
     readBlog: 'Lire le blog',
-    ordering: 'Voir comment commander',
+    ordering: 'Comment commander',
   },
   shop: {
     title: 'Commander des boissons à Kumasi : vin, whisky, bière, malt',
     description:
       "Vins, whiskies, spiritueux, bières, sodas, biscuits, kente et vêtements chez Joyce's Choice à Bomso, Kumasi. Prix en cedis. Envoyez-nous votre liste.",
     heading: 'Toute la boutique',
-    lead: 'Tous les prix sont en cedis ghanéens. Ajoutez ce qui vous plaît à votre liste, puis envoyez-la-nous.',
     categories: 'Rayons',
     everything: 'Tout',
     search: 'Rechercher',
@@ -235,27 +216,26 @@ export const fr: Text = {
     sortHigh: 'Prix décroissant',
     products: 'Produits',
     count: (count) => `${count} ${count < 2 ? 'produit' : 'produits'}`,
-    nothing: 'Aucun résultat. Essayez un mot plus court, ou',
+    nothing: 'Rien trouvé. Essayez un mot plus court, ou',
     askShop: 'demandez à la boutique',
     answer: {
       singles: (low, cheapest, high, dearest) =>
         low === high
-          ? `Dans notre boutique de Bomso, à Kumasi, vous payez ${low}.`
-          : `Dans notre boutique de Bomso, à Kumasi, vous payez de ${low} pour ${cheapest}, jusqu'à ${high} pour ${dearest}.`,
+          ? `Dans notre boutique de Bomso, à Kumasi : ${low}.`
+          : `Dans notre boutique de Bomso, à Kumasi : de ${low} (${cheapest}) à ${high} (${dearest}).`,
       packs: (low, cheapest, high, dearest) =>
         low === high
-          ? `Un pack complet coûte ${low} (${cheapest}).`
-          : `Les packs complets vont de ${low} pour ${cheapest}, à ${high} pour ${dearest}.`,
+          ? `Un pack complet : ${low} (${cheapest}).`
+          : `Packs complets : de ${low} (${cheapest}) à ${high} (${dearest}).`,
     },
-    posts: "À lire avant d'acheter",
+    posts: 'Sur le blog',
   },
   prices: {
     title: 'Prix des boissons au Ghana en cedis : vin, whisky, bière',
     description:
       "Tous les prix de Joyce's Choice à Bomso, Kumasi, sur une page : vin, whisky, bière, sodas, eau, chocolat, kente et vêtements, en cedis ghanéens.",
     heading: 'Liste des prix',
-    lead: "Toutes les tailles et tous les prix en cedis ghanéens. Appuyez sur « Ajouter » et l'article va sur votre liste.",
-    checked: (day) => `Prix vérifiés le ${day}.`,
+    checked: (day) => `En cedis ghanéens, vérifiés le ${day}.`,
     see: 'Voir la liste des prix',
     goods: 'Article',
     size: 'Taille',
@@ -267,7 +247,6 @@ export const fr: Text = {
     title: 'Trouver ma boisson : bien choisir un vin ou un spiritueux',
     description:
       "Vous hésitez ? Trois questions sur l'occasion, le goût et le budget, et voici des boissons en stock dans notre boutique de Bomso, Kumasi.",
-    lead: "Trois questions. Pas besoin de s'y connaître en vin.",
     occasion: "C'est pour quoi ?",
     occasions: {
       gift: 'un cadeau',
@@ -278,8 +257,8 @@ export const fr: Text = {
     },
     taste: "Qu'est-ce qui vous tente ?",
     tastes: {
-      sweet: { label: 'Doux', hint: 'Fruité ou miellé, facile à aimer' },
-      dry: { label: 'Sec', hint: 'Vin rouge sans goût sucré' },
+      sweet: { label: 'Doux', hint: 'Fruité ou miellé' },
+      dry: { label: 'Sec', hint: 'Vin rouge, pas sucré' },
       rich: { label: 'Chaud et riche', hint: 'Whisky, brandy et rhum épicé' },
       fresh: { label: 'Léger et frais', hint: 'Bien froid, ou allongé' },
       bitter: { label: 'Amer', hint: 'Bitters aux herbes et bière brune' },
@@ -289,9 +268,9 @@ export const fr: Text = {
     upTo: (amount) => `Jusqu'à ${amount}`,
     anyPrice: 'Peu importe',
     submit: 'Voir mes boissons',
-    found: 'Commencez par celles-ci.',
-    overBudget: 'Rien ne correspond à ce budget, voici donc les prix les plus proches.',
-    none: "Nous n'avons rien en stock qui corresponde. Essayez un autre goût.",
+    found: 'Essayez une de celles-ci.',
+    overBudget: 'Rien à ce prix. Voici les plus proches.',
+    none: 'Rien de tel en stock. Essayez un autre goût.',
     noScript: 'Cette page a besoin de JavaScript. Vous pouvez quand même',
     noScriptLink: 'voir toute la boutique',
   },
@@ -300,7 +279,6 @@ export const fr: Text = {
     description:
       "Indiquez le nombre d'invités et voyez combien de vin, de spiritueux, de sodas et d'eau acheter pour un mariage, des funérailles ou une fête à Kumasi.",
     heading: 'Combien de bouteilles me faut-il ?',
-    lead: 'Changez les chiffres et la liste suit.',
     guests: 'Invités',
     drinkers: "Invités qui boivent de l'alcool :",
     each: "Verres d'alcool pour chacun d'eux",
@@ -312,7 +290,7 @@ export const fr: Text = {
       soft: (count) => (count < 2 ? 'malt ou soda' : 'malts et sodas'),
       water: (count) => `${count < 2 ? 'bouteille' : 'bouteilles'} d'eau`,
     },
-    choose: 'Choisissez les bouteilles, et votre liste se remplit toute seule',
+    choose: 'Choisissez les bouteilles',
     kinds: {
       wine: 'Vin',
       spirits: 'Spiritueux',
@@ -323,15 +301,14 @@ export const fr: Text = {
     together: 'En tout',
     fill: 'Tout mettre sur ma liste',
     tooMany: (most) =>
-      `Une liste contient au plus ${most} articles de chaque sorte. Pour une fête aussi grande, appelez-nous et nous préparons la commande avec vous :`,
-    how: 'Comment nous calculons',
+      `Une liste contient au plus ${most} articles de chaque sorte. Pour plus, appelez-nous :`,
+    how: 'Notre calcul',
     howText: (glasses, measures) =>
-      `Une bouteille de vin de 750 ml donne ${glasses} verres, et une bouteille de spiritueux de 750 ml donne ${measures} doses de 30 ml. Si vous servez les deux, nous comptons 3 verres d'alcool sur 10 en spiritueux. Chacun reçoit une bouteille d'eau et un soda, et ceux qui ne boivent pas d'alcool reçoivent un deuxième soda.`,
-    guide:
-      "C'est une estimation, pas une promesse. Pour une grosse commande, appelez-nous d'abord afin que nous vérifiions le stock.",
+      `Une bouteille de vin de 750 ml donne ${glasses} verres. Une bouteille de spiritueux de 750 ml donne ${measures} doses de 30 ml. Si vous servez les deux, 3 verres d'alcool sur 10 sont des spiritueux. Chaque invité reçoit une bouteille d'eau et un soda, ou deux sodas sans alcool.`,
+    guide: "Pour une grosse commande, appelez-nous d'abord pour vérifier le stock.",
     examples: (percent, each) =>
       `Si ${percent} % de vos invités prennent ${each} verres d'alcool chacun`,
-    tips: "D'autres conseils sur le vin pour une fête",
+    tips: 'En savoir plus sur le vin pour une fête',
     chooseWine: 'Choisir le vin',
     chooseSoft: 'Choisir les sodas',
   },
@@ -345,29 +322,26 @@ export const fr: Text = {
     title: 'Invitation gratuite pour un mariage, des funérailles ou une fête',
     description:
       "Écrivez les noms, le jour, le lieu et le programme, puis envoyez l'invitation sur WhatsApp. Vos invités y répondent aussi. Gratuit, par notre boutique de Kumasi.",
-    heading: 'Invitez tout votre monde',
-    lead: "Remplissez ceci et vos invités reçoivent une page rien que pour eux. Vous l'envoyez sur WhatsApp, et ils y répondent. C'est gratuit.",
-    kind: 'Que préparez-vous ?',
+    heading: 'Créer une invitation',
+    lead: "Gratuit. Vous l'envoyez sur WhatsApp, et les réponses vous reviennent.",
+    kind: "C'est pour quoi ?",
     names: 'Les noms, en grandes lettres',
     date: 'Jour',
     place: 'Lieu',
     placeExample: 'Salle ou maison, et le quartier',
     programme: 'Programme',
-    programmeNote: "Changez ce que vous voulez. Les lignes laissées vides n'apparaissent pas.",
+    programmeNote: "Les lignes vides n'apparaissent pas.",
     time: (line) => `Heure, ligne ${line}`,
     what: (line) => `Ce qui se passe, ligne ${line}`,
     phone: 'Votre numéro WhatsApp (facultatif)',
     phoneExample: '024 400 0111',
-    phoneNote:
-      'Les réponses arrivent alors directement chez vous. Toute personne qui a le lien peut voir ce numéro.',
+    phoneNote: 'Pour les réponses. Toute personne qui a le lien peut le voir.',
     mistakes: {
-      names: "Écrivez les noms. Une adresse web ou un numéro de téléphone n'a pas sa place ici.",
+      names: 'Écrivez les noms, sans adresse web ni numéro de téléphone.',
       date: 'Choisissez un jour à venir.',
-      place: "Écrivez le lieu. Une adresse web ou un numéro de téléphone n'a pas sa place ici.",
-      programme:
-        "Écrivez ce qui se passe à chaque heure. Une adresse web ou un numéro de téléphone n'a pas sa place ici.",
-      phone:
-        'Cela ne ressemble pas à un numéro de téléphone. Vérifiez-le, ou laissez le champ vide.',
+      place: 'Écrivez le lieu, sans adresse web ni numéro de téléphone.',
+      programme: 'Écrivez ce qui se passe à chaque heure, sans adresse web ni numéro de téléphone.',
+      phone: "Ce n'est pas un numéro de téléphone. Vérifiez-le, ou laissez le champ vide.",
     },
     preview: 'Ce que voient vos invités',
     send: "L'envoyer sur WhatsApp",
@@ -378,16 +352,16 @@ export const fr: Text = {
       `${what} : ${names}, ${day}.\nVoyez les détails et dites-nous si vous venez :`,
     notes: [
       {
-        title: 'Relisez une dernière fois',
-        text: "Une invitation partie ne peut plus être corrigée. S'il y a une erreur, faites-en une nouvelle et envoyez celle-là.",
+        title: "Relisez avant d'envoyer",
+        text: "Une invitation envoyée ne peut plus changer. S'il y a une erreur, faites-en une nouvelle.",
       },
       {
-        title: 'Nous ne gardons rien',
-        text: 'Tout ce que vous écrivez se trouve dans le lien lui-même. Rien ne nous parvient, seuls vous et vos invités le savez.',
+        title: 'Qui en a une copie ?',
+        text: 'Vous et vos invités seulement. Ce que vous écrivez est dans le lien, et la boutique ne le voit jamais.',
       },
       {
-        title: 'Le lien ouvre tout',
-        text: "Toute personne qui a le lien peut ouvrir l'invitation, même si un invité le fait suivre.",
+        title: "Qui peut l'ouvrir ?",
+        text: 'Toute personne qui a le lien, même si un invité le fait suivre.',
       },
     ],
     kinds: {
@@ -476,19 +450,17 @@ export const fr: Text = {
     coming: (people) => (people === 1 ? 'Je viens' : 'Nous venons'),
     notComing: (people) =>
       people === 1 ? 'Désolé, je ne peux pas venir' : 'Désolés, nous ne pouvons pas venir',
-    answer: "Votre réponse s'ouvre dans WhatsApp, déjà écrite. Vous appuyez sur envoyer.",
-    chooseHost: 'WhatsApp demande à qui la donner : choisissez la personne qui vous a invité.',
+    answer: "Votre réponse s'ouvre dans WhatsApp. Appuyez sur envoyer.",
+    chooseHost: 'Dans WhatsApp, choisissez la personne qui vous a invité.',
     message: {
       chairs: (count) => `Chaises : ${count}`,
       name: (name) => `Nom : ${name}`,
     },
     past: 'Ce jour est passé.',
     broken: "Ce lien n'est pas complet",
-    brokenText:
-      "Une partie s'est perdue en route. Demandez à la personne qui vous a invité de l'envoyer encore une fois.",
-    credit: (shop) => `L'hôte a écrit cette invitation. ${shop} ne fait que prêter la page.`,
-    own: 'Vous préparez aussi un événement ?',
-    ownLink: 'Créez votre invitation, gratuitement',
+    brokenText: "Demandez à la personne qui vous a invité de l'envoyer de nouveau.",
+    credit: (shop) => `Écrit par l'hôte. La page est de ${shop}.`,
+    ownLink: 'Créer votre invitation',
     noScript:
       'Cette invitation a besoin de JavaScript, qui est désactivé dans votre navigateur. Demandez le jour et le lieu à la personne qui vous a invité.',
   },
@@ -497,7 +469,7 @@ export const fr: Text = {
     description:
       "Écrivez les noms et un merci, choisissez les couleurs et imprimez les étiquettes pour du savon, du chocolat ou de l'eau. Gratuit, par notre boutique de Kumasi.",
     heading: 'Des étiquettes pour vos souvenirs',
-    lead: "Écrivez les noms, choisissez les couleurs et imprimez la feuille. Puis collez les étiquettes sur du savon, du chocolat ou de l'eau.",
+    lead: "À imprimer gratuitement, pour du savon, du chocolat ou de l'eau.",
     names: 'Les noms, en grandes lettres',
     namesMissing: 'Écrivez les noms.',
     date: 'Jour (facultatif)',
@@ -533,25 +505,25 @@ export const fr: Text = {
     tips: [
       {
         title: 'Le papier autocollant est le plus simple',
-        text: "Demandez du papier autocollant A4 à l'imprimerie. Le papier ordinaire va aussi, avec de la colle ou du ruban adhésif transparent.",
+        text: "Demandez du papier autocollant A4 à l'imprimerie. Du papier ordinaire et de la colle vont aussi.",
       },
       {
         title: 'Imprimez en taille réelle',
-        text: "Choisissez « taille réelle » ou 100 %. Sinon l'imprimante peut réduire les étiquettes.",
+        text: 'Choisissez « taille réelle » ou 100 %, sinon les étiquettes peuvent sortir plus petites.',
       },
       {
         title: "Essayez d'abord avec une seule",
-        text: 'Imprimez une feuille, découpez une étiquette et posez-la sur le savon ou la bouteille. Puis imprimez le reste.',
+        text: 'Imprimez une feuille et posez une étiquette sur le savon ou la bouteille.',
       },
     ],
-    choose: 'Choisissez les souvenirs, et votre liste se remplit toute seule',
+    choose: 'Choisissez les souvenirs',
     places: { soap: 'Savon', sweets: 'Chocolat et biscuits', water: 'Eau' },
   },
   visit: {
     title: 'Nous trouver à Bomso, Kumasi : itinéraire et horaires',
     description: `Joyce's Choice se trouve à Sissanso (Susuanso), Bomso, Kumasi, près de l'University Hotel et d'Accra Road. Ouvert ${openingHours}.`,
     heading: 'Venir à la boutique',
-    lead: `Nous sommes à Sissanso, que certaines cartes écrivent Susuanso, dans le quartier de Bomso à Kumasi. Demandez l'University Hotel à votre chauffeur : la boutique est tout près, ${neighbour}.`,
+    lead: `Sissanso, Bomso. Certaines cartes écrivent Susuanso. Demandez l'University Hotel à votre chauffeur : nous sommes tout près, ${neighbour}.`,
     where: 'Où',
     open: 'Horaires',
     call: 'Téléphone',
@@ -570,18 +542,17 @@ export const fr: Text = {
       },
       {
         ask: 'Puis-je payer sur ce site ?',
-        answer:
-          'Non. Envoyez-nous votre liste, puis réglez directement auprès de la boutique une fois la commande confirmée.',
+        answer: 'Non. Vous payez la boutique, après notre confirmation.',
       },
       {
         ask: 'Livrez-vous ?',
         answer:
-          "Nous n'avons pas nos propres livreurs, mais nous pouvons essayer d'en trouver un pour vous. Choisissez « Merci de me trouver un livreur » en envoyant votre liste. Vous payez d'abord votre commande à la boutique. Ensuite nous cherchons un livreur et vous donnons le prix de la course, que vous payez au livreur quand votre commande arrive. Vous pouvez aussi venir vous-même ou envoyer votre propre livreur. Une personne de 18 ans ou plus doit recevoir l'alcool.",
+          "Nous n'avons pas nos propres livreurs, mais nous pouvons essayer d'en trouver un. Choisissez « Merci de me trouver un livreur » en envoyant votre liste. Vous payez d'abord votre commande à la boutique, puis le livreur à l'arrivée. Une personne de 18 ans ou plus doit recevoir l'alcool.",
       },
       {
         ask: 'Comment savoir que je parle bien à la boutique ?',
         answer:
-          "Utilisez le numéro affiché sur ce site. Vous réglez directement auprès de la boutique, jamais sur ce site. Nous ne demanderons jamais votre code PIN mobile money, un code reçu par téléphone ni les informations de votre carte bancaire. Si quelqu'un le fait, c'est une arnaque : ne répondez pas et appelez-nous.",
+          "Utilisez le numéro affiché sur ce site. Nous ne demandons jamais votre code PIN mobile money, un code reçu par téléphone ni les informations de votre carte bancaire. Si quelqu'un le fait, c'est une arnaque : ne répondez pas et appelez-nous.",
       },
     ],
   },
@@ -590,27 +561,22 @@ export const fr: Text = {
     description:
       "Faites une liste, envoyez-la par WhatsApp ou SMS, et payez par mobile money ou en espèces. Comment commander chez Joyce's Choice à Bomso, Kumasi.",
     heading: 'Comment commander',
-    lead: 'Cinq étapes, et vous ne payez rien sur ce site.',
     steps: [
       {
-        title: 'Trouvez vos bouteilles',
-        text: 'Parcourez les rayons, ou cherchez un nom. Le prix est affiché sous chaque produit.',
-      },
-      {
         title: 'Faites votre liste',
-        text: 'Appuyez sur « Ajouter à ma liste ». Elle vous attend en haut de chaque page, même si vous revenez demain.',
+        text: 'Appuyez sur « Ajouter à ma liste » sous ce que vous voulez.',
       },
       {
         title: 'Envoyez-la-nous',
-        text: "Choisissez un jour et une heure. La liste s'ouvre dans WhatsApp ou en SMS, déjà écrite. Vous appuyez sur envoyer.",
+        text: "Choisissez un jour et une heure. WhatsApp s'ouvre avec votre liste. Appuyez sur envoyer.",
       },
       {
         title: 'Attendez notre réponse',
-        text: "Nous vérifions le stock et vous donnons le total. Votre commande n'est définitive qu'après notre réponse.",
+        text: 'Nous vérifions le stock et vous donnons le total.',
       },
       {
         title: 'Payez et recevez',
-        text: 'Payez la boutique par mobile money, ou en espèces sur place. Puis emportez votre commande ou confiez-la à un livreur.',
+        text: 'Mobile money, ou espèces à la boutique. À emporter, ou par livreur.',
       },
     ],
     details: 'Bon à savoir',
@@ -618,8 +584,8 @@ export const fr: Text = {
       {
         title: 'Comment payer',
         points: [
-          'Par mobile money, une fois la commande confirmée.',
-          'En espèces, quand vous venez à la boutique.',
+          'Par mobile money, après notre confirmation.',
+          'En espèces, à la boutique.',
           'Jamais sur ce site.',
         ],
       },
@@ -627,8 +593,8 @@ export const fr: Text = {
         title: 'Comment recevoir',
         points: [
           `Venez chercher votre commande. Nous sommes ${landmark}.`,
-          'Envoyez votre propre livreur. Réservez-le et payez-le après notre confirmation.',
-          "Demandez-nous de trouver un livreur. Vous payez d'abord votre commande à la boutique, puis le livreur à l'arrivée. Nous n'avons pas nos propres livreurs, nous ne pouvons donc pas toujours en promettre un.",
+          'Envoyez votre propre livreur, après notre confirmation.',
+          "Demandez-nous de trouver un livreur. Vous payez d'abord votre commande à la boutique, puis le livreur à l'arrivée. Nous ne pouvons pas toujours en promettre un.",
         ],
       },
       {
@@ -647,7 +613,7 @@ export const fr: Text = {
         ],
       },
     ],
-    ready: 'À vous de jouer',
+    ready: 'Commencez votre liste',
     talk: 'Vous préférez parler ? Appelez le',
   },
   about: {
@@ -665,21 +631,20 @@ export const fr: Text = {
       beer: 'Des bouteilles de stout Guinness sur une étagère',
     },
     shelves: 'Ce que vous trouverez en rayon',
-    shelvesText: (products, sections) =>
-      `${products} produits dans ${sections} rayons. Sur chaque page, vous trouvez le prix, les tailles et ce qu'il faut savoir.`,
+    shelvesText: (products, sections) => `${products} produits dans ${sections} rayons.`,
     work: 'Comment nous travaillons',
     points: [
       {
-        title: 'Des prix affichés',
-        text: "Vous savez ce que coûte une bouteille avant de sortir de chez vous. S'il manque un prix, demandez-nous.",
+        title: 'Les prix',
+        text: "Ils sont tous sur ce site. S'il en manque un, demandez-nous.",
       },
       {
-        title: 'Une liste, une réponse',
-        text: 'Votre liste nous arrive par WhatsApp ou par SMS. Nous vous disons ce qui est en stock avant que vous payiez.',
+        title: 'Les commandes',
+        text: 'Envoyez-nous votre liste par WhatsApp ou par SMS. Nous vous disons ce qui est en stock avant que vous payiez.',
       },
       {
-        title: 'À emporter ou apporté',
-        text: "Venez chercher votre commande, envoyez votre livreur, ou demandez-nous d'en trouver un.",
+        title: 'Les livreurs',
+        text: "Envoyez le vôtre, ou demandez-nous d'en trouver un.",
       },
       {
         title: 'Réservé aux adultes',
@@ -691,13 +656,12 @@ export const fr: Text = {
     title: 'Blog : vos questions sur le vin et les spiritueux',
     description:
       "Des réponses simples aux questions courantes sur le vin, le whisky, le gin et la vodka, par Joyce's Choice, boutique à Bomso, Kumasi.",
-    heading: 'Vos questions, nos réponses',
-    lead: "Des réponses courtes et simples à ce que l'on demande sur le vin et les spiritueux.",
+    heading: 'Blog',
     posts: 'Articles',
     published: 'Publié le',
     updated: 'Mis à jour le',
     sources: 'Sources',
-    more: "D'autres questions",
+    more: "D'autres articles",
     beside: 'Sommaire et bouteilles',
     contents: 'Dans cet article',
   },
@@ -733,18 +697,18 @@ export const fr: Text = {
     title: 'Page introuvable',
     description: "Cette page n'existe pas.",
     heading: 'Cette étagère est vide',
-    text: "La page a été déplacée ou n'a jamais existé. Tout ce que nous vendons est dans la boutique.",
+    text: "Nous n'avons pas trouvé cette page.",
     searchButton: 'Chercher dans la boutique',
   },
   offline: {
     title: 'Pas de connexion',
     heading: 'La ligne est coupée',
-    text: "Votre téléphone n'arrive pas à joindre notre site pour le moment. Votre liste est gardée sur cet appareil, et un appel ou un SMS passe toujours.",
+    text: "Vous n'avez pas d'internet pour le moment. Votre liste est gardée sur cet appareil, et vous pouvez nous appeler.",
     retry: 'Réessayer',
   },
   broken: {
     title: 'Un problème est survenu',
     heading: 'Une bouteille nous a échappé',
-    text: 'Le problème vient de chez nous, pas de chez vous. Réessayez dans un instant. Si vous êtes pressé, un appel passe toujours.',
+    text: 'Le problème vient de chez nous. Réessayez dans un instant, ou appelez-nous.',
   },
 };
