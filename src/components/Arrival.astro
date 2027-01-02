@@ -1,34 +1,34 @@
 ---
 /**
- * The first picture of a visit: our bottle on a shelf fills with wine while the page gets ready. It
+ * The first picture of a visit: the bottle in our name fills with wine while the page gets ready. It
  * also hides the short moment before the question about age appears. src/scripts/first.js decides
  * whether it is shown.
  */
-import { site } from '@/constants';
 import { useLanguage } from '@/i18n';
+import { cap, glass, label, logo, tick } from '@/lib/logo';
 
 const { t } = useLanguage(Astro.url);
-const bottle = 'M27 15h10v8c0 4 9 6 9 14v17a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V37c0-8 9-10 9-14z';
 ---
 
-<div class="arrival" aria-hidden="true">
-  <svg viewBox="12 0 40 58">
-    <clipPath id="arrival-bottle">
-      <path d={bottle}></path>
+<div class="arrival band" aria-hidden="true">
+  <svg viewBox={logo.viewBox}>
+    <clipPath id="arrival-glass">
+      <path d={glass}></path>
     </clipPath>
-    <path class="glass" d={bottle}></path>
-    <g clip-path="url(#arrival-bottle)">
-      <path class="wine" d="M-20 21q8-3 16 0t16 0 16 0 16 0 16 0 16 0v50H-20z"></path>
-      <path class="gleam" d="M22 38v14"></path>
+    <path class="glass" d={glass}></path>
+    <g clip-path="url(#arrival-glass)">
+      <path
+        class="wine"
+        d="M-40 46q10-9 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0v150h-200z"
+      ></path>
     </g>
-    <rect class="paper" x="25" y="38" width="17" height="14" rx="1"></rect>
-    <path class="tick" pathLength="1" d="m29 45 3.5 3.5 6-7"></path>
-    <rect class="cork" x="26" y="6" width="12" height="7" rx="2"></rect>
+    <path class="gleam" d="M24 148c7 19 18 29 33 29"></path>
+    <path class="label" d={label}></path>
+    <path class="tick" pathLength="1" d={tick}></path>
+    <path class="cap" d={cap}></path>
+    <use href="#logo-letters"></use>
   </svg>
-  <div class="front">
-    <p class="lettered">{site.name}</p>
-    <p>{t.arriving}</p>
-  </div>
+  <p>{t.arriving}</p>
 </div>
 
 <style>
@@ -41,9 +41,9 @@ const bottle = 'M27 15h10v8c0 4 9 6 9 14v17a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V37c0-
     inset: 0;
     z-index: 20;
     display: grid;
-    grid-template-rows: 3fr 2fr;
+    place-content: center;
     justify-items: center;
-    background: var(--wall);
+    gap: var(--space-l);
     transition: opacity var(--slow);
   }
 
@@ -51,42 +51,19 @@ const bottle = 'M27 15h10v8c0 4 9 6 9 14v17a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V37c0-
     opacity: 0;
   }
 
-  /* The bottle stands on the board, so its foot touches the line between the two halves. */
   svg {
-    align-self: end;
-    height: min(var(--drawing), 42svh);
+    width: min(var(--width-post), 100vw - var(--gutter) * 2);
     overflow: visible;
-    filter: drop-shadow(var(--space-2xs) 0 var(--space-2xs) var(--shadow-soft));
-  }
-
-  .front {
-    width: 100%;
-    padding: calc(var(--ledge) + var(--board) + var(--space-l)) var(--gutter) 0;
-    background:
-      linear-gradient(var(--line-day), var(--shade)) 0 0 / 100% var(--ledge) no-repeat,
-      linear-gradient(var(--shelf), var(--shade)) 0 var(--ledge) / 100% var(--board) no-repeat,
-      linear-gradient(var(--shadow-soft), var(--clear)) 0 calc(var(--ledge) + var(--board)) / 100%
-        var(--space-m) no-repeat;
-    text-align: center;
   }
 
   p {
-    max-width: none;
-  }
-
-  .lettered {
-    --lettering: var(--wall-pale);
-  }
-
-  .lettered + p {
-    margin-top: var(--space-2xs);
     font-weight: 600;
   }
 
   .glass {
     fill: var(--gloss);
     stroke: var(--shelf);
-    stroke-width: 1.5;
+    stroke-width: 3;
   }
 
   .wine {
@@ -99,45 +76,45 @@ const bottle = 'M27 15h10v8c0 4 9 6 9 14v17a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V37c0-
   .gleam {
     fill: none;
     stroke: var(--gloss);
-    stroke-width: 1.6;
+    stroke-width: 6;
     stroke-linecap: round;
   }
 
-  .paper {
-    fill: var(--shelf);
+  .label {
+    fill: var(--sun);
   }
 
   .tick {
     fill: none;
     stroke: var(--awning);
-    stroke-width: 2.6;
+    stroke-width: 10.5;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: 1;
-    animation: draw 0.3s 0.85s backwards;
+    animation: draw 0.3s 0.8s backwards;
   }
 
-  .cork {
+  .cap {
     fill: var(--sun);
     animation: drop-in 0.25s 0.95s var(--glide) backwards;
   }
 
-  /* The percentages below are parts of the whole drawing, which is 40 wide and 58 high. */
+  /* The percentages below are parts of the shape that moves. */
   .wine,
-  .cork {
-    transform-box: view-box;
+  .cap {
+    transform-box: fill-box;
   }
 
   @keyframes fill-up {
     from {
-      translate: 0 66%;
+      translate: 0 100%;
     }
   }
 
-  /* One wave is 32 wide, so after one round the picture is the same again. */
+  /* One wave is a fifth of the whole line, so after one round the picture is the same again. */
   @keyframes swell {
     to {
-      transform: translateX(80%);
+      transform: translateX(20%);
     }
   }
 
@@ -150,7 +127,7 @@ const bottle = 'M27 15h10v8c0 4 9 6 9 14v17a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V37c0-
 
   @keyframes drop-in {
     from {
-      translate: 0 -20%;
+      translate: 0 -100%;
       opacity: 0;
     }
   }
