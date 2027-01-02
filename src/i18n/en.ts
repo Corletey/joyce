@@ -706,7 +706,7 @@ export const en = {
     title: 'Privacy',
     description:
       "What this site stores on your device, and what happens when you send an order to Joyce's Choice.",
-    lead: 'This site has no accounts, no advertising trackers and no analytics.',
+    lead: 'This site has no accounts and no advertising trackers. We count how often a page is opened, and cannot see by whom.',
     sections: [
       {
         heading: 'On your device',
@@ -721,12 +721,16 @@ export const en = {
         text: 'If you make an invitation here, everything you type is written inside its link, after the # sign. Browsers do not send that part to us, so we never see it and cannot keep it. We only learn whether somebody opens a wedding, a funeral or another event. Everybody who has the link can read it, also your WhatsApp number if you gave one, so send it only to your guests. Their answers go to you on WhatsApp, not to us. Your browser may keep the link in its history. Labels are drawn on your own phone or computer, and nobody else sees them.',
       },
       {
+        heading: 'Counting visits',
+        text: 'Cloudflare, the company that hosts this site, counts for us how often each page is opened, in which country, on what kind of device and browser, how quickly it appeared, and which website led to it. It sets no cookies for this and does not try to recognise you. We see only totals, for the last six months. Pages that the guests of an invitation open are not counted.',
+      },
+      {
         heading: 'Your rights',
         text: "Under Ghana's Data Protection Act, 2012 (Act 843), you can ask what we hold about you and ask us to correct or delete it. Contact Joyce's Choice by phone, on WhatsApp or at the shop.",
       },
       {
         heading: 'Hosting',
-        text: 'The company that hosts this site may keep short-term technical logs, such as internet addresses, to keep it running and secure.',
+        text: 'Cloudflare may also keep short-term technical logs, such as internet addresses, to keep it running and secure.',
       },
     ],
   },
