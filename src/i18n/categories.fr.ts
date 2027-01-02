@@ -5,21 +5,21 @@ export const categories: typeof english = {
     title: 'Vins',
     seoTitle: 'Prix du vin au Ghana : rouge, blanc et doux',
     description:
-      'Vins rouges, blancs, doux et aromatisés aux fruits, avec tous les prix en cedis ghanéens. Envoyez-nous votre liste : nous sommes à Bomso, Kumasi.',
+      'Vins rouges, blancs, doux et aromatisés aux fruits, avec tous les prix en cedis ghanéens. Commandez sur WhatsApp, à retirer à Bomso, Kumasi.',
     question: 'Combien coûte une bouteille de vin au Ghana ?',
   },
   'alcohol-free-wine': {
     title: 'Vins sans alcool',
     seoTitle: 'Prix du vin sans alcool et de communion au Ghana',
     description:
-      'Vin sans alcool Festival et vin de communion San Simon, avec les prix en cedis ghanéens. Envoyez-nous votre liste : nous sommes à Bomso, Kumasi.',
+      'Vin sans alcool Festival et vin de communion San Simon, avec les prix en cedis ghanéens. Commandez sur WhatsApp, à retirer à Bomso, Kumasi.',
     question: 'Combien coûte un vin sans alcool au Ghana ?',
   },
   whisky: {
     title: 'Whisky',
     seoTitle: 'Prix du whisky au Ghana, du Legend au Black Label',
     description:
-      "Johnnie Walker, Jack Daniel's, Black & White, Legend et d'autres, avec les prix en cedis ghanéens. Envoyez-nous votre liste : nous sommes à Bomso, Kumasi.",
+      "Johnnie Walker, Jack Daniel's, Black & White, Legend et d'autres, avec les prix en cedis ghanéens. Commandez sur WhatsApp, à retirer à Bomso, Kumasi.",
     question: 'Combien coûte une bouteille de whisky au Ghana ?',
   },
   spirits: {
@@ -33,21 +33,21 @@ export const categories: typeof english = {
     title: 'Bitters',
     seoTitle: 'Prix des bitters au Ghana : Orijin et Joy Dadi',
     description:
-      'Orijin, Joy Dadi, Joy One Tym et Hi-Spid, avec les prix en cedis ghanéens. Envoyez-nous votre liste : nous sommes à Bomso, Kumasi.',
+      'Orijin, Joy Dadi, Joy One Tym et Hi-Spid, avec les prix en cedis ghanéens. Commandez sur WhatsApp, à retirer à Bomso, Kumasi.',
     question: 'Combien coûte une bouteille de bitters au Ghana ?',
   },
   'beer-cider': {
     title: 'Bières, cidre et mélanges',
     seoTitle: 'Prix de la bière au Ghana : Club, Guinness, Heineken',
     description:
-      "Club, Guinness, Heineken, Hunter's Gold, Bel Ice et d'autres, à la bouteille ou au carton, avec les prix en cedis ghanéens. Nous sommes à Bomso, Kumasi.",
+      "Club, Guinness, Heineken, Hunter's Gold, Bel Ice et d'autres, à la bouteille ou au carton, avec les prix en cedis ghanéens. À retirer à Bomso, Kumasi.",
     question: 'Combien coûte une bière au Ghana ?',
   },
   'soft-drinks': {
     title: 'Boissons sans alcool',
     seoTitle: 'Prix des sodas au Ghana : Coca-Cola, malt et jus',
     description:
-      'Coca-Cola, Fanta, Sprite, Malta Guinness, Alvaro et jus, en bouteille, en canette ou par pack, avec les prix en cedis ghanéens. Nous sommes à Bomso, Kumasi.',
+      'Coca-Cola, Fanta, Sprite, Malta Guinness, Alvaro et jus, en bouteille, en canette ou par pack, avec les prix en cedis ghanéens. À retirer à Bomso, Kumasi.',
     question: 'Combien coûte un soda au Ghana ?',
   },
   water: {
