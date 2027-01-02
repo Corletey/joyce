@@ -392,10 +392,14 @@ export const en = {
         text: 'Anyone with the link, also when a guest passes it on.',
       },
     ],
-    /** One kind of event each. The names are examples, and "above" and "below" stand around them. */
+    /**
+     * One kind of event each. The names are examples, and "above" and "below" stand around them. "page" is
+     * the title of the page that guests open, which WhatsApp shows beside the link.
+     */
     kinds: {
       wedding: {
         name: 'Wedding',
+        page: 'An invitation to a wedding',
         above: 'You are invited',
         example: 'Esi and Kwame',
         below: 'are getting married',
@@ -408,6 +412,7 @@ export const en = {
       },
       engagement: {
         name: 'Engagement',
+        page: 'An invitation to an engagement',
         above: 'You are invited',
         example: 'Akua and Yaw',
         below: 'are getting engaged',
@@ -420,6 +425,7 @@ export const en = {
       },
       outdooring: {
         name: 'Outdooring',
+        page: 'An invitation to an outdooring',
         above: 'You are invited',
         example: 'Baby Nhyira',
         below: 'is being outdoored',
@@ -431,6 +437,7 @@ export const en = {
       },
       birthday: {
         name: 'Birthday',
+        page: 'An invitation to a birthday',
         above: 'Birthday',
         example: 'Mawuli at 40',
         below: 'Come and celebrate with us',
@@ -443,6 +450,7 @@ export const en = {
       },
       funeral: {
         name: 'Funeral',
+        page: 'An invitation to a funeral',
         above: 'Celebration of life',
         example: 'Nana Adwoa',
         below: 'Come and say farewell with us',
@@ -455,6 +463,7 @@ export const en = {
       },
       party: {
         name: 'Party',
+        page: 'An invitation to a party',
         above: 'You are invited',
         example: 'Our end of year party',
         below: 'Come and celebrate with us',
