@@ -32,7 +32,8 @@ Open the product's file in `src/content/products/` and change `price`:
    goods carry none, such as cloth.
 3. Give each size, pack or flavour its own entry in `options`, each with a different `id`.
 4. Add the words under the same product id in `src/i18n/products.en.ts` and `src/i18n/products.fr.ts`:
-   a mouth-watering `summary`, how it tastes, how to serve it, and a name for each size.
+   a `summary` that says what it is in one short line, how it tastes, how to serve it, and a name for each
+   size. "How we write", at the end of this page, has a few rules.
 5. Is the English name made of ordinary words, such as "Pink Balloon Kaftan"? Then add its French name to
    `src/i18n/names.fr.ts`. French visitors read that one, and the shop still gets the English one.
 6. Run `npm run check:translations`. It lists anything you missed.
@@ -153,3 +154,16 @@ same file name. Then:
 - Set `updated` when you change something that matters.
 - Read [compliance.md](compliance.md) first. No health benefits, and nothing that links alcohol to
   success, sport or driving.
+
+## How we write
+
+People read the site on a phone, and most of them want a price. Words that stand in the way of it have to
+be worth reading.
+
+- Say what a thing is and how it tastes, then stop. One short sentence is often enough.
+- Write what you would say across the counter. Leave out what the picture already shows.
+- No slogans and no praise such as "the perfect choice" or "unforgettable". Name something you know
+  instead: dry, sweet, woven in Morso.
+- Blog posts may be longer, because people open them with a question. Answer it in the first lines.
+- Never type a price into a text. It is soon wrong, and the price from the product's file is not.
+- Read the sentence aloud. If nobody would say it, it has to go.
