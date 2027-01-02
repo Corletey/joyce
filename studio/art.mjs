@@ -7,6 +7,7 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { BLOCKS } from '../src/constants/index.ts';
+import { logo } from './logo.mjs';
 
 const out = process.argv[2] ?? 'studio/out/art';
 const file = (path) => readFileSync(new URL(`../${path}`, import.meta.url));
@@ -63,13 +64,22 @@ const ART = {
     high: 280,
     html: `<div style="display:grid;grid-auto-flow:column;place-content:center;align-items:center;gap:30px;color:${ink};font-size:150px">${tick(ink, 150)}Joyce's</div>`,
   },
-  // The name across the shutter, with the drop shade that sign painters use. One pixel is a millimetre.
+  // The logo across the shutter, with the drop shade that sign painters use. One pixel is a millimetre.
   shutter: {
     wide: 2660,
     high: 2400,
-    html: `<div style="width:100%;height:100%;display:grid;place-content:center;justify-items:center;padding-top:150px">
-      <div style="font-size:640px;line-height:0.86;color:${awning};text-shadow:${Array.from({ length: 26 }, (_, i) => `${i}px ${i}px 0 ${ink}`).join(',')}">Joyce's<br>Choice</div>
-      <div style="margin-top:90px;padding:26px 90px 34px;background:${ink};color:${sun};font-size:190px">Wine & Spirits</div>
+    html: `<style>.logo { position: relative; width: 2250px } .logo svg { display: block; width: 100% } .logo svg + svg { position: absolute; top: 0; left: 0 }</style>
+    <div style="width:100%;height:100%;display:grid;place-content:center;justify-items:center;padding-top:260px">
+      <div class="logo">${[
+        ...Array.from({ length: 24 }, (_, i) =>
+          logo('stack', { shelf: ink, sun: ink, awning: ink }).replace(
+            '<svg',
+            `<svg style="translate: ${24 - i}px ${24 - i}px"`,
+          ),
+        ),
+        logo('stack', { shelf: awning, sun, awning }),
+      ].join('')}</div>
+      <div style="margin-top:110px;padding:26px 90px 34px;background:${ink};color:${sun};font-size:190px">Wine & Spirits</div>
     </div>`,
   },
 };
