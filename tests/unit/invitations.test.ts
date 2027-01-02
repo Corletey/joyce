@@ -5,6 +5,7 @@ import { fr } from '../../src/i18n/fr.ts';
 import {
   EVENT_KINDS,
   guestMessage,
+  guestPath,
   hasAddress,
   hostMessage,
   internationalNumber,
@@ -224,7 +225,8 @@ describe('an invitation in words', () => {
   });
 
   it('goes out with the link on a line of its own, so that every app finds it', () => {
-    const link = 'https://example.com/invited/#FIXTUREz';
+    expect(guestPath('funeral')).toBe('/invited/funeral/');
+    const link = `https://example.com${guestPath('wedding')}#FIXTUREz`;
     for (const t of [en, fr]) {
       const lines = hostMessage(t, wedding, link).split('\n');
       expect(lines.at(-1)).toBe(link);

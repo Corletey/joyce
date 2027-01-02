@@ -1,0 +1,197 @@
+---
+/**
+ * The pages that guests open, one for every kind of event, so that WhatsApp can show a fitting picture
+ * beside the link. The invitation itself is in the link, after the # sign, and never reaches us: see
+ * docs/decisions/0007-invitations-live-in-their-link.md. Links from the first days have no kind in their
+ * address. They open the page without one, which passes them on.
+ */
+import Chairs from '@/components/Chairs.astro';
+import Envelope from '@/components/Envelope.astro';
+import Invitation from '@/components/Invitation.astro';
+import { INVITATION, site } from '@/constants';
+import { LANGUAGES, languagePaths, localPath, texts, useLanguage } from '@/i18n';
+import GuestLayout from '@/layouts/GuestLayout.astro';
+import { EVENT_KINDS, guestPath, type EventKind } from '@/lib/invitation';
+
+export const getStaticPaths = () =>
+  languagePaths().flatMap(({ params }) =>
+    [undefined, ...EVENT_KINDS].map((kind) => ({ params: { ...params, kind }, props: { kind } })),
+  );
+
+interface Props {
+  kind?: EventKind;
+}
+const { kind } = Astro.props;
+const { lang, t, link } = useLanguage(Astro.url);
+const text = t.invited;
+---
+
+<GuestLayout
+  title={kind ? t.invitation.kinds[kind].page : text.title}
+  description={text.description}
+  image={`/invited/${kind ?? `cards-${lang}`}.jpg`}
+  look={kind ?? EVENT_KINDS[0]}
+>
+  {kind && <Envelope kind={kind} />}
+  <main data-kind={kind}>
+    <Invitation title={text.title} kind={kind}>
+      <Fragment slot="notice">
+        <noscript>
+          <p class="notice">{text.noScript}</p>
+        </noscript>
+        <p class="notice" data-broken hidden>
+          {text.brokenText}
+        </p>
+        <p class="notice" data-past hidden>
+          {text.past}
+        </p>
+      </Fragment>
+      <form data-answer hidden>
+        <h2 id="chairs">{text.chairs}</h2>
+        <Chairs count={INVITATION.chairs} />
+        <div class="count" role="group" aria-labelledby="chairs">
+          <button type="button" aria-label={text.fewer} data-fewer>
+            -
+          </button>
+          <output data-chairs>1</output>
+          <button type="button" aria-label={text.more} data-more>
+            +
+          </button>
+        </div>
+        <label>
+          {text.name}
+          <input name="name" autocomplete="name" maxlength={INVITATION.names} />
+        </label>
+        <button class="button yes" type="submit" value="yes">
+          {text.coming(1)}
+        </button>
+        <button class="button no" type="submit" value="no">
+          {text.notComing(1)}
+        </button>
+        <p>
+          {text.answer}{' '}
+          <span data-choose-host hidden>
+            {text.chooseHost}
+          </span>
+        </p>
+      </form>
+    </Invitation>
+  </main>
+  <footer>
+    <p>{text.credit(site.name)}</p>
+    <a href={link('/invitation/')}>{text.ownLink}</a>
+    {LANGUAGES.filter((other) => other !== lang).map((other) => (
+      <a
+        href={localPath(other, guestPath(kind))}
+        lang={other}
+        hreflang={other}
+        data-same-invitation
+      >
+        {texts[other].languageName}
+      </a>
+    ))}
+  </footer>
+</GuestLayout>
+
+<style>
+  /* The card measures itself against this. */
+  main {
+    container-type: inline-size;
+  }
+
+  form,
+  footer {
+    --ring: var(--pale);
+    background: var(--deep);
+    color: var(--pale);
+    font: 500 var(--still) / 1.4 var(--small);
+    text-align: center;
+  }
+
+  form {
+    display: grid;
+    gap: var(--space-m);
+    width: min(100%, calc(var(--card-words) + 2 * var(--gutter)));
+    margin-inline: auto;
+    padding: var(--space-xl) var(--gutter);
+  }
+
+  .count {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .count button {
+    width: var(--space-2xl);
+    height: var(--space-2xl);
+    border: var(--stroke) solid var(--pale);
+    border-radius: 50%;
+    background: none;
+    font: 400 var(--text-title) / 0.8 var(--font);
+  }
+
+  .count button:active {
+    background: var(--pale);
+    color: var(--deep);
+  }
+
+  .count [aria-disabled='true'] {
+    opacity: 0.45;
+  }
+
+  output {
+    min-width: 2.4ch;
+    font: 700 var(--text-figure) / 1 var(--type);
+  }
+
+  label {
+    text-align: left;
+  }
+
+  input {
+    width: 100%;
+    height: var(--space-2xl);
+    margin-top: var(--space-3xs);
+    padding-inline: var(--space-s);
+    border: var(--stroke) solid var(--pale);
+    border-radius: 0;
+    background: none;
+  }
+
+  .button {
+    min-height: var(--space-2xl);
+    border-radius: 0;
+    font: 700 1.15em / 1.2 var(--type);
+  }
+
+  .yes {
+    --plate: var(--bright);
+    --edge: color-mix(in srgb, var(--bright) 62%, var(--dark));
+    color: var(--dark);
+  }
+
+  .no {
+    border: var(--stroke) solid var(--pale);
+    background: none;
+    box-shadow: none;
+    color: var(--pale);
+  }
+
+  p {
+    margin-inline: auto;
+    font-size: max(0.9em, var(--text-small));
+  }
+
+  footer {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-s);
+    padding: var(--space-l) var(--gutter);
+    border-top: var(--hairline) solid var(--pale);
+  }
+</style>
+
+<script>
+  import '@/scripts/invited';
+</script>

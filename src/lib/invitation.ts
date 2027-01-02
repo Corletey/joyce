@@ -17,6 +17,9 @@ export const EVENT_KINDS = [
 ] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
 
+/** The page that guests open. Every kind of event has one of its own. */
+export const guestPath = (kind?: EventKind) => `/invited/${kind ? `${kind}/` : ''}`;
+
 export interface Invitation {
   kind: EventKind;
   names: string;

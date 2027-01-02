@@ -8,8 +8,14 @@ import '@/styles/global.css';
 import Head, { type Props as HeadProps } from '@/components/Head.astro';
 import Trouble from '@/components/Trouble.astro';
 import { useLanguage } from '@/i18n';
+import type { EventKind } from '@/lib/invitation';
+import { FIRST_FILES } from '@/lib/looks';
 
-type Props = Pick<HeadProps, 'title' | 'description' | 'image'>;
+interface Props extends Pick<HeadProps, 'title' | 'description' | 'image'> {
+  /** The kind of event, which decides about colours and letters. */
+  look: EventKind;
+}
+const { look, ...head } = Astro.props;
 const { t } = useLanguage(Astro.url);
 ---
 
@@ -17,9 +23,9 @@ const { t } = useLanguage(Astro.url);
 <html lang={t.locale}>
   <head>
     {/* No search engine can show an invitation: it is in the link, and every guest has another one. */}
-    <Head {...Astro.props} noindex arrival={false} />
+    <Head {...head} {...FIRST_FILES[look]} noindex arrival={false} />
   </head>
-  <body>
+  <body data-event={look}>
     <slot />
     <Trouble />
   </body>

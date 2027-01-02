@@ -1,9 +1,10 @@
 import { INVITATION, site } from '../constants';
-import { pageText as t } from '../i18n/page-text';
+import { localPath } from '../i18n/languages';
+import { pageLanguage, pageText as t } from '../i18n/page-text';
 import { shopClock } from '../lib/hours';
-import { guestMessage, readInvitation, tidy } from '../lib/invitation';
+import { guestMessage, guestPath, readInvitation, tidy } from '../lib/invitation';
 import { whatsappUrl } from '../lib/whatsapp';
-import { showInvitation } from './invitation-card';
+import { invitationCard } from './invitation-card';
 
 /** The page that guests open. The invitation is in the part of the link after the # sign. */
 const find = <T extends HTMLElement>(name: string) => document.querySelector<T>(name)!;
@@ -12,8 +13,25 @@ const form = find<HTMLFormElement>('[data-answer]');
 const fewer = find<HTMLButtonElement>('[data-fewer]');
 const more = find<HTMLButtonElement>('[data-more]');
 
+// The bar of the browser takes the colour of the envelope. That of the shop is a bright red.
+find<HTMLMetaElement>('[name=theme-color]').content =
+  getComputedStyle(card).getPropertyValue('--envelope');
+
+const write = invitationCard(card);
 const invitation = readInvitation(location.hash.slice(1));
-if (invitation) showInvitation(card, invitation);
+/** It opens by itself, without this script. Nobody has to watch it twice, or open an empty one. */
+const envelope = document.querySelector<HTMLElement>('[data-envelope]');
+const open = () =>
+  envelope?.getAnimations({ subtree: true }).forEach((movement) => movement.finish());
+const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+if (!invitation || (visit && visit.type !== 'navigate')) open();
+envelope?.addEventListener('click', open);
+addEventListener('keydown', open, { once: true });
+if (invitation && invitation.kind !== find('main').dataset.kind) {
+  // A link from before every kind of event had a page, or one that somebody has changed by hand.
+  location.replace(localPath(pageLanguage, guestPath(invitation.kind)) + location.hash);
+}
+if (invitation) write(invitation);
 else find('[data-names]').textContent = t.invited.broken;
 // The events are in Ghana, so the day there counts, wherever the guest is.
 const isOver = invitation !== null && invitation.date < shopClock(new Date(), site.timeZone).date;

@@ -3,6 +3,7 @@ import { localPath } from '../i18n/languages';
 import { pageLanguage, pageText as t } from '../i18n/page-text';
 import { daysAfter, shopClock } from '../lib/hours';
 import {
+  guestPath,
   hostMessage,
   internationalNumber,
   problemsIn,
@@ -13,12 +14,12 @@ import {
   type Invitation,
 } from '../lib/invitation';
 import { whatsappUrl } from '../lib/whatsapp';
-import { showInvitation } from './invitation-card';
+import { invitationCard } from './invitation-card';
 import { keepInLink } from './take-along';
 
 /** The page on which a host writes an invitation. */
 const form = document.querySelector<HTMLFormElement>('[data-host]')!;
-const card = form.querySelector<HTMLElement>('[data-invitation]')!;
+const writeCard = invitationCard(form.querySelector<HTMLElement>('[data-invitation]')!);
 const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
 const rows = [...form.querySelectorAll('[data-line]')].map((row) => {
   const [time, what] = row.querySelectorAll('input');
@@ -61,7 +62,7 @@ function preview() {
   const hasDate = !problemsIn(invitation).includes('date');
   const { example } = t.invitation.kinds[invitation.kind];
   field('names').placeholder = example;
-  showInvitation(card, {
+  writeCard({
     ...invitation,
     names: names || example,
     date: hasDate ? invitation.date : someSaturday,
@@ -123,7 +124,7 @@ form.addEventListener('submit', async (event) => {
   const invitation = typedInvitation();
   showMistakes(invitation);
   if (!isReady(invitation)) return;
-  const page = new URL(localPath(pageLanguage, '/invited/'), location.origin);
+  const page = new URL(localPath(pageLanguage, guestPath(invitation.kind)), location.origin);
   page.hash = writeInvitation(invitation);
   // The Enter key has no button of its own. It means the first one.
   const button = (event.submitter ?? form.querySelector('[value=send]')) as HTMLButtonElement;

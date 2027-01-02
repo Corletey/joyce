@@ -29,6 +29,10 @@ export interface Props {
   noindex?: boolean;
   /** Whether a visit that starts here opens with the picture of the bottle that fills up. */
   arrival?: boolean;
+  /** Files with the letters at the top of the page, if they are not those of the shop. */
+  letters?: string[];
+  /** Pictures at the top of the page that only the styles name. */
+  pictures?: string[];
 }
 const {
   title,
@@ -39,6 +43,8 @@ const {
   data = [],
   noindex = false,
   arrival = true,
+  letters = [displayFont, textFont],
+  pictures = [],
 } = Astro.props;
 const { lang } = useLanguage(Astro.url);
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
@@ -107,8 +113,11 @@ const toJson = (block: object) => JSON.stringify(block).replace(/</g, '\\u003c')
   data-files={first.slice(0, first.lastIndexOf('/') + 1)}
 ></script>
 {/* Without this the words would first appear in another font and then jump. */}
-{[displayFont, textFont].map((href) => (
+{letters.map((href) => (
   <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+))}
+{pictures.map((href) => (
+  <link rel="preload" href={href} as="image" />
 ))}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/icon-192.png" />
