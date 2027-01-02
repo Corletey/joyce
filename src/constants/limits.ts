@@ -105,6 +105,8 @@ export const INVITATION = {
   line: 40,
   /** The most chairs that one answer can ask for. */
   chairs: 10,
+  /** How much longer than planned an envelope may take to open, in milliseconds. */
+  patience: 600,
 } as const;
 
 /** Labels for souvenirs, in millimetres on a sheet of A4. */

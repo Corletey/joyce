@@ -137,27 +137,53 @@ test('a damaged link and a day that has passed are explained', async ({ page }) 
   await expect(isComing).toBeVisible();
 });
 
-test('an envelope opens by itself, and at once for somebody who taps', async ({ page }) => {
-  const envelope = page.locator('[data-envelope]');
-  await page.goto(linkTo());
-  await expect(envelope).toBeVisible();
-  await expect(envelope).toBeHidden();
-  // Nobody has to watch it twice.
-  await page.reload();
-  await expect(envelope).toBeHidden({ timeout: 1000 });
+test.describe('an envelope', () => {
+  // As soon as our script has run. On a busy computer it would otherwise be open before we look.
+  const waitUntil = 'domcontentloaded';
+  const envelopeOn = (page: Page) => page.locator('[data-envelope]');
+  /** Adds a rule to the styles before the page reads them. */
+  const withStyle = (page: Page, rule: string) =>
+    page.route('**/*.css', async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: (await response.text()) + rule });
+    });
 
-  await page.goto(linkTo({ kind: 'party' }));
-  await envelope.click();
-  await expect(envelope).toBeHidden({ timeout: 1000 });
-  await page.goto(linkTo({ kind: 'funeral' }));
-  await expect(envelope).toBeVisible();
-  await page.keyboard.press('Tab');
-  await expect(envelope).toBeHidden({ timeout: 1000 });
+  test('opens by itself, and only once', async ({ page }) => {
+    const envelope = envelopeOn(page);
+    await page.goto(linkTo(), { waitUntil });
+    await expect(envelope).toBeVisible();
+    await expect(envelope).toBeHidden();
+    await page.reload({ waitUntil });
+    expect(await envelope.isVisible()).toBe(false);
+  });
 
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(linkTo({ kind: 'birthday' }));
-  await expect(title(page)).toHaveText(invitation.names);
-  await expect(envelope).toBeHidden({ timeout: 1000 });
+  test('opens at once for somebody who taps or presses a key', async ({ page }) => {
+    const envelope = envelopeOn(page);
+    // By itself it would need a minute, so only a hand can have opened it.
+    await withStyle(page, '[data-event]{--opening:60s}');
+    await page.goto(linkTo({ kind: 'party' }), { waitUntil });
+    await envelope.click();
+    await expect(envelope).toBeHidden();
+    await page.goto(linkTo({ kind: 'funeral' }), { waitUntil });
+    await expect(envelope).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(envelope).toBeHidden();
+  });
+
+  test('goes away even if its movement stops', async ({ page }) => {
+    const envelope = envelopeOn(page);
+    await withStyle(page, '[data-envelope]{animation-play-state:paused!important}');
+    await page.goto(linkTo({ kind: 'engagement' }), { waitUntil });
+    await expect(envelope).toBeVisible();
+    await expect(envelope).toBeHidden();
+  });
+
+  test('is not there for people who want no movement', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(linkTo({ kind: 'birthday' }), { waitUntil });
+    await expect(title(page)).toHaveText(invitation.names);
+    expect(await envelopeOn(page).isVisible()).toBe(false);
+  });
 });
 
 test('a link without a kind, or with another one, leads to the right card', async ({ page }) => {

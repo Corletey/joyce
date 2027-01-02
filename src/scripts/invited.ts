@@ -20,13 +20,15 @@ find<HTMLMetaElement>('[name=theme-color]').content =
 const write = invitationCard(card);
 const invitation = readInvitation(location.hash.slice(1));
 /** It opens by itself, without this script. Nobody has to watch it twice, or open an empty one. */
-const envelope = document.querySelector<HTMLElement>('[data-envelope]');
-const open = () =>
-  envelope?.getAnimations({ subtree: true }).forEach((movement) => movement.finish());
+const envelope = find('[data-envelope]');
+const open = () => (envelope.hidden = true);
 const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
 if (!invitation || (visit && visit.type !== 'navigate')) open();
-envelope?.addEventListener('click', open);
+envelope.addEventListener('click', open);
 addEventListener('keydown', open, { once: true });
+// A phone that saves its battery can stop the movement half way. Nobody may be left in front of it.
+const opening = Number.parseFloat(getComputedStyle(envelope).animationDuration) * 1000;
+setTimeout(open, opening + INVITATION.patience);
 if (invitation && invitation.kind !== find('main').dataset.kind) {
   // A link from before every kind of event had a page, or one that somebody has changed by hand.
   location.replace(localPath(pageLanguage, guestPath(invitation.kind)) + location.hash);
