@@ -98,9 +98,14 @@ const posts = defineCollection({
     seoTitle: z.string().max(60),
     description: z.string().min(70).max(160),
     /** The picture that goes with the post, from src/assets/scenes. */
-    scene: z.enum(['inside', 'home', 'party', 'dinner', 'wedding', 'gift']),
+    scene: z.enum(['inside', 'home', 'party', 'dinner', 'wedding', 'gift', 'cloth']),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
+    /**
+     * For a question such as "How much is kente?": the answer in one sentence, with a table of the products
+     * under it. {from} and {to} become the lowest and the highest price of the day.
+     */
+    prices: z.string().optional(),
     /** Products shown under the post, with live prices. Never type prices in the text. */
     products: z.array(reference('products')).min(1),
     /** Where the facts came from. */

@@ -27,7 +27,13 @@ import { daysAfter, openStatus } from '../../src/lib/hours.ts';
 import { formatPhone, isValidGhanaPhone } from '../../src/lib/phone.ts';
 import { dayName, pickupDays } from '../../src/lib/pickup.ts';
 import { pictureSizes } from '../../src/lib/pictures.ts';
-import { formatPrice, priceInSentence, priceLabel, priceRange } from '../../src/lib/price.ts';
+import {
+  formatPrice,
+  priceInSentence,
+  priceLabel,
+  priceRange,
+  withPrices,
+} from '../../src/lib/price.ts';
 import { matchesSearch } from '../../src/lib/search.ts';
 import { siteAddress } from '../../src/lib/site-address.ts';
 import { productData } from '../../src/lib/structured-data.ts';
@@ -142,6 +148,15 @@ describe('price', () => {
     expect(priceInSentence([{ price: 125 }, { price: 22 }], en)).toBe('from GH₵22');
     expect(priceInSentence([{ price: 125 }, { price: 22 }], fr)).toBe('dès GH₵22');
     expect(priceInSentence([{ price: 80 }], en)).toBe('GH₵80');
+  });
+
+  it('is put into the first sentence of a post, without the packs', () => {
+    const bars = [{ price: 30 }, { price: 15 }, { price: null }];
+    const box = { price: 300, pack: { of: 'bar', count: 10 } };
+    const say = '{from} to {to} a bar.';
+    expect(withPrices(say, [...bars, box], en.formatLocale)).toBe('GH₵15 to GH₵30 a bar.');
+    expect(withPrices('From {from}.', bars, en.formatLocale)).toBe('From GH₵15.');
+    expect(withPrices(say, [{ price: null }], en.formatLocale)).toBe('');
   });
 });
 

@@ -30,6 +30,22 @@ export function priceRange<T extends Priced>(options: readonly T[]) {
   return cheapest && { cheapest, dearest: others.at(-1) ?? cheapest };
 }
 
+/**
+ * Puts the prices of the day into a sentence: {from} is the lowest and {to} the highest. Packs do not count,
+ * because a box of ten is not a dearer kind of chocolate. Without a known price there is no sentence.
+ */
+export function withPrices(
+  sentence: string,
+  options: readonly (Priced & { pack?: object | undefined })[],
+  locale: string,
+): string {
+  const range = priceRange(options.filter(({ pack }) => !pack));
+  if (!range) return '';
+  return sentence
+    .replace('{from}', formatPrice(range.cheapest.price, locale))
+    .replace('{to}', formatPrice(range.dearest.price, locale));
+}
+
 /** Text for a price sticker. "From" appears only when the known prices differ. */
 export function priceLabel(options: readonly Priced[], t: PriceWords): string {
   const lowest = lowestPrice(options);

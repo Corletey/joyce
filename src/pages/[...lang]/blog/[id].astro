@@ -2,15 +2,17 @@
 import { render } from 'astro:content';
 import PageHead from '@/components/PageHead.astro';
 import PostList from '@/components/PostList.astro';
+import PriceTable from '@/components/PriceTable.astro';
 import ProductGrid from '@/components/ProductGrid.astro';
 import Scene from '@/components/Scene.astro';
 import ShareLink from '@/components/ShareLink.astro';
-import { SHOWN } from '@/constants';
+import { SHOWN, site } from '@/constants';
 import { languagePaths, useLanguage } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPosts, postPath, type Post } from '@/lib/blog';
 import { getProducts } from '@/lib/catalogue';
 import { longDate } from '@/lib/dates';
+import { withPrices } from '@/lib/price';
 import { scenePicture } from '@/lib/share-path';
 import { breadcrumbData, postData } from '@/lib/structured-data';
 
@@ -33,6 +35,7 @@ const { Content, headings } = await render(post.entry);
 const all = await getProducts(lang);
 // In the order the post lists them.
 const products = data.products.flatMap(({ id }) => all.find((product) => product.id === id) ?? []);
+const priced = products.flatMap((product) => product.data.options);
 const more = (await getPosts(lang)).filter(({ slug }) => slug !== post.slug).slice(0, SHOWN.posts);
 const path = link(postPath(post.slug));
 const shown = data.updated ?? data.published;
@@ -65,6 +68,17 @@ const trail = [
     </PageHead>
     <div class="post section">
       <div class="text">
+        {data.prices && (
+          <div class="prices">
+            <p>
+              <strong>{withPrices(data.prices, priced, t.formatLocale)}</strong>
+            </p>
+            <PriceTable products={products} />
+            <p class="checked">
+              {t.prices.checked(longDate(new Date(site.pricesChecked), t.formatLocale))}
+            </p>
+          </div>
+        )}
         <div class="prose">
           <Content />
         </div>
@@ -121,12 +135,28 @@ const trail = [
     padding-right: var(--side);
   }
 
-  .prose {
+  .prose,
+  .prices > p:first-child {
     font-size: var(--text-lead);
   }
 
   .prose :global(p) {
     max-width: none;
+  }
+
+  .prices {
+    display: grid;
+    gap: var(--space-s);
+    margin-bottom: var(--space-l);
+  }
+
+  .prices p {
+    max-width: none;
+  }
+
+  .checked {
+    color: var(--ink-soft);
+    font-size: var(--text-small);
   }
 
   .prose :global(> * + *) {
