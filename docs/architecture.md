@@ -162,7 +162,8 @@ These limits are estimates, not measurements. Check page weight before acting on
 
 See [security.md](security.md) for robots, scams and account safety.
 
-- `public/_headers` sends a policy that blocks any script not served from this site. This is why scripts
-  must be files and never written inside a page. A test checks it.
+- `public/_headers` sends a policy that blocks any script not served from this site, except the one with
+  which Cloudflare counts visits ([0008](decisions/0008-visits-are-counted-by-our-host.md)). This is why
+  scripts must be files and never written inside a page. Tests check it.
 - There are no secrets in this project. If one is ever needed, keep it in the host's settings.
 - Values from data files are placed on the page as text, never as HTML.

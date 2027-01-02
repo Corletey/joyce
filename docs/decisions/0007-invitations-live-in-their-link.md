@@ -54,7 +54,9 @@ PDF.
   would an address for search engines: Safari on an iPhone shares that one in the place of the one on the
   screen, without the part after the # sign ([WebKit bug 250317](https://bugs.webkit.org/show_bug.cgi?id=250317)).
   The pages for hosts put their part back, and the page for guests has neither.
-- We do not know how often these pages are used, because the site counts nobody.
+- We do not know how often these pages are used, because the site counts nobody. (2 January 2027: visits to
+  the page of the host are counted now, the guests are not. See
+  [0008](0008-visits-are-counted-by-our-host.md).)
 
 ## Amendment, 2 January 2027: a page for every kind of event
 

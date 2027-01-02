@@ -86,16 +86,19 @@ the owner of the name, keep that paper and add the piece.
 2025](https://www.newsghana.com.gh/kente-gains-global-protection-as-ghanas-first-geographical-indication/)
 as the name of cloth from certain weaving communities. The
 [official presentation](https://www.wto.org/english/tratop_e/msmes_e/presentation_06102026/agenda_item4-1_Kente_GI.pdf)
-names Bonwire and Adanwomase and speaks of the wider communities around them. It does not mention Morso,
-where our cloth is woven. The weavers can ask the Registrar-General's Department whether they are
+names Bonwire and Adanwomase and speaks of the wider communities around them. The
+[first official journal](https://www.mondaq.com/trademark/1778250/ghanas-first-geographical-indications-journal-in-kenya)
+of March 2026 adds Agotime-Kpetoe, Tafi and Agbozume. Neither mentions Morso, where our cloth is woven. The weavers can ask the Registrar-General's Department whether they are
 covered, and how to join the register of permitted users.
 
 ## Personal data
 
-The site collects none. The age answer and the list stay in the visitor's browser. An invitation stays in
+The site asks for none. The age answer and the list stay in the visitor's browser. Cloudflare counts how
+often pages are opened, without cookies and without knowing by whom: see
+[decision 0008](decisions/0008-visits-are-counted-by-our-host.md). An invitation stays in
 its link, which browsers do not send to us, and labels are drawn on the visitor's own device: see
-[decision 0007](decisions/0007-invitations-live-in-their-link.md). Adding analytics, accounts or a form that
-sends something to a server changes that: update the privacy page first and check the duties under the Data
+[decision 0007](decisions/0007-invitations-live-in-their-link.md). Adding another counter, accounts or a form
+that sends something to a server changes that: update the privacy page first and check the duties under the Data
 Protection Act, 2012 (Act 843).
 
 ## Product photos

@@ -7,8 +7,9 @@ attack, block what can be blocked, and make scams easy for customers to spot.
 
 - **Nothing to break into.** There is no login, database, payment page or form that sends to a server.
   Spam robots have nothing to fill in, and there are no customer records to steal.
-- **Only our own scripts can run.** `public/_headers` tells browsers to refuse anything else, and to
-  refuse showing our site inside another one. A test opens the site with these rules switched on.
+- **Only our own scripts can run,** and the one with which Cloudflare counts visits. `public/_headers`
+  tells browsers to refuse anything else, and to refuse showing our site inside another one. Tests open the
+  site with these rules switched on.
 - **No old prices.** Browsers keep a copy of two pages only, the ones for "no connection" and "something
   went wrong". Every other page always comes from the shop's site.
 - **Nobody may train AI on this site.** `robots.txt` says so to everybody, in a shared form that Google
@@ -43,8 +44,8 @@ These need the shop's own domain. Menu names were read in Cloudflare's documenta
 Bot fight mode adds a small script of its own, which our security policy may refuse. After switching
 it on, open the site and check that the list, the finder and the films on the home page still work.
 
-Leave Cloudflare Web Analytics off. The privacy page promises that nobody is counted or followed, and our
-security policy would block its script anyway.
+Do not add any other tool that counts or follows visitors. The privacy page promises it, and
+[decision 0008](decisions/0008-visits-are-counted-by-our-host.md) gives the reasons.
 
 If the domain never sends email, add these DNS records so scammers cannot send mail in its name:
 
