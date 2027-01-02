@@ -58,7 +58,8 @@ shorter, customers trust it more, and the settings in [security.md](security.md)
 2. Open the project, then "Custom domains", "Set up a custom domain", and type the address.
 3. Under Settings, "Variables and Secrets", press "Add". The name is `SITE_URL`, and the value is the full
    address, starting with `https://`. It is not a secret. It counts from the next build, so let the newest
-   build run again. Every page then tells search engines that this is the right address.
+   build run again. Every page then tells search engines that this is the right address. Write the same
+   address in `.github/workflows/announce.yml`, which tells Bing about changes.
 4. Keep the free address switched on, because old links lead to it. Cloudflare describes
    [how to send its visitors to the new one](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/).
 5. Follow [security.md](security.md), then [seo-and-google.md](seo-and-google.md).
