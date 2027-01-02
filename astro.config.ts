@@ -1,6 +1,7 @@
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import { DEFAULT_LANGUAGE, LANGUAGES } from './src/i18n/languages.ts';
+import { lastChange } from './src/lib/last-change.ts';
 import { siteAddress } from './src/lib/site-address.ts';
 
 export default defineConfig({
@@ -8,8 +9,9 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      // Pages that only appear when something is wrong, and the one that opens with an invitation.
-      filter: (page) => !/\/(404|offline|error|invited)\/?$/.test(page),
+      // Pages that only appear when something is wrong, and those that open with an invitation.
+      filter: (page) => !/\/(404|offline|error)\/?$|\/invited\//.test(page),
+      serialize: (item) => ({ ...item, lastmod: lastChange(new URL(item.url).pathname) }),
       i18n: {
         defaultLocale: DEFAULT_LANGUAGE,
         locales: Object.fromEntries(LANGUAGES.map((lang) => [lang, lang])),
