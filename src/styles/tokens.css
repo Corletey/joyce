@@ -124,6 +124,7 @@
   --drawer: 27rem;
   --sign: 34rem;
   --card: 25rem;
+  --phone: 21rem;
   --label: 7rem;
   --value: 9rem;
   --screw: 0.42rem;
@@ -136,16 +137,6 @@
   --crate: clamp(2.6rem, 13vw, 5.6rem);
   --foot: 3.25rem;
   --pattern: 1.5rem;
-
-  /* An invitation. "cqi" is one hundredth of the width of the invitation, which is a whole screen for
-     guests and a small preview for the host who writes it. */
-  --text-names: clamp(2.1rem, 11cqi, 5rem);
-  --roof: clamp(7rem, 30cqi, 17rem);
-  --pole: clamp(0.35rem, 1.6cqi, 0.75rem);
-  --bulb: clamp(0.5rem, 2.6cqi, 0.9rem);
-  --calendar: clamp(6.5rem, 30cqi, 9.5rem);
-  --chair: clamp(2.6rem, 15cqi, 4.75rem);
-  --venue: 76rem;
 
   --header: 5rem;
   --strip: 2.6rem;
@@ -255,35 +246,6 @@
   --lettering: var(--awning-shade);
   background: var(--awning);
   color: var(--words);
-}
-
-/* The cloth of the canopy at every kind of event. Black and red are the colours of a funeral in Ghana. */
-[data-event] {
-  --cloth: var(--awning);
-  --cloth-2: var(--shelf);
-}
-
-[data-event='engagement'] {
-  --cloth: var(--sun);
-}
-
-[data-event='outdooring'] {
-  --cloth: var(--wall-deep);
-}
-
-[data-event='birthday'] {
-  --cloth: var(--sun);
-  --cloth-2: var(--awning);
-}
-
-[data-event='funeral'] {
-  --cloth: var(--ink);
-  --cloth-2: var(--awning);
-}
-
-[data-event='party'] {
-  --cloth: var(--leaf);
-  --cloth-2: var(--sun);
 }
 
 /* A white sign on any of the above goes back to dark words. */
