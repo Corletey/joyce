@@ -1,9 +1,10 @@
 ---
 title: How many bottles of wine do I need for a party?
 seoTitle: How many bottles of wine for 50 or 100 guests?
-description: One bottle of wine pours five glasses. Use our simple table to plan wine, water and soft drinks for 20, 50 or 100 guests without overbuying.
+description: One bottle of wine pours five glasses. A table for 10, 20, 30, 50 and 100 guests, with water, malt and soft drinks for a party in Ghana.
 scene: party
 published: 2026-12-30
+updated: 2027-01-02
 products:
   [
     nederburg-baronne,
@@ -14,32 +15,32 @@ products:
   ]
 ---
 
-**A standard 750 ml bottle pours five glasses of 150 ml. Count the guests who drink wine, allow two glasses each, and divide by five.**
+**One 750 ml bottle pours five glasses. Count the guests who drink wine, allow two glasses each, and divide by five.**
 
-## A quick table
-
-This assumes half of your guests drink wine and have two glasses each. The rest have something without alcohol.
+This table is for a party where half of the guests drink wine.
 
 | Guests | Wine drinkers | Glasses | Bottles of wine |
 | ------ | ------------- | ------- | --------------- |
+| 10     | 5             | 10      | 2               |
 | 20     | 10            | 20      | 4               |
+| 30     | 15            | 30      | 6               |
 | 50     | 25            | 50      | 10              |
 | 100    | 50            | 100     | 20              |
 
-Change the number of wine drinkers to suit your crowd. At some events almost nobody drinks alcohol. At others most people do. Our [calculator](/how-many-bottles/) does the sum for you.
+For other numbers, use our [calculator](/how-many-bottles/).
 
 ## Red or white?
 
-If you do not know what people like, split it evenly and make sure some of it is sweet. Our guide to [sweet and dry wine](/blog/which-wine-is-sweet/) helps with choosing.
+Half and half, and make sure some of it is sweet. See [which wine is sweet](/blog/which-wine-is-sweet/).
 
-## Do not forget the rest
+## Water, malt and soft drinks
 
-- **Water:** at least one bottle for every guest, and more for an outdoor event in the afternoon.
-- **Malt and soft drinks:** plan for everybody, not only for those who do not drink. Drivers and children need a proper choice too.
-- **Ice and cups:** the two things most often forgotten.
+- **Water:** one bottle for every guest, and more if the party is outside in the afternoon.
+- **Malt and soft drinks:** enough for everybody, not only for children and drivers.
+- **Ice and cups:** people forget these two most.
 
-## Being a good host
+## Serving alcohol
 
-Serve food with the drinks, do not press anyone to have another, and help people who have been drinking to get home without driving. Alcohol is only for guests aged 18 and over.
+Only to guests aged 18 and over. Serve food with it, and make sure nobody drives after drinking.
 
-Send us your guest count and we will tell you what we have in those quantities.
+Tell us how many people are coming, and we will tell you what we have.

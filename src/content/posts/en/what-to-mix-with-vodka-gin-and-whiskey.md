@@ -1,9 +1,10 @@
 ---
 title: What can I mix with vodka, gin or Jack Daniel's?
 seoTitle: What to mix with vodka, gin and Jack Daniel's
-description: Simple mixers that are easy to find in Kumasi. What goes with vodka, gin, Jack Daniel's and spiced rum, and how much of each to pour.
+description: Vodka with Sprite or orange juice, gin with tonic, Jack Daniel's with cola. Easy mixers you can find in Kumasi, and how much to pour.
 scene: home
 published: 2026-12-30
+updated: 2027-01-02
 products:
   [
     smirnoff-no-21-vodka,
@@ -15,7 +16,7 @@ products:
   ]
 ---
 
-**Vodka goes with almost any soft drink, gin with lemon and lime flavours, and Jack Daniel's with cola.** You do not need special equipment: a glass, plenty of ice and one mixer will do.
+**Vodka goes with almost any soft drink, gin with tonic or anything lemony, and Jack Daniel's with cola.**
 
 | Spirit                        | Easy mixers                        |
 | ----------------------------- | ---------------------------------- |
@@ -27,14 +28,14 @@ products:
 
 ## How much should I pour?
 
-A usual measure is about 25 to 30 ml of spirit, roughly two tablespoons, topped up with three or four times as much mixer. Measure it: pouring straight from the bottle nearly always gives more than you think.
+About 25 to 30 ml of spirit, which is two tablespoons, and three to four times as much mixer. Measure it. Straight from the bottle, most people pour more.
 
-## Three tips that make a difference
+## Three tips
 
-- **Fill the glass with ice.** A full glass melts more slowly than two lonely cubes, so the drink stays cold and does not turn watery.
-- **Chill the mixer first.** Warm soda goes flat as soon as it hits the ice.
-- **Add a slice of lime.** It cuts the sweetness of soft drinks.
+- **Fill the glass with ice.** It melts more slowly than two cubes, so the drink gets less watery.
+- **Use a cold mixer.** A warm one goes flat on the ice.
+- **Too sweet?** Add a slice of lime.
 
 ## Can I mix it with an energy drink?
 
-We do not recommend it. Caffeine can hide how much alcohol you have had, so it is easy to drink more than you meant to.
+Better not. Caffeine hides how much alcohol you have had, so it is easy to drink too much.

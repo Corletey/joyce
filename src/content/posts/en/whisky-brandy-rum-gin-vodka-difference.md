@@ -1,9 +1,10 @@
 ---
 title: What is the difference between whisky, brandy, rum, gin and vodka?
 seoTitle: 'Whisky, brandy, rum, gin, vodka: the difference'
-description: Whisky comes from grain, brandy from wine and rum from sugar cane. A simple guide to the five main spirits, and whether Jack Daniel's is a bourbon.
+description: Whisky is made from grain, brandy from wine, rum from sugar cane. Gin and vodka compared too, and whether Jack Daniel's is a bourbon.
 scene: inside
 published: 2026-12-30
+updated: 2027-01-02
 products:
   [
     jack-daniels-old-no-7,
@@ -19,7 +20,7 @@ sources:
     url: https://www.gearpatrol.com/drinks/is-jack-daniels-bourbon/
 ---
 
-**The difference is what they are made from and whether they are aged. Whisky is made from grain, brandy from wine, and rum from sugar cane. Gin and vodka start as plain spirit, and gin is then flavoured with juniper.**
+**They are made from different things. Whisky comes from grain, brandy from wine, and rum from sugar cane. Gin and vodka start as plain spirit, and gin gets its taste from juniper.**
 
 | Spirit | Made from                           | Aged in wood? |
 | ------ | ----------------------------------- | ------------- |
@@ -31,16 +32,16 @@ sources:
 
 ## Where does the colour come from?
 
-Mostly from wooden casks. That is why whisky and brandy are brown and vodka is clear. Some makers also add caramel to keep the colour even.
+Mostly from the wooden cask. Vodka is not aged in wood, so it is clear. Some makers add caramel to keep the colour even.
 
 ## Is cognac a brandy?
 
-Yes. Cognac is brandy from the Cognac area of France. Our Adega Velha is also made from wine, but it comes from Portugal, where it is called aguardente.
+Yes, a brandy from the Cognac area of France. Our Adega Velha is also made from wine, but in Portugal.
 
-## Is it whisky or whiskey?
+## Whisky or whiskey?
 
-Both. Scotland writes whisky. Ireland and most American makers write whiskey.
+Both are right. Scotland writes whisky. Ireland and most American makers write whiskey.
 
 ## Is Jack Daniel's a bourbon?
 
-Its makers call it Tennessee whiskey. It meets the main rules for bourbon, including at least 51% corn and new charred oak barrels. It then has one extra step: before it goes into the barrel, it drips through charcoal made from sugar maple.
+Its makers call it Tennessee whiskey. It follows the main rules for bourbon, such as at least 51% corn and new charred oak barrels. The difference is one more step: it drips through maple charcoal before it goes into the barrel.

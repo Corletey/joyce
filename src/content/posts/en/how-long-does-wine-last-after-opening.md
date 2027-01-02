@@ -4,6 +4,7 @@ seoTitle: How long does wine last after opening?
 description: Most opened wine keeps for two to five days in the fridge. How long red, white and sparkling wine last, and whether whisky expires.
 scene: wedding
 published: 2026-12-30
+updated: 2027-01-02
 products:
   [
     nederburg-winemasters-cabernet-sauvignon,
@@ -19,7 +20,7 @@ sources:
     url: https://winefolly.com/deep-dive/how-long-does-an-open-bottle-of-wine-last/
 ---
 
-**Most wine keeps for two to five days after opening, if you close it and put it in the fridge. Sparkling wine goes flat sooner.** Red wine belongs in the fridge too once it is open, especially in our weather.
+**Two to five days, closed and in the fridge. Sparkling wine goes flat sooner.** Put red wine in the fridge too once it is open. Our weather is too warm for it.
 
 | Type of wine            | Closed, in the fridge |
 | ----------------------- | --------------------- |
@@ -30,16 +31,16 @@ sources:
 
 ## Why does it change?
 
-Air. A little helps a wine open up, but after a few days it dulls the flavour and turns the wine sour, like vinegar. Cold slows this down. So close the bottle, keep it cold and keep it upright.
+Because of the air in the bottle. After a few days it turns wine sour, like vinegar. Cold slows this down.
 
 ## How do I know it has gone off?
 
-Smell it. A sharp, vinegary smell or a flat, tired taste means it is past its best.
+Smell it. If it smells like vinegar or tastes flat, throw it away.
 
 ## Does wine expire if it is not opened?
 
-Most everyday wine is made to be drunk within a few years, not saved for decades. Keep it somewhere cool and dark, away from the cooker and out of the sun. Heat ruins wine faster than time does. Lay bottles with a real cork on their side so the cork does not dry out.
+Not quickly, but most everyday wine is best within a few years. Keep it cool and dark, away from the cooker and the sun. If the bottle has a real cork, lay it on its side so the cork does not dry out.
 
 ## Does whisky expire?
 
-An unopened bottle of whisky does not go off the way wine does, and it does not improve in the bottle either. Once opened it slowly loses flavour over many months. Keep it upright, closed tightly and out of the sun.
+Not while it is closed. Once open, it slowly loses flavour over many months. Keep the bottle standing, closed and out of the sun.

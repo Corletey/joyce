@@ -1,9 +1,10 @@
 ---
-title: Which wine is sweet, and which is dry?
-seoTitle: Which wine is sweet? A guide for Ghana
-description: How to tell a sweet wine from a dry one before you buy, what the words on the label mean, and which bottles on our shelves are sweet.
+title: Which wine is sweet, and not bitter?
+seoTitle: 'Sweet wine in Ghana: which wine is not bitter?'
+description: 'Look for "sweet" or "Moscato" on the label. How to pick a red or white wine that is not bitter, and which sweet wines we sell in Kumasi.'
 scene: dinner
 published: 2026-12-30
+updated: 2027-01-02
 products:
   [
     serengeti-sweet-white,
@@ -15,15 +16,7 @@ products:
   ]
 ---
 
-**Look for the word "sweet" on the label, or for Moscato. If you see Cabernet Sauvignon, Shiraz or Pinotage, expect a dry wine.** Colour does not tell you: red and white wines can both be sweet or dry.
-
-## What does "dry" mean?
-
-Wine starts as grape juice, which is full of sugar. Yeast turns that sugar into alcohol. When almost all the sugar has been used up, the wine is dry. When some is left, it is sweet.
-
-Dry does not mean bitter or strong. It only means "not sweet". The drying, slightly rough feeling a red wine leaves on your tongue is something else: tannin, which comes from the skins and seeds of the grapes.
-
-## Words to look for
+**Look for "sweet" or "Moscato" on the label. Cabernet Sauvignon, Shiraz and Pinotage are usually dry.** The colour does not tell you: red and white can both be sweet.
 
 | On the label                                 | What to expect |
 | -------------------------------------------- | -------------- |
@@ -32,10 +25,18 @@ Dry does not mean bitter or strong. It only means "not sweet". The drying, sligh
 | Dry, sec, brut                               | Not sweet      |
 | Cabernet Sauvignon, Shiraz, Pinotage, Merlot | Usually dry    |
 
-## I am new to wine. Where should I start?
+## I want a red wine that is not bitter
 
-Many people who are used to soft drinks find a sweet, chilled white easiest to enjoy first. From there, try a lightly sweet red, and then a dry red with food. A dry red often tastes better with a meal than on its own.
+Take Condor Peak Sweet Red or the red Mosketto. What feels rough or bitter in a dry red is tannin, from the skins and seeds of the grapes. In a sweet red the sugar hides most of it. If you already have a dry red at home, drink it with meat. It will taste softer.
 
-## Which of ours are sweet?
+## What does "dry" mean?
 
-Serengeti Sweet White, Mosketto and Condor Peak Sweet Red all say so on the label. Mosketto comes in white and in red. Casal Garcia Fruitzy is a fruit-flavoured sparkling wine drink. If you want a dry red, pick a Nederburg or the Perdeberg Pinotage.
+Not sweet. Wine starts as grape juice, and yeast turns the sugar into alcohol. When almost all the sugar is gone, the wine is dry.
+
+## I am new to wine. Where do I start?
+
+With a cold, sweet white. Then try a sweet red, and after that a dry red with food.
+
+## Which of yours are sweet?
+
+Serengeti Sweet White, Condor Peak Sweet Red and Mosketto, white or red. Casal Garcia Fruitzy is a fruit-flavoured sparkling wine drink. The Nederburg wines and the Perdeberg Pinotage are dry.
