@@ -1,0 +1,24 @@
+# Tells Bing and other search engines which pages have changed. Google does not take part: it reads the
+# sitemap. See docs/seo-and-google.md.
+name: Announce
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+# One after the other, because each run compares the version before with its own.
+concurrency:
+  group: announce
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/announce.ts
+        env:
+          # Change it here too when the shop gets a domain of its own.
+          SITE_URL: https://joyces-choice.pages.dev

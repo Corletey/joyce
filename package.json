@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/list-pages.ts",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",
@@ -20,7 +20,7 @@
     "test:iphone": "playwright test --config playwright.iphone.config.ts",
     "check:translations": "node scripts/check-translations.ts",
     "check:launch": "node scripts/check-launch.ts",
-    "build:production": "node scripts/check-translations.ts && node scripts/check-launch.ts --strict && astro build"
+    "build:production": "node scripts/check-translations.ts && node scripts/check-launch.ts --strict && npm run build"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

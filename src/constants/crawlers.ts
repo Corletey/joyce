@@ -1,4 +1,13 @@
 /**
+ * Where we tell search engines which pages have changed. Bing, Yandex, Naver and others share what arrives
+ * there. The key is not a secret: it stands in a file on the site, and shows that the site is ours.
+ */
+export const INDEX_NOW = {
+  service: 'https://api.indexnow.org/indexnow',
+  key: '4b58961f3df24c34923811e47d8fd66e',
+} as const;
+
+/**
  * Nobody may train AI on this site. This name stands for that use, not for one robot. Google and
  * Microsoft follow it from early 2027, and OpenAI and Anthropic have announced the same.
  * https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/
