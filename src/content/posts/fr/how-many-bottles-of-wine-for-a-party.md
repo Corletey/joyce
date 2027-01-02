@@ -1,9 +1,10 @@
 ---
 title: Combien de bouteilles de vin faut-il pour une fête ?
 seoTitle: Combien de vin pour 50 ou 100 invités ?
-description: Une bouteille de vin donne cinq verres. Un tableau simple pour prévoir le vin, l'eau et les sodas pour 20, 50 ou 100 invités.
+description: Une bouteille de vin donne cinq verres. Un tableau pour 10, 20, 30, 50 et 100 invités, avec l'eau, le malt et les sodas pour une fête.
 scene: party
 published: 2026-12-30
+updated: 2027-01-02
 products:
   [
     nederburg-baronne,
@@ -14,32 +15,32 @@ products:
   ]
 ---
 
-**Une bouteille de 750 ml donne cinq verres de 150 ml. Comptez les invités qui boivent du vin, prévoyez deux verres chacun, et divisez par cinq.**
+**Une bouteille de 750 ml donne cinq verres. Comptez les invités qui boivent du vin, prévoyez deux verres chacun, et divisez par cinq.**
 
-## Un tableau rapide
-
-Ce tableau suppose que la moitié de vos invités boivent du vin et prennent deux verres chacun. Les autres ont une boisson sans alcool.
+Ce tableau vaut pour une fête où la moitié des invités boivent du vin.
 
 | Invités | Buveurs de vin | Verres | Bouteilles de vin |
 | ------- | -------------- | ------ | ----------------- |
+| 10      | 5              | 10     | 2                 |
 | 20      | 10             | 20     | 4                 |
+| 30      | 15             | 30     | 6                 |
 | 50      | 25             | 50     | 10                |
 | 100     | 50             | 100    | 20                |
 
-Adaptez le nombre de buveurs de vin à vos invités. À certaines fêtes, presque personne ne boit d'alcool. À d'autres, presque tout le monde en boit. Notre [calculateur](/fr/how-many-bottles/) fait le compte pour vous.
+Pour d'autres nombres, utilisez notre [calculateur](/fr/how-many-bottles/).
 
 ## Rouge ou blanc ?
 
-Si vous ne connaissez pas les goûts, partagez en deux et prévoyez une partie de vin doux. Notre guide sur le [vin doux et le vin sec](/fr/blog/which-wine-is-sweet/) aide à choisir.
+Moitié-moitié, avec une partie de vin doux. Voyez [quel vin est doux](/fr/blog/which-wine-is-sweet/).
 
-## N'oubliez pas le reste
+## L'eau, le malt et les sodas
 
-- **L'eau :** au moins une bouteille par invité, et davantage pour une fête dehors l'après-midi.
-- **Le malt et les sodas :** prévoyez-en pour tout le monde, pas seulement pour ceux qui ne boivent pas. Les conducteurs et les enfants méritent aussi un vrai choix.
-- **La glace et les gobelets :** les deux choses que l'on oublie le plus.
+- **L'eau :** une bouteille par invité, et davantage si la fête a lieu dehors l'après-midi.
+- **Le malt et les sodas :** assez pour tout le monde, pas seulement pour les enfants et les conducteurs.
+- **La glace et les gobelets :** ce sont les deux choses que l'on oublie le plus.
 
-## Être un bon hôte
+## Servir de l'alcool
 
-Servez à manger avec les boissons, ne poussez personne à reprendre un verre, et aidez ceux qui ont bu à rentrer sans conduire. L'alcool est réservé aux invités de 18 ans et plus.
+Seulement aux invités de 18 ans et plus. Servez à manger avec, et veillez à ce que personne ne conduise après avoir bu.
 
-Envoyez-nous votre nombre d'invités et nous vous dirons ce que nous avons en quantité suffisante.
+Dites-nous combien de personnes viennent, et nous vous dirons ce que nous avons.

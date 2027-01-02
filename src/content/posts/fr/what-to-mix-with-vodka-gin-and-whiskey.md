@@ -1,9 +1,10 @@
 ---
 title: Que mélanger avec la vodka, le gin ou le Jack Daniel's ?
 seoTitle: Que mélanger avec vodka, gin et Jack Daniel's
-description: Des sodas et des jus faciles à trouver à Kumasi. Ce qui va avec la vodka, le gin, le Jack Daniel's et le rhum épicé, et les bonnes doses.
+description: La vodka avec du Sprite ou du jus d'orange, le gin avec du tonic, le Jack Daniel's avec du cola. Des mélanges faciles, et les bonnes doses.
 scene: home
 published: 2026-12-30
+updated: 2027-01-02
 products:
   [
     smirnoff-no-21-vodka,
@@ -15,7 +16,7 @@ products:
   ]
 ---
 
-**La vodka va avec presque tous les sodas, le gin avec le citron et le citron vert, et le Jack Daniel's avec le cola.** Pas besoin de matériel : un verre, beaucoup de glace et un seul soda suffisent.
+**La vodka va avec presque tous les sodas, le gin avec le tonic ou le citron, et le Jack Daniel's avec le cola.**
 
 | Alcool                        | Mélanges faciles                          |
 | ----------------------------- | ----------------------------------------- |
@@ -27,14 +28,14 @@ products:
 
 ## Quelle quantité verser ?
 
-Une dose habituelle est d'environ 25 à 30 ml d'alcool, soit deux cuillères à soupe, allongée de trois à quatre fois plus de soda. Mesurez : verser directement de la bouteille donne presque toujours plus que l'on ne croit.
+Environ 25 à 30 ml d'alcool, soit deux cuillères à soupe, et trois à quatre fois plus de soda. Mesurez. Directement à la bouteille, on verse presque toujours plus.
 
-## Trois conseils qui changent tout
+## Trois conseils
 
-- **Remplissez le verre de glace.** Un verre plein fond moins vite que deux glaçons isolés, et la boisson reste froide sans devenir fade.
-- **Mettez d'abord le soda au frais.** Un soda tiède perd ses bulles dès qu'il touche la glace.
-- **Ajoutez une tranche de citron vert.** Elle équilibre le sucre des sodas.
+- **Remplissez le verre de glace.** Elle fond moins vite que deux glaçons, et la boisson reste moins diluée.
+- **Prenez un soda bien froid.** Tiède, il perd ses bulles sur la glace.
+- **Trop sucré ?** Ajoutez une tranche de citron vert.
 
 ## Et avec une boisson énergisante ?
 
-Nous ne le conseillons pas. La caféine peut masquer la quantité d'alcool bue, et l'on boit facilement plus que prévu.
+Mieux vaut éviter. La caféine cache l'effet de l'alcool, et l'on boit facilement trop.

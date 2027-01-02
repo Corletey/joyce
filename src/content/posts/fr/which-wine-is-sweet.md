@@ -1,9 +1,10 @@
 ---
-title: Quel vin est doux, et lequel est sec ?
-seoTitle: Quel vin est doux ? Un guide pour le Ghana
-description: Comment distinguer un vin doux d'un vin sec avant d'acheter, ce que veulent dire les mots de l'étiquette, et lesquels de nos vins sont doux.
+title: Quel vin est doux, et pas amer ?
+seoTitle: 'Vin doux au Ghana : quel vin est sans amertume ?'
+description: Cherchez « sweet » ou « Moscato » sur l'étiquette. Comment choisir un vin rouge ou blanc qui n'est pas amer, et nos vins doux à Kumasi.
 scene: dinner
 published: 2026-12-30
+updated: 2027-01-02
 products:
   [
     serengeti-sweet-white,
@@ -15,15 +16,7 @@ products:
   ]
 ---
 
-**Cherchez le mot « sweet » sur l'étiquette, ou Moscato. Si vous lisez Cabernet Sauvignon, Shiraz ou Pinotage, attendez-vous à un vin sec.** La couleur ne dit rien : un rouge comme un blanc peut être doux ou sec.
-
-## Que veut dire « sec » ?
-
-Le vin commence par du jus de raisin, plein de sucre. La levure transforme ce sucre en alcool. Quand presque tout le sucre a été utilisé, le vin est sec. Quand il en reste, il est doux.
-
-Sec ne veut pas dire amer ni fort. Cela veut seulement dire « pas sucré ». La sensation un peu rêche que laisse un vin rouge sur la langue est autre chose : ce sont les tanins, qui viennent de la peau et des pépins du raisin.
-
-## Les mots à chercher
+**Cherchez « sweet » ou « Moscato » sur l'étiquette. Le Cabernet Sauvignon, le Shiraz et le Pinotage sont le plus souvent secs.** La couleur ne dit rien : un rouge comme un blanc peut être doux.
 
 | Sur l'étiquette                              | À quoi s'attendre   |
 | -------------------------------------------- | ------------------- |
@@ -32,10 +25,18 @@ Sec ne veut pas dire amer ni fort. Cela veut seulement dire « pas sucré ». 
 | Dry, sec, brut                               | Pas sucré           |
 | Cabernet Sauvignon, Shiraz, Pinotage, Merlot | Le plus souvent sec |
 
+## Je veux un vin rouge qui n'est pas amer
+
+Prenez le Condor Peak Sweet Red ou le Mosketto rouge. Ce qui semble rêche ou amer dans un rouge sec, ce sont les tanins, qui viennent de la peau et des pépins du raisin. Dans un rouge doux, le sucre les cache presque. Si vous avez déjà un rouge sec chez vous, buvez-le avec de la viande. Il paraîtra plus souple.
+
+## Que veut dire « sec » ?
+
+Pas sucré. Le vin commence par du jus de raisin, et la levure transforme le sucre en alcool. Quand presque tout le sucre a disparu, le vin est sec.
+
 ## Je découvre le vin. Par où commencer ?
 
-Beaucoup de gens habitués aux sodas aiment d'abord un blanc doux et bien frais. Essayez ensuite un rouge légèrement doux, puis un rouge sec avec un repas. Un rouge sec est souvent meilleur à table que seul.
+Par un blanc doux, bien frais. Essayez ensuite un rouge doux, puis un rouge sec avec un repas.
 
-## Lesquels des nôtres sont doux ?
+## Lesquels des vôtres sont doux ?
 
-Serengeti Sweet White, Mosketto et Condor Peak Sweet Red l'indiquent tous sur l'étiquette. Mosketto existe en blanc et en rouge. Casal Garcia Fruitzy est une boisson pétillante à base de vin, aromatisée aux fruits. Pour un rouge sec, prenez un Nederburg ou le Pinotage de Perdeberg.
+Serengeti Sweet White, Condor Peak Sweet Red et Mosketto, blanc ou rouge. Casal Garcia Fruitzy est une boisson pétillante à base de vin, aux fruits. Les Nederburg et le Pinotage de Perdeberg sont secs.

@@ -1,9 +1,10 @@
 ---
 title: Quelle différence entre whisky, brandy, rhum, gin et vodka ?
 seoTitle: 'Whisky, brandy, rhum, gin, vodka : la différence'
-description: Le whisky vient des céréales, le brandy du vin et le rhum de la canne à sucre. Un guide simple des cinq grands spiritueux.
+description: Le whisky vient des céréales, le brandy du vin, le rhum de la canne à sucre. Le gin et la vodka aussi, et le cas du Jack Daniel's.
 scene: inside
 published: 2026-12-30
+updated: 2027-01-02
 products:
   [
     jack-daniels-old-no-7,
@@ -19,7 +20,7 @@ sources:
     url: https://www.gearpatrol.com/drinks/is-jack-daniels-bourbon/
 ---
 
-**La différence tient à la matière de départ et au vieillissement. Le whisky vient des céréales, le brandy du vin et le rhum de la canne à sucre. Le gin et la vodka partent d'un alcool neutre, et le gin est ensuite parfumé au genièvre.**
+**Ils ne sont pas faits avec la même chose. Le whisky vient des céréales, le brandy du vin et le rhum de la canne à sucre. Le gin et la vodka partent d'un alcool neutre, et le gin prend le goût du genièvre.**
 
 | Alcool | Fait à partir de                       | Vieilli en bois ? |
 | ------ | -------------------------------------- | ----------------- |
@@ -31,16 +32,16 @@ sources:
 
 ## D'où vient la couleur ?
 
-Surtout des fûts en bois. C'est pourquoi le whisky et le brandy sont bruns et la vodka transparente. Certains producteurs ajoutent aussi du caramel pour garder une couleur régulière.
+Surtout du fût en bois. La vodka ne vieillit pas en fût, elle est donc transparente. Certains producteurs ajoutent du caramel pour garder une couleur régulière.
 
 ## Le cognac est-il un brandy ?
 
-Oui. Le cognac est un brandy de la région de Cognac, en France. Notre Adega Velha est elle aussi faite à partir du vin, mais elle vient du Portugal, où on l'appelle aguardente.
+Oui, un brandy de la région de Cognac, en France. Notre Adega Velha est elle aussi faite à partir du vin, mais au Portugal.
 
 ## Whisky ou whiskey ?
 
-Les deux. L'Écosse écrit whisky. L'Irlande et la plupart des producteurs américains écrivent whiskey.
+Les deux sont justes. L'Écosse écrit whisky. L'Irlande et la plupart des producteurs américains écrivent whiskey.
 
 ## Le Jack Daniel's est-il un bourbon ?
 
-Ses producteurs l'appellent Tennessee whiskey. Il respecte les grandes règles du bourbon, dont au moins 51 % de maïs et des fûts de chêne neufs et brûlés. Il a ensuite une étape de plus : avant d'entrer en fût, il s'écoule goutte à goutte à travers du charbon d'érable.
+Ses producteurs l'appellent Tennessee whiskey. Il suit les grandes règles du bourbon, comme au moins 51 % de maïs et des fûts de chêne neufs et brûlés. La différence est une étape de plus : il s'écoule à travers du charbon d'érable avant d'entrer en fût.
