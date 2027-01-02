@@ -34,18 +34,11 @@ const { count } = Astro.props;
 </ul>
 
 <style>
-  /* On the pavement in front of the wall. The more chairs there are, the closer they stand. */
+  /* The more chairs there are, the closer they stand. */
   ul {
     display: flex;
     justify-content: center;
-    padding: var(--space-s) calc(var(--chair) * 0.5) var(--space-2xs);
-    border-radius: var(--radius);
-    background: linear-gradient(
-      0deg,
-      var(--ink-soft) var(--band),
-      var(--wall-deep) 0 calc(var(--band) * 1.6),
-      var(--wall) 0
-    );
+    padding-inline: calc(var(--chair) * 0.5);
   }
 
   li {
